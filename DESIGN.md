@@ -156,6 +156,16 @@ Under `prefers-reduced-motion: reduce`, all transforms and entrance animations a
 - A 12-week activity grid built from `progress.v1.days`.
 - Export, import and sync sections keep their current behaviour, restyled.
 
+## 4b. References (Mobbin, 2026-11-30)
+
+What we take from apps that do this well, and what we leave out.
+
+- **Lesson path:** [Noom course map](https://mobbin.com/screens/3ef3dce1-8f8e-416b-b8c2-5d52d177fe26) is closest to our tone: paper background, serif titles, one connecting line, labels beside the nodes. [Bloom](https://mobbin.com/screens/a0fdac30-b299-4cea-9cbc-56148bf0956f) shows the same idea with check circles on a dashed line and a sticky "Continue" button. We follow that layout for `/lecons`.
+- **Current lesson node:** [Mimo](https://mobbin.com/screens/27a887e2-e968-4117-997f-4ce126f12fef) puts a small progress ring inside the current node. We use it for the "next" node when a lesson was started but not passed.
+- **Pressable keys:** [Vocabulary](https://mobbin.com/screens/311c468b-568a-4f31-bec8-0f1d664176e5) uses hard-edged keys with a solid bottom edge on a cream background with a serif face. That is the press-depth look in section 3, on our paper colour.
+- **Answer feedback:** [Nibble](https://mobbin.com/screens/93499943-b5af-4860-a9b2-23740d190ccd) opens the explanation inside the right answer, with one "Continue" button pinned at the bottom. [Quizlet](https://mobbin.com/screens/4f303c97-3a12-49ee-83ab-97254c04e17b) marks the right answer with a dashed outline after a wrong pick and a kind line of text. Our quiz does both: explanation inside the feedback, right key outlined, a pinned Check / Continue button on phones.
+- **Left out on purpose:** mascots, confetti, coins and gems, hearts or lives, and locked lessons ([Duolingo](https://mobbin.com/screens/2656db04-1eb5-4568-9e7d-132256423855), [Alan](https://mobbin.com/screens/0beb6ddd-93bb-49de-bb61-ce71c2017e76)). They do not fit learning to read the Qur'an, and locks would go against "free to open any lesson".
+
 ## 5. Components
 
 | Component | States to design | Notes |
@@ -184,4 +194,4 @@ Under `prefers-reduced-motion: reduce`, all transforms and entrance animations a
 
 ## 8. Tooling notes
 
-The skills named in the original brief (`impeccable`, `taste-skill`, `google-fonts`, `logo-design`) were not installed in the build environment, and the Mobbin connector needs a paid plan. Their intent (codebase audit, opinionated tokens, font pairing with licence checks, critique and polish passes) was applied by hand. The logo is unchanged.
+The skills named in the original brief (`impeccable`, `taste-skill`, `google-fonts`, `logo-design`) were not installed in the build environment, so their intent (codebase audit, opinionated tokens, font pairing with licence checks, critique and polish passes) was applied by hand. Mobbin references are in section 4b. The logo is unchanged.
