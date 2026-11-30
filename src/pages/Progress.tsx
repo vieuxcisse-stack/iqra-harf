@@ -4,6 +4,7 @@ import { useI18n } from '../i18n';
 import { LESSONS } from '../content/curriculum';
 import { parseProgress, progressStore, streak, useProgress } from '../lib/progress';
 import { useTitle } from '../lib/useTitle';
+import { SyncCard } from '../components/SyncCard';
 
 export function ProgressPage() {
   const { t, l } = useI18n();
@@ -64,7 +65,9 @@ export function ProgressPage() {
       <p className="muted">{t('progress.local')}</p>
       <section className="card" style={{ marginTop: 20 }}>
         <h2>{t('progress.sync.title')}</h2>
-        <p className="muted">{t('progress.sync.soon')}</p>
+        <SyncCard />
+      </section>
+      <section className="card" style={{ marginTop: 16 }}>
         <div className="btn-row">
           <button className="btn secondary" onClick={exportFile}>{t('progress.export')}</button>
           <button className="btn secondary" onClick={() => file.current?.click()}>{t('progress.import')}</button>
