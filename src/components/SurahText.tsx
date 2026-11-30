@@ -24,7 +24,7 @@ export function SurahText({ n, colours = false }: { n: number; colours?: boolean
       {data.map((text, i) => (
         <div className="ayah" key={i}>
           <AudioButton id={ayahAudio(`${n}:${i + 1}`)} label={t('audio.ayah')} />
-          <p className="ar" lang="ar" style={{ margin: 0 }}>
+          <p className="ar" lang="ar" translate="no" style={{ margin: 0 }}>
             {colours ? <TajwidText text={text} /> : text} <span className="ayah-num" aria-label={`${i + 1}`}>{arabicNumber(i + 1)}</span>
           </p>
         </div>

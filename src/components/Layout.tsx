@@ -3,7 +3,7 @@ import { Link, NavLink, Outlet, useLocation } from 'react-router-dom';
 import { useI18n } from '../i18n';
 import { APPEARANCES, savedAppearance, setAppearance, type Appearance } from '../lib/theme';
 import { dueKeys, useReview } from '../lib/review';
-import { IconAlef, IconChart, IconCheck, IconMoon, IconNight, IconOpen, IconBook, IconSun, IconSystem, Logo } from './Icons';
+import { IconAlef, IconChart, IconCheck, IconMoon, IconNight, IconOpen, IconBook, IconRules, IconSun, IconSystem, Logo } from './Icons';
 import { UpdatePrompt } from './UpdatePrompt';
 import { MiniPlayer } from './MiniPlayer';
 import { AccountButton, AuthDialog } from './Account';
@@ -167,6 +167,7 @@ export function Layout() {
     { to: '/lecons', label: t('nav.learn'), icon: <IconBook />, dot: due > 0 ? t('review.due', { n: String(due) }) : undefined },
     { to: '/alphabet', label: t('nav.alphabet'), icon: <IconAlef /> },
     { to: '/lire', label: t('nav.read'), icon: <IconOpen /> },
+    { to: '/tajwid', label: t('nav.tajwid'), icon: <IconRules /> },
     { to: '/progres', label: t('nav.progress'), icon: <IconChart /> },
   ];
 

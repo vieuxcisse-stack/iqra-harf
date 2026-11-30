@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { Link, useNavigate, useParams } from 'react-router-dom';
+import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { useI18n } from '../i18n';
 import { useSurah, useSurahIndex } from '../lib/quran';
 import { SurahReader, useSurahPlayback } from '../components/SurahReader';
@@ -61,14 +61,24 @@ export function ReadIndex() {
 }
 
 /** A settings row: the label on the left, a tactile On/Off switch on the right. */
+/**
+ * A settings row: the label on the left, an On/Off switch on the right. The switch says its state
+ * in words as well as colour: solid emerald with "On" in white, or a neutral track with "Off".
+ */
 function SwitchRow({ label, hint, checked, onChange }: { label: string; hint?: string; checked: boolean; onChange: (v: boolean) => void }) {
+  const { t } = useI18n();
   return (
-    <label className="toggle setting-row">
+    <label className="toggle setting-row" data-on={checked}>
       <span className="setting-text">
         <span>{label}</span>
         {hint && <small>{hint}</small>}
       </span>
-      <input type="checkbox" role="switch" checked={checked} onChange={(e) => onChange(e.target.checked)} />
+      <span className="switch-ctl">
+        <input type="checkbox" role="switch" checked={checked} onChange={(e) => onChange(e.target.checked)} />
+        <span className="switch-word" aria-hidden="true">
+          {checked ? t('read.on') : t('read.off')}
+        </span>
+      </span>
     </label>
   );
 }
@@ -236,7 +246,10 @@ function SettingsPopover({
         {prefs.colours && (
           <div className="settings-group">
             <span className="panel-label">{t('read.legend')}</span>
-            <TajwidLegend />
+            <TajwidLegend linked />
+            <Link className="legend-more" to="/tajwid">
+              {t('tajwid.legendLink')} <IconArrowR />
+            </Link>
           </div>
         )}
       </div>
@@ -278,6 +291,27 @@ export function ReadSurah() {
   const playback = useSurahPlayback(n, total, mode);
   const rec = useRecitation();
   useTitle(info ? info.tr : t('read.title'));
+
+  // /lire/2?v=255 (from the tajwīd cards): bring that verse into view once the text is there.
+  const [search] = useSearchParams();
+  const target = Number(search.get('v'));
+  const [flash, setFlash] = useState(0);
+  useEffect(() => {
+    if (!surah.data || !Number.isInteger(target) || target < 1 || target > surah.data.length) return;
+    const id = requestAnimationFrame(() => {
+      const el = document.querySelector<HTMLElement>(`.reader [data-ayah="${target}"]`);
+      if (!el) return;
+      el.scrollIntoView({ block: 'start' });
+      el.classList.add('is-target');
+      setFlash(target);
+    });
+    return () => cancelAnimationFrame(id);
+  }, [surah.data, target, n]);
+  useEffect(() => {
+    if (!flash) return;
+    const id = window.setTimeout(() => document.querySelectorAll('.reader .is-target').forEach((el) => el.classList.remove('is-target')), 2600);
+    return () => window.clearTimeout(id);
+  }, [flash]);
 
   // In whole-Qur'an mode, follow the recitation into the next surah if it was playing here.
   const wasHere = useRef(false);
@@ -349,8 +383,16 @@ export function ReadSurah() {
           >
             <IconType />
             <span className="settings-label">{t('read.settings')}</span>
-            {prefs.autoplay && <span className="pill-flag">{t('read.flagAuto')}</span>}
-            {prefs.autoplay && prefs.whole && <span className="pill-flag">{t('read.flagQuran')}</span>}
+            {/* One badge for the playback mode: solid when continuous, muted for a single verse. */}
+            {prefs.autoplay && prefs.whole ? (
+              <span className="mode-badge is-on">
+                {t('read.flagQuran')} 1<IconArrowR />114
+              </span>
+            ) : prefs.autoplay ? (
+              <span className="mode-badge is-on">{t('read.flagAuto')}</span>
+            ) : (
+              <span className="mode-badge">{t('read.flagSingle')}</span>
+            )}
             <span className="swatch-dot mini" data-swatch={prefs.surface} aria-hidden="true" />
           </button>
         </div>
