@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { excerpt, liveEntries, parseKey, parseReminder, reminderDue, searchNotes, shareSite, sortEntries, type Entry, type StudyRef } from '../src/lib/study';
+import { whatsappUrl, excerpt, liveEntries, parseKey, parseReminder, reminderDue, searchNotes, shareSite, sortEntries, type Entry, type StudyRef } from '../src/lib/study';
 import { goalsStore } from '../src/lib/userdata';
 import { localDay } from '../src/lib/progress';
 import { looksLikeBot, problems, sendSupport } from '../src/lib/support';
@@ -115,6 +115,19 @@ describe('sharing', () => {
     expect(writeText).toHaveBeenCalledWith('https://iqraharf.wise2know.com');
     const share = vi.fn(() => Promise.reject(new DOMException('no', 'NotAllowedError')));
     expect(await shareSite(data, { share, clipboard: { writeText } } as unknown as Navigator)).toBe('copied');
+  });
+});
+
+describe('sharing again after a first share (phones)', () => {
+  it('falls back to copying when the phone says the previous share is still open', async () => {
+    const writeText = vi.fn(() => Promise.resolve());
+    const share = vi.fn().mockResolvedValueOnce(undefined).mockRejectedValueOnce(new DOMException('An earlier share has not yet completed.', 'InvalidStateError'));
+    const nav = { share, clipboard: { writeText } } as unknown as Navigator;
+    expect(await shareSite({ title: 'a', text: 'b' }, nav)).toBe('shared');
+    expect(await shareSite({ title: 'a', text: 'b' }, nav)).toBe('copied');
+  });
+  it('builds a WhatsApp link with the message and the address', () => {
+    expect(whatsappUrl('Salam', 'https://iqraharf.wise2know.com')).toBe('https://wa.me/?text=Salam%20https%3A%2F%2Fiqraharf.wise2know.com');
   });
 });
 

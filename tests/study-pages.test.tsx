@@ -87,6 +87,24 @@ describe('share card', () => {
   });
 });
 
+describe('share card stays usable after sharing', () => {
+  it('keeps Share, WhatsApp, Copy link and the address on the Profile page after a share', async () => {
+    const share = vi.fn().mockResolvedValueOnce(undefined).mockRejectedValue(new DOMException('busy', 'InvalidStateError'));
+    Object.assign(navigator, { share, clipboard: { writeText: vi.fn(() => Promise.resolve()) } });
+    renderAt('/profile');
+    const shareBtn = () => screen.getByRole('button', { name: /^Share$/ });
+    fireEvent.click(shareBtn());
+    expect(await screen.findByText('Thank you for sharing.')).toBeTruthy();
+    fireEvent.click(shareBtn());
+    expect(await screen.findByText(/Link copied/)).toBeTruthy();
+    expect(shareBtn()).toBeTruthy();
+    expect(screen.getByRole('link', { name: /WhatsApp/ }).getAttribute('href')).toMatch(/^https:\/\/wa\.me\/\?text=.*iqraharf\.wise2know\.com/);
+    expect(screen.getByRole('button', { name: /Copy link/ })).toBeTruthy();
+    expect((screen.getByLabelText('Site address') as HTMLInputElement).value).toBe('https://iqraharf.wise2know.com');
+    delete (navigator as { share?: unknown }).share;
+  });
+});
+
 describe('support and terms', () => {
   it('renders the FAQ and a contact form with a hidden honeypot', () => {
     renderAt('/support');

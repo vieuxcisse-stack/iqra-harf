@@ -44,6 +44,8 @@ export const IconLink = () => (<svg {...base}><path d="M10 14a4.5 4.5 0 0 0 6.4 
 export const IconBell = () => (<svg {...base}><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15zM10 21h4" /></svg>);
 export const IconSearch = () => (<svg {...base}><circle cx="11" cy="11" r="7" /><path d="m20 20-4-4" /></svg>);
 export const IconChevron = () => (<svg {...base}><path d="m6 9 6 6 6-6" /></svg>);
+/** Speech bubble, for sending the link in a chat app. */
+export const IconChat = () => (<svg {...base}><path d="M4 19.5 5.3 15.6A8 8 0 1 1 8.6 18.8z" /></svg>);
 export const IconSend = () => (<svg {...base}><path d="M21 3 10 14M21 3l-7 18-4-7-7-4z" /></svg>);
 
 /** Google's "G" mark, in its own colours, as Google's sign-in branding asks. */

@@ -205,7 +205,9 @@ export async function shareSite(data: { title: string; text: string; url?: strin
       return 'shared';
     } catch (e) {
       if ((e as DOMException)?.name === 'AbortError') return 'cancelled';
-      // Some desktop browsers expose share() but refuse it: fall back to copying.
+      // Refused: a desktop browser that exposes share() but blocks it, or a phone that still
+      // thinks the previous share is open ("InvalidStateError" after coming back from WhatsApp).
+      // Fall back to copying; the card keeps the link and the other buttons on screen.
     }
   }
   return (await copyText(url, nav)) ? 'copied' : 'failed';
@@ -235,6 +237,9 @@ export async function copyText(text: string, nav: Navigator | undefined = typeof
     return false;
   }
 }
+
+/** A WhatsApp link that opens the app (or WhatsApp Web) with the message and the address filled in. */
+export const whatsappUrl = (text: string, url = SITE_URL) => `https://wa.me/?text=${encodeURIComponent(`${text} ${url}`)}`;
 
 /** Whether this browser has a share sheet (decides the button's label). */
 export const canShareNatively = () => typeof navigator !== 'undefined' && typeof navigator.share === 'function';

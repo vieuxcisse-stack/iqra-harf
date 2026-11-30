@@ -4579,15 +4579,25 @@ a.daily-mini:hover {
   max-width: 52ch;
 }
 .share-url {
-  margin-top: 8px !important;
-}
-.share-url a {
+  display: block;
+  width: 100%;
+  max-width: 340px;
+  min-height: 44px;
+  margin-top: 12px;
+  padding: 0 14px;
+  border: 1px solid var(--brand-line);
+  border-radius: var(--radius-sm);
+  background: color-mix(in srgb, var(--brand-bg-2) 70%, transparent);
   color: var(--brand-ink);
-  font-weight: 700;
-  text-decoration-color: color-mix(in srgb, var(--brand-gold) 80%, transparent);
-  text-decoration-thickness: 2px;
-  text-underline-offset: 0.25em;
-  overflow-wrap: anywhere;
+  font: 700 0.95rem var(--font);
+  text-overflow: ellipsis;
+}
+.share-url:focus {
+  outline: none;
+  border-color: var(--brand-ink);
+}
+.share-url::selection {
+  background: color-mix(in srgb, var(--brand-gold) 45%, transparent);
 }
 .share-actions {
   grid-column: 1 / -1;
@@ -4600,6 +4610,10 @@ a.daily-mini:hover {
   --edge: color-mix(in srgb, var(--brand-bg-2) 70%, black);
   background: var(--brand-ink);
   color: var(--brand-bg);
+}
+.share-card .btn svg {
+  width: 18px;
+  height: 18px;
 }
 .share-card .btn.share-alt {
   --edge: transparent;
@@ -4634,7 +4648,7 @@ a.daily-mini:hover {
   .share-actions {
     grid-column: auto;
     justify-content: flex-end;
-    max-width: 280px;
+    max-width: 330px;
   }
   .share-status {
     text-align: end;

@@ -3,9 +3,9 @@ import { Link } from 'react-router-dom';
 import { useI18n } from '../i18n';
 import { localDay } from '../lib/progress';
 import { GOAL_MAX, GOAL_PRESETS, goalsStore, useGoals } from '../lib/userdata';
-import { canShareNatively, copyText, reminderStore, shareSite, SITE_URL, useReminder, type ShareResult } from '../lib/study';
+import { canShareNatively, copyText, reminderStore, shareSite, SITE_URL, useReminder, whatsappUrl, type ShareResult } from '../lib/study';
 import { askNotify, iosNeedsInstall, notifySupport, useReminderDue, type NotifySupport } from '../lib/reminder';
-import { IconArrowR, IconBell, IconCheck, IconLink, IconShare, Logo } from './Icons';
+import { IconArrowR, IconBell, IconChat, IconCheck, IconLink, IconShare, Logo } from './Icons';
 import { Ring } from './Ring';
 
 /** Today's count against the target. */
@@ -237,14 +237,16 @@ export function ReminderBanner() {
 /* ------------------------------------------------------------------ share */
 
 /**
- * The "Share Iqra Harf" card: the system share sheet where there is one, otherwise copy the link,
- * with a confirmation either way. The link stays visible and selectable as a last resort.
+ * The "Share Iqra Harf" card: the system share sheet where there is one, WhatsApp, and Copy link,
+ * all always on screen, with the address in a field that can be selected by hand. Nothing here
+ * hides after a share: on phones the share sheet can fail to reopen after coming back from an app
+ * (Android reports the first share as still open), so every other way stays one tap away.
  */
 export function ShareCard() {
   const { t } = useI18n();
   const [result, setResult] = useState<ShareResult | null>(null);
   const [native] = useState(canShareNatively);
-  const display = SITE_URL.replace(/^https:\/\//, '');
+  const field = useId();
 
   useEffect(() => {
     if (!result || result === 'failed') return;
@@ -252,9 +254,10 @@ export function ShareCard() {
     return () => clearTimeout(id);
   }, [result]);
 
-  const share = async (copyOnly = false) => {
-    if (copyOnly) setResult((await copyText(SITE_URL)) ? 'copied' : 'failed');
-    else setResult(await shareSite({ title: t('app.name'), text: t('share.text') }));
+  const copy = async () => setResult((await copyText(SITE_URL)) ? 'copied' : 'failed');
+  const share = async () => {
+    const r = await shareSite({ title: t('app.name'), text: t('share.text') });
+    setResult(r === 'cancelled' ? null : r);
   };
 
   return (
@@ -265,28 +268,32 @@ export function ShareCard() {
       <div className="share-text">
         <h2 id="share-title">{t('share.title')}</h2>
         <p>{t('share.body')}</p>
-        <p className="share-url">
-          <span className="sr-only">{t('share.linkLabel')} </span>
-          <a href={SITE_URL} translate="no">
-            {display}
-          </a>
-        </p>
+        <label className="sr-only" htmlFor={field}>
+          {t('share.linkLabel')}
+        </label>
+        <input
+          id={field}
+          className="share-url"
+          type="text"
+          readOnly
+          value={SITE_URL}
+          translate="no"
+          onFocus={(e) => e.currentTarget.select()}
+          onClick={(e) => e.currentTarget.select()}
+        />
       </div>
       <div className="share-actions">
-        {native ? (
-          <>
-            <button type="button" className="btn share-main" onClick={() => void share()}>
-              <IconShare /> {t('share.button')}
-            </button>
-            <button type="button" className="btn share-alt" onClick={() => void share(true)}>
-              <IconLink /> {t('share.copy')}
-            </button>
-          </>
-        ) : (
-          <button type="button" className="btn share-main" onClick={() => void share(true)}>
-            {result === 'copied' ? <IconCheck /> : <IconLink />} {t('share.copy')}
+        {native && (
+          <button type="button" className="btn share-main" onClick={() => void share()}>
+            <IconShare /> {t('share.button')}
           </button>
         )}
+        <a className={`btn ${native ? 'share-alt' : 'share-main'}`} href={whatsappUrl(t('share.text'))} target="_blank" rel="noopener noreferrer">
+          <IconChat /> WhatsApp
+        </a>
+        <button type="button" className="btn share-alt" onClick={() => void copy()}>
+          {result === 'copied' ? <IconCheck /> : <IconLink />} {t('share.copy')}
+        </button>
         <p className="share-status" role="status">
           {result === 'copied' ? t('share.copied') : result === 'shared' ? t('share.shared') : result === 'failed' ? t('share.failed') : ''}
         </p>
