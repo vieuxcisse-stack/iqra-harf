@@ -6,6 +6,7 @@ import { dueKeys, useReview } from '../lib/review';
 import { IconAlef, IconChart, IconCheck, IconMoon, IconNight, IconOpen, IconBook, IconSun, IconSystem, Logo } from './Icons';
 import { UpdatePrompt } from './UpdatePrompt';
 import { MiniPlayer } from './MiniPlayer';
+import { AccountButton, AuthDialog } from './Account';
 import { prepare, wireMediaSession } from '../lib/recitation';
 
 const MODE_ICON: Record<Appearance, ReactNode> = {
@@ -23,6 +24,13 @@ function AppearanceMenu() {
   const wrap = useRef<HTMLDivElement>(null);
   const button = useRef<HTMLButtonElement>(null);
   const id = useId();
+
+  // Settings can arrive from another device through the cloud sync.
+  useEffect(() => {
+    const refresh = () => setMode(savedAppearance());
+    window.addEventListener('iqraharf:prefs', refresh);
+    return () => window.removeEventListener('iqraharf:prefs', refresh);
+  }, []);
 
   useEffect(() => {
     if (!open) return;
@@ -177,6 +185,7 @@ export function Layout() {
               {lang === 'fr' ? 'EN' : 'FR'}
             </button>
             <AppearanceMenu />
+            <AccountButton />
           </div>
         </div>
       </header>
@@ -192,6 +201,7 @@ export function Layout() {
       <MiniPlayer />
       <Tabs items={nav} className="bottomnav" withIcons />
       <UpdatePrompt />
+      <AuthDialog />
     </div>
   );
 }

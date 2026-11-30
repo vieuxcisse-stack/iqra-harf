@@ -2,6 +2,7 @@ import { useSyncExternalStore } from 'react';
 import { ayahAudio } from './audioIds';
 import { cue, getPlayer, loadManifest, onClipEnd, play, playingNow, preload, resolveClip, stop, subscribe as onAudioChange, type AudioManifest } from './audio';
 import { storage } from './storage';
+import { goalsStore } from './userdata';
 import { RECITERS } from '../content/reciters';
 import type { SurahInfo } from './quran';
 
@@ -32,6 +33,7 @@ export type Recitation = {
 export type Bookmark = { surah: number; ayah: number; mode: RecitationMode; at: number };
 
 const BOOKMARK_KEY = 'recitation.v1';
+export const BOOKMARK_CLEARED_KEY = 'recitation.clearedAt';
 
 let state: Recitation | null = null;
 const listeners = new Set<() => void>();
@@ -81,6 +83,13 @@ function saveBookmark(s: Recitation) {
 let bookmarkTick = 0;
 export function clearBookmark() {
   storage.remove(BOOKMARK_KEY);
+  // Remembered so that the cloud sync knows the bookmark was cleared, not just missing.
+  storage.set(BOOKMARK_CLEARED_KEY, String(Date.now()));
+  bookmarkTick++;
+  listeners.forEach((l) => l());
+}
+/** Re-reads the bookmark after something else wrote it (the cloud sync). */
+export function refreshBookmark() {
   bookmarkTick++;
   listeners.forEach((l) => l());
 }
@@ -180,6 +189,8 @@ onClipEnd((id) => {
   if (!state || id !== idFor(state.surah, state.ayah)) return;
   const { surah, ayah, mode } = state;
   const total = totalOf(surah, state.total);
+  // A verse heard to the end counts toward the daily reading goal.
+  goalsStore.countVerse();
   if (mode === 'single') return set({ ...state, playing: false });
   if (ayah < total) return void start(surah, ayah + 1, mode, total);
   if (mode === 'quran' && surah < 114) return void start(surah + 1, 1, mode);

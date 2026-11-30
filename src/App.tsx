@@ -9,6 +9,8 @@ import { ProgressPage } from './pages/Progress';
 import { ReviewPage } from './pages/Review';
 import { About } from './pages/About';
 import { NotFound } from './pages/NotFound';
+import { AuthPage } from './pages/Auth';
+import { ProfilePage } from './pages/Profile';
 
 export const routes = [
   {
@@ -23,6 +25,9 @@ export const routes = [
       { path: '/progres', element: <ProgressPage /> },
       { path: '/revision', element: <ReviewPage /> },
       { path: '/a-propos', element: <About /> },
+      { path: '/auth', element: <AuthPage /> },
+      { path: '/profile', element: <ProfilePage /> },
+      { path: '/profil', element: <ProfilePage /> },
       { path: '*', element: <NotFound /> },
     ],
   },

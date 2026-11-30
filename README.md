@@ -5,7 +5,7 @@ Learn to read the Qur'an letter by letter, with tajwīd. A free website and inst
 - 35 original lessons in 6 stages: letters, joined writing, short vowels, reading the muṣḥaf, tajwīd, and short surahs.
 - An exercise at the end of every lesson (70% to pass).
 - An alphabet reference and a reader for the whole muṣḥaf (Ḥafṣ ʿan ʿĀṣim, King Fahd Complex text).
-- No account needed. Progress is saved in the browser, and can be exported to a file. Sign-in for syncing is planned.
+- No account needed. Progress is saved in the browser and can be exported to a file. An optional account (email, Google or a sign-in link) syncs it across devices; see docs/DEPLOY.md.
 - Works offline once installed (PWA).
 
 ## Develop
