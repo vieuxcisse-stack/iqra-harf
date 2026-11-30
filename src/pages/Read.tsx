@@ -28,7 +28,7 @@ export function ReadIndex() {
       <input className="search" type="search" placeholder={t('read.search')} aria-label={t('read.search')} value={q} onChange={(e) => setQ(e.target.value)} />
       {error && (
         <p role="alert">
-          {t('read.error')} <button className="btn ghost" onClick={retry}>↻</button>
+          {t('read.error')} <button className="btn ghost" onClick={retry} aria-label={t('quiz.retry')}>↻</button>
         </p>
       )}
       {!data && !error && <p className="muted">{t('read.loading')}</p>}
@@ -64,7 +64,7 @@ export function ReadSurah() {
 
   return (
     <div className="container narrow" style={{ ['--qsize' as string]: `${size}rem` }}>
-      <nav className="crumbs">
+      <nav className="crumbs" aria-label="breadcrumb">
         <Link to="/lire">{t('read.back')}</Link>
       </nav>
       <header className="lesson-head" style={{ display: 'flex', justifyContent: 'space-between', gap: 16, flexWrap: 'wrap', alignItems: 'end' }}>

@@ -46,10 +46,10 @@ export function BlockView({ block }: { block: Block }) {
       );
     case 'tip':
       return (
-        <aside className="block tip">
+        <div className="block tip" role="note">
           <IconBulb />
           <p>{l(block.body)}</p>
-        </aside>
+        </div>
       );
     case 'letters':
       return (

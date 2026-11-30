@@ -11,7 +11,7 @@ export function SurahText({ n, colours = false }: { n: number; colours?: boolean
     return (
       <div className="card" role="alert">
         <p>{t('read.error')}</p>
-        <button className="btn secondary" onClick={retry}>↻</button>
+        <button className="btn secondary" onClick={retry} aria-label={t('quiz.retry')}>↻</button>
       </div>
     );
   if (!data) return <p className="muted">{t('read.loading')}</p>;

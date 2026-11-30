@@ -14,7 +14,7 @@ export function Learn() {
     <div className="container">
       <h1>{t('learn.title')}</h1>
       <p className="muted">{t('learn.intro')}</p>
-      <div className="progressbar" aria-label={t('progress.lessons', { done, total: LESSONS.length })}>
+      <div className="progressbar" role="progressbar" aria-valuemin={0} aria-valuemax={LESSONS.length} aria-valuenow={done} aria-label={t('progress.lessons', { done, total: LESSONS.length })}>
         <span style={{ width: `${(done / LESSONS.length) * 100}%` }} />
       </div>
       <p className="muted" style={{ fontSize: '0.9rem', marginTop: 6 }}>{t('progress.lessons', { done, total: LESSONS.length })}</p>

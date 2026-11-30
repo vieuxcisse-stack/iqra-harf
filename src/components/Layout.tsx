@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom';
 import { useI18n } from '../i18n';
 import { storage } from '../lib/storage';
@@ -21,8 +21,16 @@ export function Layout() {
   useEffect(() => {
     if (storage.get('theme')) document.documentElement.dataset.theme = theme;
   }, [theme]);
+  const first = useRef(true);
   useEffect(() => {
     window.scrollTo(0, 0);
+    // After an in-app navigation, move focus to the new page so screen readers announce it.
+    if (first.current) return void (first.current = false);
+    const h1 = document.querySelector<HTMLElement>('#main h1');
+    if (h1) {
+      h1.tabIndex = -1;
+      h1.focus({ preventScroll: true });
+    }
   }, [pathname]);
 
   const toggleTheme = () => {

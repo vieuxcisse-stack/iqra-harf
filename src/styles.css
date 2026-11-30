@@ -8,7 +8,7 @@
   --primary: #0f5e57;
   --primary-ink: #ffffff;
   --primary-soft: #e3efec;
-  --accent: #a87623;
+  --accent: #865c16;
   --accent-soft: #f6ead2;
   --good: #1f7a4a;
   --good-soft: #e2f2e8;
@@ -456,7 +456,8 @@ main {
   gap: 14px;
   grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
 }
-.features h3 {
+.features h2 {
+  font-size: 1.1rem;
   margin-bottom: 4px;
 }
 .features p {
@@ -1248,3 +1249,6 @@ dialog.sheet::backdrop {
 .switch { display: inline-flex; align-items: center; gap: 8px; font-size: 0.9rem; color: var(--muted); cursor: pointer; }
 .switch input { width: 18px; height: 18px; accent-color: var(--primary); }
 .example .ar.exact { color: var(--ink); }
+
+/* Page headings get focus after navigation; no ring needed there. */
+h1[tabindex='-1']:focus { outline: none; }

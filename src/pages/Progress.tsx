@@ -40,7 +40,7 @@ export function ProgressPage() {
         <div className="card stat">
           <div className="num">{done.length} / {LESSONS.length}</div>
           <div className="muted">{t('progress.lessons', { done: done.length, total: LESSONS.length })}</div>
-          <div className="progressbar" style={{ marginTop: 10 }}>
+          <div className="progressbar" style={{ marginTop: 10 }} aria-hidden="true">
             <span style={{ width: `${(done.length / LESSONS.length) * 100}%` }} />
           </div>
         </div>
