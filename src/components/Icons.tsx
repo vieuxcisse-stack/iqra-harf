@@ -17,6 +17,7 @@ export const IconBulb = () => (<svg {...base}><path d="M9 18h6M10 22h4M12 2a7 7 
 export const IconCheck = () => (<svg {...base}><path d="M20 6 9 17l-5-5" /></svg>);
 export const IconArrowR = () => (<svg {...base}><path d="M5 12h14M13 6l6 6-6 6" /></svg>);
 export const IconArrowL = () => (<svg {...base}><path d="M19 12H5M11 18l-6-6 6-6" /></svg>);
+export const IconMic = () => (<svg {...base}><rect x="9" y="2" width="6" height="12" rx="3" /><path d="M5 10a7 7 0 0 0 14 0M12 17v5M8 22h8" /></svg>);
 export const IconX = () => (<svg {...base}><path d="M18 6 6 18M6 6l12 12" /></svg>);
 
 export const Logo = () => (
