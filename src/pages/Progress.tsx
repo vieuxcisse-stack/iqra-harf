@@ -8,7 +8,10 @@ import { SyncCard } from '../components/SyncCard';
 import { dueKeys, reviewStore, useReview } from '../lib/review';
 import { localDay } from '../lib/progress';
 import { Ring } from '../components/Ring';
-import { IconArrowR } from '../components/Icons';
+import { IconArrowR, IconBookmark, IconNote, IconStar } from '../components/Icons';
+import { DailyTarget, ShareCard } from '../components/Engage';
+import { useBookmarks, useFavourites, useNotes } from '../lib/userdata';
+import { liveEntries } from '../lib/study';
 
 const WEEKS = 12;
 
@@ -49,6 +52,7 @@ export function ProgressPage() {
   const tried = LESSONS.filter((x) => progress.lessons[x.id]);
   const average = tried.length ? Math.round(tried.reduce((n, x) => n + progress.lessons[x.id].best, 0) / tried.length) : null;
   const active = recentDays(progress.days).filter((d) => d.on).length;
+  const nb = { f: liveEntries(useFavourites()).length, b: liveEntries(useBookmarks()).length, n: liveEntries(useNotes()).length };
 
   const exportFile = () => {
     const blob = new Blob([JSON.stringify(progress, null, 2)], { type: 'application/json' });
@@ -100,6 +104,19 @@ export function ProgressPage() {
           <span className="muted">{t('review.start')} <IconArrowR /></span>
         </Link>
       )}
+      <DailyTarget />
+      <Link className="card notebook-link" to="/carnet">
+        <span className="notebook-icons" aria-hidden="true">
+          <IconStar />
+          <IconBookmark />
+          <IconNote />
+        </span>
+        <span>
+          <strong>{t('notebook.title')}</strong>
+          <span className="muted">{t('notebook.summary', nb)}</span>
+        </span>
+        <IconArrowR />
+      </Link>
       <section className="activity" aria-labelledby="activity-title">
         <h2 id="activity-title">{t('progress.activity')}</h2>
         <Activity days={progress.days} label={t('progress.activityLabel', { n: active })} />
@@ -121,6 +138,7 @@ export function ProgressPage() {
           </ul>
         </section>
       )}
+      <ShareCard />
       <p className="muted">{t('progress.local')}</p>
       <section className="card" style={{ marginTop: 20 }}>
         <h2>{t('progress.sync.title')}</h2>

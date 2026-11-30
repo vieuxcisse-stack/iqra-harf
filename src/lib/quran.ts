@@ -35,6 +35,9 @@ function useJson<T>(url: string | null): State<T> & { retry: () => void } {
   return { ...state, retry: () => setTick((x) => x + 1) };
 }
 
+/** One surah's verses, from the same cached file as the reader. */
+export const loadSurah = (n: number) => getJson<string[]>(`/data/quran/${n}.json`);
+
 export const useSurahIndex = () => useJson<SurahInfo[]>('/data/quran/index.json');
 export const useSurah = (n: number | null) => useJson<string[]>(n ? `/data/quran/${n}.json` : null);
 /** One surah of a verse translation (see src/content/translations.ts). Pass null to skip loading. */

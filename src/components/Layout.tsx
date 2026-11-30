@@ -8,6 +8,11 @@ import { UpdatePrompt } from './UpdatePrompt';
 import { MiniPlayer } from './MiniPlayer';
 import { AccountButton, AuthDialog } from './Account';
 import { prepare, wireMediaSession } from '../lib/recitation';
+import { Announcer, NoteDialog } from './Study';
+import { ReminderBanner } from './Engage';
+import { startReminderClock } from '../lib/reminder';
+import { goalsStore } from '../lib/userdata';
+import { localDay } from '../lib/progress';
 
 const MODE_ICON: Record<Appearance, ReactNode> = {
   light: <IconSun />,
@@ -151,6 +156,19 @@ export function Layout() {
     wireMediaSession();
     void prepare();
   }, []);
+  // The daily reminder's notification, while the app is running (see src/lib/reminder.ts).
+  const tRef = useRef(t);
+  tRef.current = t;
+  useEffect(
+    () =>
+      startReminderClock(() => {
+        const g = goalsStore.get();
+        const left = Math.max(0, g.daily - (g.log[localDay(new Date())] ?? 0));
+        const t = tRef.current;
+        return { title: t('app.name'), body: g.daily > 0 ? t('reminder.notifBodyGoal', { n: left }) : t('reminder.notifBody') };
+      }),
+    [],
+  );
   const first = useRef(true);
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -191,18 +209,25 @@ export function Layout() {
         </div>
       </header>
       <main id="main">
+        <ReminderBanner />
         <Outlet />
       </main>
       <footer className="footer">
         <div className="container">
           <span>{t('footer.text')}</span>
-          <Link to="/a-propos">{t('nav.about')}</Link>
+          <nav className="footer-links" aria-label={t('footer.links')}>
+            <Link to="/a-propos">{t('nav.about')}</Link>
+            <Link to="/support">{t('nav.support')}</Link>
+            <Link to="/terms">{t('nav.terms')}</Link>
+          </nav>
         </div>
       </footer>
       <MiniPlayer />
       <Tabs items={nav} className="bottomnav" withIcons />
       <UpdatePrompt />
       <AuthDialog />
+      <NoteDialog />
+      <Announcer />
     </div>
   );
 }

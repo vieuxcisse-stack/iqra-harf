@@ -57,3 +57,44 @@ The top bar then shows a sign-in avatar. For local testing, copy `.env.example` 
 - On sign-in, each kind of data on the device is merged with the cloud copy without losing anything: a lesson completed anywhere stays completed, best scores and attempts keep the highest value, review items keep the furthest box, and settings, the goal and the bookmark keep the most recent change. Favourites, bookmarks and notes merge entry by entry, so a removal on one device is not undone by an older copy.
 - After that, changes are merged and uploaded a couple of seconds later. Offline changes wait on the device and go up when the connection returns, or when the app comes back to the foreground.
 - Signing out keeps everything on the device. *Delete my online copy* on the profile page removes the learner's rows from Supabase. Deleting the account itself is done from the Supabase dashboard (*Authentication → Users*), because it needs the service key.
+
+## Support contact form (optional)
+
+The contact form on `/support` is built and protected (a hidden honeypot field, a minimum fill
+time, required email and message), but no backend is chosen yet. Until `VITE_SUPPORT_ENDPOINT` is
+set at build time, the form shows "The contact form opens very soon" and its Send button stays
+off. Nothing is sent anywhere.
+
+The form sends one POST with these fields: `name`, `email`, `replyTo` (same as email), `subject`
+(prefixed with `[Iqra Harf]`), `message` and `lang`. Code: `src/lib/support.ts`.
+
+| Variable | Meaning |
+| --- | --- |
+| `VITE_SUPPORT_ENDPOINT` | The URL to post to. |
+| `VITE_SUPPORT_KEY` | Optional public access key, if the service asks for one in the body. |
+| `VITE_SUPPORT_KEY_FIELD` | The body field for that key (default `apiKey`). |
+| `VITE_SUPPORT_FORMAT` | `json` (default) or `form` (multipart form data). |
+
+Two ways to connect it:
+
+1. **Static Forms.** Create a form in your Static Forms account, take the submit URL and the
+   access key it gives you from their documentation, and set the four variables above to match
+   (their docs say which field name the key goes in and whether they expect JSON or form data).
+   The key ships in the page, which is how these services work; their own spam filter adds to
+   the honeypot.
+2. **A Cloudflare Pages Function.** Add `functions/api/support.ts` to the repository, set
+   `VITE_SUPPORT_ENDPOINT=/api/support`, and have the function forward the message to an email
+   service of your choice (keep that service's API key as a Pages secret, never as a `VITE_`
+   variable). The function should check the email and message again on the server and answer
+   with status 200 on success.
+
+Set the variables in Cloudflare Pages, Settings, Environment variables (Production and Preview),
+then redeploy. Test by sending yourself a message from the preview link.
+
+## Daily reminder notifications
+
+Nothing to set up. Reminders are local: an in-app banner, plus a system notification while the
+app is open or running in the background when the learner allows it. `public/sw-reminder.js` is
+loaded by the generated service worker (`importScripts` in `vite.config.ts`) so that tapping the
+notification opens the app. True background reminders (with the app closed) would need Web Push
+and a server, which the project does not have.

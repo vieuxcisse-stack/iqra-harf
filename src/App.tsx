@@ -12,6 +12,9 @@ import { NotFound } from './pages/NotFound';
 import { AuthPage } from './pages/Auth';
 import { ProfilePage } from './pages/Profile';
 import { TajwidPage } from './pages/Tajwid';
+import { NotebookPage } from './pages/Notebook';
+import { SupportPage } from './pages/Support';
+import { TermsPage } from './pages/Terms';
 
 export const routes = [
   {
@@ -28,6 +31,12 @@ export const routes = [
       { path: '/progres', element: <ProgressPage /> },
       { path: '/revision', element: <ReviewPage /> },
       { path: '/a-propos', element: <About /> },
+      { path: '/carnet', element: <NotebookPage /> },
+      { path: '/notebook', element: <Navigate to="/carnet" replace /> },
+      { path: '/support', element: <SupportPage /> },
+      { path: '/aide', element: <Navigate to="/support" replace /> },
+      { path: '/terms', element: <TermsPage /> },
+      { path: '/conditions', element: <Navigate to="/terms" replace /> },
       { path: '/auth', element: <AuthPage /> },
       { path: '/profile', element: <ProfilePage /> },
       { path: '/profil', element: <ProfilePage /> },

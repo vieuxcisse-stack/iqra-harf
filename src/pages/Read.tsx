@@ -11,7 +11,12 @@ import { chooseTranslation, translationFor, TRANSLATIONS } from '../content/tran
 import { ResumeCard } from '../components/MiniPlayer';
 import { useTitle } from '../lib/useTitle';
 import { NotFound } from './NotFound';
-import { IconArrowL, IconArrowR, IconPause, IconPlay, IconType } from '../components/Icons';
+import { IconArrowL, IconArrowR, IconBookmark, IconPause, IconPlay, IconStar, IconType } from '../components/Icons';
+import { useBookmarks } from '../lib/userdata';
+import { liveEntries } from '../lib/study';
+import { VerseActionBar } from '../components/Study';
+import { DailyMini } from '../components/Engage';
+import { useReadingCounter } from '../lib/readingCounter';
 
 /** Text sizes in rem. `qsize` keeps storing a plain number, as before. */
 const SIZES = [1.6, 2, 2.5, 3.1];
@@ -35,6 +40,7 @@ export function ReadIndex() {
       <h1>{t('read.title')}</h1>
       <p className="muted">{t('read.intro')}</p>
       <ResumeCard />
+      <ReadShortcuts />
       <input className="search" type="search" placeholder={t('read.search')} aria-label={t('read.search')} value={q} onChange={(e) => setQ(e.target.value)} />
       {error && (
         <p role="alert">
@@ -60,7 +66,31 @@ export function ReadIndex() {
   );
 }
 
-/** A settings row: the label on the left, a tactile On/Off switch on the right. */
+/** The latest manual bookmark ("Continue reading") and a link to the notebook, on the surah list. */
+function ReadShortcuts() {
+  const { t } = useI18n();
+  const marks = liveEntries(useBookmarks()).filter((e) => e.ref.type === 'verse');
+  const { data } = useSurahIndex();
+  const last = marks.sort((a, b) => b.at - a.at)[0];
+  const ref = last?.ref.type === 'verse' ? last.ref : null;
+  return (
+    <div className="read-shortcuts">
+      {ref && (
+        <Link className="chip-link" to={`/lire/${ref.surah}?v=${ref.ayah}`}>
+          <IconBookmark filled />
+          <span>
+            {t('notebook.resumeReading')} · {t('notebook.verseRef', { name: data?.[ref.surah - 1]?.tr ?? ref.surah, a: ref.ayah })}
+          </span>
+        </Link>
+      )}
+      <Link className="chip-link" to="/carnet">
+        <IconStar />
+        <span>{t('nav.notebook')}</span>
+      </Link>
+    </div>
+  );
+}
+
 /**
  * A settings row: the label on the left, an On/Off switch on the right. The switch says its state
  * in words as well as colour: solid emerald with "On" in white, or a neutral track with "Off".
@@ -291,6 +321,11 @@ export function ReadSurah() {
   const playback = useSurahPlayback(n, total, mode);
   const rec = useRecitation();
   useTitle(info ? info.tr : t('read.title'));
+  // Verses that stay on screen long enough count toward the daily reading target.
+  useReadingCounter(valid ? n : 0, surah.data);
+  // Passage mode: the verse whose tools are open in the floating bar.
+  const [selected, setSelected] = useState(-1);
+  useEffect(() => setSelected(-1), [n, prefs.autoplay]);
 
   // /lire/2?v=255 (from the tajwīd cards): bring that verse into view once the text is there.
   const [search] = useSearchParams();
@@ -350,7 +385,15 @@ export function ReadSurah() {
           <span className="surah-num">{n}</span>
           <h1>{info?.tr ?? '…'}</h1>
         </div>
-        {info && <p className="meta-line" style={{ marginTop: 8 }}><span>{info[lang]}</span><span>{t('read.ayahs', { n: info.ayahs })}</span></p>}
+        {info && (
+          <div className="reader-meta">
+            <p className="meta-line">
+              <span>{info[lang]}</span>
+              <span>{t('read.ayahs', { n: info.ayahs })}</span>
+            </p>
+            <DailyMini />
+          </div>
+        )}
       </header>
       <div className="reader-bar">
         <div className="reader-bar-row">
@@ -417,6 +460,20 @@ export function ReadSurah() {
           playing={playing}
           onPlay={playback.start}
           onToggleVerse={playback.toggleVerse}
+          selected={selected}
+          onSelect={(i) => setSelected((s) => (s === i ? -1 : i))}
+        />
+      )}
+      {prefs.autoplay && selected >= 0 && total > 0 && (
+        <VerseActionBar
+          surah={n}
+          ayah={selected + 1}
+          total={total}
+          onPlay={() => {
+            playback.start(selected);
+            setSelected(-1);
+          }}
+          onClose={() => setSelected(-1)}
         />
       )}
       <nav className="pager">

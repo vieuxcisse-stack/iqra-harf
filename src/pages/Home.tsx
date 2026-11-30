@@ -5,6 +5,7 @@ import { streak, useProgress } from '../lib/progress';
 import { dueKeys, useReview } from '../lib/review';
 import { IconArrowR } from '../components/Icons';
 import { Ring } from '../components/Ring';
+import { DailyMini, ShareCard, useToday } from '../components/Engage';
 
 export function Home() {
   const { t, l } = useI18n();
@@ -14,6 +15,7 @@ export function Home() {
   const next = LESSONS.find((x) => !progress.lessons[x.id]?.completed) ?? LESSONS[0];
   const done = LESSONS.filter((x) => progress.lessons[x.id]?.completed).length;
   const days = streak(progress.days);
+  const target = useToday();
 
   const facts = [
     ['home.feature.steps.title', 'home.feature.steps.body'],
@@ -72,6 +74,12 @@ export function Home() {
                 <span className="muted">{days > 0 ? t('home.streak.days', { n: days }) : t('home.streak.none')}</span>
               </span>
             </Link>
+            {target.goal > 0 && (
+              <Link className="card today-target" to="/progres#target">
+                <strong>{t('target.title')}</strong>
+                <DailyMini link={false} />
+              </Link>
+            )}
             {due > 0 && (
               <Link className="card review-cta" to="/revision" style={{ margin: 0 }}>
                 <strong>{t('review.due', { n: String(due) })}</strong>
@@ -81,6 +89,7 @@ export function Home() {
           </div>
         </div>
         {course}
+        <ShareCard />
       </div>
     );
   }
@@ -113,6 +122,7 @@ export function Home() {
           </div>
         ))}
       </dl>
+      <ShareCard />
     </div>
   );
 }

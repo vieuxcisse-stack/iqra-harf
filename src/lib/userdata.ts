@@ -30,6 +30,11 @@ export type Goals = {
 export type Profile = { version: 1; name: string; at: number };
 
 export const GOAL_CHOICES = [0, 5, 10, 20, 50];
+/** The preset pills of the daily target; any other number from 1 to GOAL_MAX can be typed in. */
+export const GOAL_PRESETS = [5, 10, 20];
+export const GOAL_MAX = 1000;
+/** Verses already counted today on this device (`goals.seen`), so a verse read and then heard counts once. */
+const SEEN_KEY = 'goals.seen';
 const LOG_DAYS = 120;
 export const NAME_MAX = 60;
 
@@ -75,7 +80,7 @@ const isText = (v: unknown): v is string => typeof v === 'string' && v.length <=
 const isTrue = (v: unknown): v is true => v === true;
 
 /** A small store over one localStorage key, with the same shape as progressStore. */
-function docStore<T>(key: string, parse: (d: unknown) => T) {
+export function docStore<T>(key: string, parse: (d: unknown) => T) {
   const load = () => {
     try {
       return parse(JSON.parse(storage.get(key) ?? 'null'));
@@ -147,10 +152,26 @@ export const goalsStore = (() => {
     setDaily(n: number, now = Date.now()) {
       s.replace({ ...s.get(), daily: n, at: now });
     },
-    countVerse(now = new Date()) {
+    /**
+     * Counts one verse read or heard today. With a `ref` (`2:255`), each verse counts at most once a
+     * day on this device, whether it was read on screen, heard, or both. Returns whether it counted.
+     */
+    countVerse(ref?: string, now = new Date()): boolean {
       const g = s.get();
       const d = localDay(now);
+      if (ref) {
+        let seen: { day: string; refs: string[] } = { day: d, refs: [] };
+        try {
+          const x = JSON.parse(storage.get(SEEN_KEY) ?? 'null');
+          if (isObj(x) && x.day === d && Array.isArray(x.refs)) seen = { day: d, refs: x.refs.filter((r): r is string => typeof r === 'string') };
+        } catch {
+          /* start a fresh day */
+        }
+        if (seen.refs.includes(ref)) return false;
+        storage.set(SEEN_KEY, JSON.stringify({ day: d, refs: [...seen.refs, ref].slice(-2000) }));
+      }
       s.replace({ ...g, log: trimLog({ ...g.log, [d]: (g.log[d] ?? 0) + 1 }) });
+      return true;
     },
   };
 })();
@@ -165,6 +186,9 @@ export const profileStore = (() => {
   };
 })();
 
+export const useFavourites = () => useSyncExternalStore(favouritesStore.subscribe, favouritesStore.get, favouritesStore.get);
+export const useBookmarks = () => useSyncExternalStore(bookmarksStore.subscribe, bookmarksStore.get, bookmarksStore.get);
+export const useNotes = () => useSyncExternalStore(notesStore.subscribe, notesStore.get, notesStore.get);
 export const useGoals = () => useSyncExternalStore(goalsStore.subscribe, goalsStore.get, goalsStore.get);
 export const useProfile = () => useSyncExternalStore(profileStore.subscribe, profileStore.get, profileStore.get);
 

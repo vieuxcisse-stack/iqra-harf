@@ -1,4 +1,6 @@
-const fr = {
+import { studyEn, studyFr } from './study';
+
+const frBase = {
   'app.name': 'Iqra Harf',
   'app.tagline': 'Apprendre à lire le Coran, lettre par lettre, avec le tajwīd.',
   'nav.home': 'Accueil',
@@ -284,7 +286,7 @@ const fr = {
   'profile.sync.error': "La dernière synchronisation a échoué. Vos données restent en sécurité sur cet appareil.",
   'profile.sync.idle': "Prêt à synchroniser.",
   'profile.sync.now': "Synchroniser maintenant",
-  'profile.sync.what': "Ce qui est synchronisé : leçons et scores, révisions, marque-page de récitation, réglages de lecture et objectif du jour.",
+  'profile.sync.what': "Ce qui est synchronisé : leçons et scores, révisions, dernière écoute, réglages de lecture, objectif de lecture, favoris, marque-pages et notes. Le rappel quotidien reste sur chaque appareil.",
   'profile.goal.title': "Objectif du jour",
   'profile.goal.intro': "Combien de versets voulez-vous écouter chaque jour ? Chaque verset écouté jusqu'au bout compte.",
   'profile.goal.label': "Versets par jour",
@@ -304,9 +306,11 @@ const fr = {
   'progress.account.manage': "Gérer le compte",
 };
 
+const fr = { ...frBase, ...studyFr };
 export type StringKey = keyof typeof fr;
 
 const en: Record<StringKey, string> = {
+  ...studyEn,
   'app.name': 'Iqra Harf',
   'app.tagline': "Learn to read the Qur'an, letter by letter, with tajwīd.",
   'nav.home': 'Home',
@@ -592,7 +596,7 @@ const en: Record<StringKey, string> = {
   'profile.sync.error': "The last sync failed. Your data is still safe on this device.",
   'profile.sync.idle': "Ready to sync.",
   'profile.sync.now': "Sync now",
-  'profile.sync.what': "What syncs: lessons and scores, reviews, your recitation bookmark, reading settings and your daily goal.",
+  'profile.sync.what': "What syncs: lessons and scores, reviews, where you last listened, reading settings, your daily target, favourites, bookmarks and notes. The daily reminder stays on each device.",
   'profile.goal.title': "Daily goal",
   'profile.goal.intro': "How many verses would you like to listen to each day? Every verse heard to the end counts.",
   'profile.goal.label': "Verses a day",

@@ -29,6 +29,8 @@ export default defineConfig({
         globPatterns: ['**/*.{js,css,html,svg,png,woff2}', 'audio/manifest.json', 'data/quran/index.json'],
         globIgnores: ['**/*{cyrillic,greek,vietnamese}*'],
         navigateFallback: '/index.html',
+        // Opens the app when the daily reminder notification is tapped (public/sw-reminder.js).
+        importScripts: ['/sw-reminder.js'],
         runtimeCaching: [
           {
             urlPattern: ({ url }) => url.pathname.startsWith('/data/quran/'),

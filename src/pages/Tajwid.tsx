@@ -10,6 +10,7 @@ import { useRecitation } from '../lib/recitation';
 import { RECITERS } from '../content/reciters';
 import { RULE_CARDS, TIERS, type RuleCard, type RuleColour, type RuleExample, type Tier } from '../content/tajwidRules';
 import { Reciter } from '../components/Reciter';
+import { RuleFavourite } from '../components/Study';
 import { RichText } from '../components/RichText';
 import { IconArrowR, IconMute, IconPause, IconPlay, IconX } from '../components/Icons';
 import type { L10n } from '../types';
@@ -179,6 +180,7 @@ function RuleCardView({ card: c, other }: { card: RuleCard; other: 'fr' | 'en' }
           <p className="rule-other" lang={other}>{c.title[other]}</p>
         </div>
         <p className="rule-ar ar" lang="ar" translate="no">{c.ar}</p>
+        <RuleFavourite slug={c.slug} title={lr(c.title)} />
       </header>
 
       <ul className="rule-meta" aria-label={t('tajwid.about')}>
