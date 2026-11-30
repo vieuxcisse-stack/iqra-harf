@@ -173,33 +173,50 @@ describe('reader', () => {
   it('switches the English translation to the public-domain Pickthall', async () => {
     storage.set('translation', 'on');
     const { container } = renderAt('/lire/112', 'en');
-    fireEvent.click(screen.getByRole('button', { name: /Display/ }));
+    fireEvent.click(screen.getByRole('button', { name: /^Settings/ }));
     fireEvent.click(screen.getByRole('radio', { name: /Marmaduke Pickthall/ }));
     await screen.findByText('Translation: Marmaduke Pickthall');
     await waitFor(() => expect(container.querySelector('.tr')?.textContent).toBe('Say: He is Allah, the One'));
     expect(storage.get('translationEdition.en')).toBe('en-pickthall');
   });
 
-  it('folds the display controls away a moment after a choice', async () => {
-    renderAt('/lire/112');
-    const pill = screen.getByRole('button', { name: /Display/ });
+  it('keeps every setting in one popover that closes on its own', async () => {
+    const { container } = renderAt('/lire/112');
+    const pill = screen.getByRole('button', { name: /^Settings/ });
+    // The legend lives in the popover now, not above the text.
+    expect(container.querySelector('.reader > .legend')).toBeNull();
     fireEvent.click(pill);
     expect(pill.getAttribute('aria-expanded')).toBe('true');
+    const pop = screen.getByRole('region', { name: 'Settings' });
+    expect(pop.querySelector('.legend')).toBeTruthy();
+    // A change, then 3.5 seconds idle: it closes.
     fireEvent.click(screen.getByRole('radio', { name: /Parchment/ }));
     expect(storage.get('surface')).toBe('parchment');
-    await waitFor(() => expect(pill.getAttribute('aria-expanded')).toBe('false'), { timeout: 2000 });
-  });
+    await waitFor(() => expect(pill.getAttribute('aria-expanded')).toBe('false'), { timeout: 4500 });
+    // A tap on the text closes it too.
+    fireEvent.click(pill);
+    fireEvent.pointerDown(container.querySelector('.ayah-cards')!);
+    expect(pill.getAttribute('aria-expanded')).toBe('false');
+    // So does Play.
+    fireEvent.click(pill);
+    const play = await ready('Play verse 1');
+    await act(async () => fireEvent.click(play));
+    expect(pill.getAttribute('aria-expanded')).toBe('false');
+  }, 10000);
 
   it('saves each switch under its own key and keeps the old ones', async () => {
     renderAt('/lire/112');
-    fireEvent.click(screen.getByRole('switch', { name: 'Autoplay' }));
-    fireEvent.click(screen.getByRole('switch', { name: 'Translation' }));
-    fireEvent.click(screen.getByRole('switch', { name: 'Tajwīd colours' }));
-    fireEvent.click(screen.getByRole('switch', { name: "Whole Qur'an (1 to 114)" }));
+    fireEvent.click(screen.getByRole('button', { name: /^Settings/ }));
+    fireEvent.click(screen.getByRole('switch', { name: /^Autoplay/ }));
+    fireEvent.click(screen.getByRole('switch', { name: /^Translation/ }));
+    fireEvent.click(screen.getByRole('switch', { name: /^Tajwīd colours/ }));
+    fireEvent.click(screen.getByRole('switch', { name: /^Whole Qur'an \(1 to 114\)/ }));
     expect(storage.get('autoplay')).toBe('on');
     expect(storage.get('translation')).toBe('on');
     expect(storage.get('tajwid')).toBe('off');
     expect(storage.get('wholeQuran')).toBe('on');
+    // The pill shows which continuous modes are on.
+    expect(screen.getByRole('button', { name: /^Settings/ }).textContent).toContain("AutoQur'an");
   });
 
   it('flows verse to verse, then goes back to verse 1 ready for the next Play', async () => {
