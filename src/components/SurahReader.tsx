@@ -154,14 +154,14 @@ export function SurahReader({ n, verses, autoplay, translation, edition, colours
         {lines ? (
           verses.map((v, i) => (
             <div key={i} className={`flow-ayah ${active === i ? 'is-active' : ''}`} data-ayah={i + 1}>
-              <p className="ar" lang="ar">
+              <p className="ar" lang="ar" translate="no">
                 <span className="ayah-text">{text(v)}</span> {marker(i)}
               </p>
               {trLine(i)}
             </div>
           ))
         ) : (
-          <p className="ar flow" lang="ar">
+          <p className="ar flow" lang="ar" translate="no">
             {verses.map((v, i) => (
               <span key={i} className={`ayah-text ${active === i ? 'is-active' : ''}`} data-ayah={i + 1}>
                 {text(v)} {marker(i)}{' '}
@@ -199,7 +199,7 @@ export function SurahReader({ n, verses, autoplay, translation, edition, colours
                 />
               </span>
             </header>
-            <p className="ar" lang="ar">
+            <p className="ar" lang="ar" translate="no">
               {text(v)}
             </p>
             {trLine(i)}
