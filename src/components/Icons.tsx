@@ -22,6 +22,7 @@ export const IconReplay = () => (<svg {...base}><path d="M3 12a9 9 0 1 0 3-6.7L3
 export const IconNight = () => (<svg {...base}><path d="M19 14.5A7.5 7.5 0 1 1 9.5 5a6 6 0 0 0 9.5 9.5z" /><path d="M17 3v4M15 5h4" /></svg>);
 export const IconSystem = () => (<svg {...base}><rect x="3" y="4" width="18" height="12" rx="2" /><path d="M8 20h8M12 16v4" /></svg>);
 export const IconType = () => (<svg {...base}><path d="M4 19 9 5l5 14M5.8 14h6.4M15 19l3-8 3 8M16 16.5h4" /></svg>);
+export const IconNext = () => (<svg {...base}><path d="M5 5v14l10-7z" fill="currentColor" stroke="none" /><path d="M19 5v14" /></svg>);
 export const IconX = () => (<svg {...base}><path d="M18 6 6 18M6 6l12 12" /></svg>);
 
 export const Logo = () => (

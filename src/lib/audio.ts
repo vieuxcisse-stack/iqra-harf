@@ -126,9 +126,11 @@ function watchStop() {
   if (stopAt !== null && player && !player.paused) requestAnimationFrame(watchStop);
 }
 
-export function play(id: string, clip: Playable) {
+/** The single shared <audio> element, created on first use. */
+export function getPlayer(): HTMLAudioElement {
   if (!player) {
     player = new Audio();
+    player.preload = 'auto';
     // timeupdate only fires about four times a second, so a word clip is also watched every frame.
     player.addEventListener('timeupdate', checkStop);
     player.addEventListener('ended', () => {
@@ -141,21 +143,62 @@ export function play(id: string, clip: Playable) {
       current = null;
       emit();
     });
+    // Pausing from outside the app (lock screen, headphones, another app taking audio).
+    player.addEventListener('pause', () => {
+      // Checked when the event runs: switching files also fires 'pause', but by then play() has
+      // started the new file and the player is no longer paused.
+      if (current !== null && player!.paused && !player!.ended) {
+        current = null;
+        emit();
+      }
+    });
   }
+  return player;
+}
+
+const sameSrc = (p: HTMLAudioElement, url: string) => p.src === new URL(url, location.href).href;
+
+/**
+ * Loads a clip into the player without playing it, so the next press of Play (in the app or on
+ * the lock screen) starts there.
+ */
+export function cue(clip: Playable) {
+  const p = getPlayer();
+  if (!p.paused) p.pause();
+  if (!sameSrc(p, clip.url)) p.src = clip.url;
+  try {
+    p.currentTime = clip.start ?? 0;
+  } catch {
+    /* not loaded yet */
+  }
+  stopAt = null;
+  if (current !== null) {
+    current = null;
+    emit();
+  }
+}
+
+/**
+ * Plays a clip. Playing the clip that is already playing pauses it. With `resume`, a clip that
+ * is already loaded carries on from where it was paused instead of starting over.
+ */
+export function play(id: string, clip: Playable, opts: { resume?: boolean } = {}) {
+  const player = getPlayer();
   if (current === id && !player.paused) {
     player.pause();
     current = null;
     emit();
     return;
   }
-  if (player.src !== new URL(clip.url, location.href).href) player.src = clip.url;
-  const start = clip.start ?? 0;
+  const resuming = !!opts.resume && sameSrc(player, clip.url) && player.currentTime > 0 && !player.ended;
+  if (!sameSrc(player, clip.url)) player.src = clip.url;
+  const start = resuming ? player.currentTime : (clip.start ?? 0);
   // Some browsers ignore a seek before the file's length is known, so seek again once it is.
   if (player.readyState < 1 && start > 0) {
     const p = player;
     p.addEventListener('loadedmetadata', () => (p.currentTime = start), { once: true });
   }
-  player.currentTime = start;
+  if (!resuming) player.currentTime = start;
   stopAt = clip.end ?? null;
   current = id;
   emit();
@@ -170,7 +213,7 @@ export function play(id: string, clip: Playable) {
     });
 }
 
-const subscribe = (l: () => void) => {
+export const subscribe = (l: () => void) => {
   listeners.add(l);
   return () => listeners.delete(l);
 };

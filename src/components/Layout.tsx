@@ -5,6 +5,8 @@ import { APPEARANCES, savedAppearance, setAppearance, type Appearance } from '..
 import { dueKeys, useReview } from '../lib/review';
 import { IconAlef, IconChart, IconCheck, IconMoon, IconNight, IconOpen, IconBook, IconSun, IconSystem, Logo } from './Icons';
 import { UpdatePrompt } from './UpdatePrompt';
+import { MiniPlayer } from './MiniPlayer';
+import { prepare, wireMediaSession } from '../lib/recitation';
 
 const MODE_ICON: Record<Appearance, ReactNode> = {
   light: <IconSun />,
@@ -137,6 +139,10 @@ export function Layout() {
   const { pathname } = useLocation();
   const due = dueKeys(useReview()).length;
 
+  useEffect(() => {
+    wireMediaSession();
+    void prepare();
+  }, []);
   const first = useRef(true);
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -183,6 +189,7 @@ export function Layout() {
           <Link to="/a-propos">{t('nav.about')}</Link>
         </div>
       </footer>
+      <MiniPlayer />
       <Tabs items={nav} className="bottomnav" withIcons />
       <UpdatePrompt />
     </div>

@@ -1,11 +1,14 @@
-import { useMemo, useState } from 'react';
-import { Link, useParams } from 'react-router-dom';
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { Link, useNavigate, useParams } from 'react-router-dom';
 import { useI18n } from '../i18n';
 import { useSurah, useSurahIndex } from '../lib/quran';
 import { SurahReader, useSurahPlayback } from '../components/SurahReader';
 import { savedSurface, SURFACES, type Surface } from '../lib/theme';
 import { TajwidLegend } from '../components/TajwidText';
 import { storage } from '../lib/storage';
+import { useRecitation } from '../lib/recitation';
+import { chooseTranslation, translationFor, TRANSLATIONS } from '../content/translations';
+import { ResumeCard } from '../components/MiniPlayer';
 import { useTitle } from '../lib/useTitle';
 import { NotFound } from './NotFound';
 import { IconArrowL, IconArrowR, IconPause, IconPlay, IconType } from '../components/Icons';
@@ -31,6 +34,7 @@ export function ReadIndex() {
     <div className="container">
       <h1>{t('read.title')}</h1>
       <p className="muted">{t('read.intro')}</p>
+      <ResumeCard />
       <input className="search" type="search" placeholder={t('read.search')} aria-label={t('read.search')} value={q} onChange={(e) => setQ(e.target.value)} />
       {error && (
         <p role="alert">
@@ -56,12 +60,15 @@ export function ReadIndex() {
   );
 }
 
-function Switch({ label, short, checked, onChange }: { label: string; short: string; checked: boolean; onChange: (v: boolean) => void }) {
+/** A settings row: the label on the left, a tactile On/Off switch on the right. */
+function SwitchRow({ label, hint, checked, onChange }: { label: string; hint?: string; checked: boolean; onChange: (v: boolean) => void }) {
   return (
-    <label className="toggle" title={label}>
-      <input type="checkbox" role="switch" checked={checked} aria-label={label} onChange={(e) => onChange(e.target.checked)} />
-      <span className="toggle-long">{label}</span>
-      <span className="toggle-short" aria-hidden="true">{short}</span>
+    <label className="toggle setting-row">
+      <span className="setting-text">
+        <span>{label}</span>
+        {hint && <small>{hint}</small>}
+      </span>
+      <input type="checkbox" role="switch" checked={checked} onChange={(e) => onChange(e.target.checked)} />
     </label>
   );
 }
@@ -71,30 +78,228 @@ const onOff = (key: string, fallback: boolean) => {
   return v === 'on' ? true : v === 'off' ? false : fallback;
 };
 
+const SIZE_NAMES = ['sm', 'md', 'lg', 'xl'];
+
+type Prefs = {
+  autoplay: boolean;
+  whole: boolean;
+  translation: boolean;
+  colours: boolean;
+  size: number;
+  surface: Surface;
+  edition: string;
+};
+
+/**
+ * Every reading preference in one popover under the slim bar: the four switches, text size,
+ * reading surface, the English edition and the tajwīd legend. It closes on a tap outside, on
+ * Escape, when Play is pressed (the parent closes it), and 3.5 seconds after a change if the
+ * learner does nothing else.
+ */
+function SettingsPopover({
+  open,
+  setOpen,
+  prefs,
+  change,
+  pill,
+}: {
+  open: boolean;
+  setOpen: (o: boolean) => void;
+  prefs: Prefs;
+  change: <K extends keyof Prefs>(key: K, value: Prefs[K]) => void;
+  pill: React.RefObject<HTMLButtonElement | null>;
+}) {
+  const { t, lang } = useI18n();
+  const box = useRef<HTMLDivElement>(null);
+  const timer = useRef<number | undefined>(undefined);
+  const changed = useRef(false);
+  const editions = TRANSLATIONS[lang];
+
+  const arm = () => {
+    window.clearTimeout(timer.current);
+    if (!changed.current) return;
+    timer.current = window.setTimeout(() => {
+      // Never close under the keyboard focus.
+      if (box.current?.contains(document.activeElement) && document.activeElement?.matches(':focus-visible')) return arm();
+      setOpen(false);
+    }, 3500);
+  };
+  const set = <K extends keyof Prefs>(key: K, value: Prefs[K]) => {
+    change(key, value);
+    changed.current = true;
+    arm();
+  };
+
+  useEffect(() => {
+    if (!open) {
+      changed.current = false;
+      window.clearTimeout(timer.current);
+      return;
+    }
+    const outside = (e: PointerEvent) => {
+      const target = e.target as Node;
+      if (!box.current?.contains(target) && !pill.current?.contains(target)) setOpen(false);
+    };
+    const key = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setOpen(false);
+        pill.current?.focus();
+      }
+    };
+    document.addEventListener('pointerdown', outside);
+    document.addEventListener('keydown', key);
+    return () => {
+      document.removeEventListener('pointerdown', outside);
+      document.removeEventListener('keydown', key);
+      window.clearTimeout(timer.current);
+    };
+  }, [open]);
+
+  return (
+    <div
+      ref={box}
+      className="settings-pop"
+      id="reader-settings"
+      data-open={open}
+      inert={!open}
+      role="region"
+      aria-label={t('read.settings')}
+      onPointerMove={arm}
+      onPointerDown={arm}
+    >
+      <div className="settings-inner">
+        <div className="settings-group">
+          <SwitchRow label={t('read.autoplay')} hint={t('read.autoplayHint')} checked={prefs.autoplay} onChange={(v) => set('autoplay', v)} />
+          {prefs.autoplay && (
+            <SwitchRow label={t('read.wholeQuran')} hint={t('read.wholeQuranHint')} checked={prefs.whole} onChange={(v) => set('whole', v)} />
+          )}
+          <SwitchRow label={t('read.translation')} checked={prefs.translation} onChange={(v) => set('translation', v)} />
+          <SwitchRow label={t('read.colours')} checked={prefs.colours} onChange={(v) => set('colours', v)} />
+        </div>
+        <div className="settings-group settings-wrap">
+          <div className="panel-group">
+            <span className="panel-label" id="size-label">{t('read.size')}</span>
+            <div className="segmented" role="group" aria-labelledby="size-label">
+              {SIZES.map((v, i) => (
+                <button
+                  key={v}
+                  type="button"
+                  className={`a-${SIZE_NAMES[i]}`}
+                  aria-pressed={nearest(prefs.size) === v}
+                  aria-label={t('read.sizeOption', { n: i + 1 })}
+                  onClick={() => set('size', v)}
+                >
+                  A
+                </button>
+              ))}
+            </div>
+          </div>
+          <div className="panel-group">
+            <span className="panel-label" id="surface-label">{t('read.surface')}</span>
+            <div className="surfaces" role="radiogroup" aria-labelledby="surface-label">
+              {SURFACES.map((sf) => (
+                <button
+                  key={sf}
+                  type="button"
+                  role="radio"
+                  aria-checked={prefs.surface === sf}
+                  className="surface-chip"
+                  data-swatch={sf}
+                  onClick={() => set('surface', sf)}
+                >
+                  <span className="swatch-dot" aria-hidden="true" />
+                  {t(`read.surface.${sf}`)}
+                </button>
+              ))}
+            </div>
+          </div>
+          {prefs.translation && editions.length > 1 && (
+            <div className="panel-group">
+              <span className="panel-label" id="edition-label">{t('read.translationEdition')}</span>
+              <div className="surfaces" role="radiogroup" aria-labelledby="edition-label">
+                {editions.map((ed) => (
+                  <button
+                    key={ed.edition}
+                    type="button"
+                    role="radio"
+                    aria-checked={prefs.edition === ed.edition}
+                    className="surface-chip edition-chip"
+                    onClick={() => set('edition', ed.edition)}
+                  >
+                    {ed.name} <small>{ed.year}</small>
+                  </button>
+                ))}
+              </div>
+            </div>
+          )}
+        </div>
+        {prefs.colours && (
+          <div className="settings-group">
+            <span className="panel-label">{t('read.legend')}</span>
+            <TajwidLegend />
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}
+
 export function ReadSurah() {
   const { n: raw } = useParams();
   const n = Number(raw);
   const { t, lang } = useI18n();
+  const navigate = useNavigate();
   const { data } = useSurahIndex();
   const info = data?.find((s) => s.n === n);
-  const [size, setSize] = useState(() => Number(storage.get('qsize')) || 2);
-  const [colours, setColours] = useState(() => storage.get('tajwid') !== 'off');
-  const [autoplay, setAutoplay] = useState(() => onOff('autoplay', false));
-  const [translation, setTranslation] = useState(() => onOff('translation', false));
-  const [surface, setSurface] = useState<Surface>(savedSurface);
-  const [panel, setPanel] = useState(false);
-  const surah = useSurah(Number.isInteger(n) && n >= 1 && n <= 114 ? n : null);
+  const [prefs, setPrefs] = useState<Prefs>(() => ({
+    autoplay: onOff('autoplay', false),
+    whole: onOff('wholeQuran', false),
+    translation: onOff('translation', false),
+    colours: storage.get('tajwid') !== 'off',
+    size: Number(storage.get('qsize')) || 2,
+    surface: savedSurface(),
+    edition: translationFor(lang).edition,
+  }));
+  useEffect(() => setPrefs((p) => ({ ...p, edition: translationFor(lang).edition })), [lang]);
+  const [open, setOpen] = useState(false);
+  const pill = useRef<HTMLButtonElement>(null);
+  const valid = Number.isInteger(n) && n >= 1 && n <= 114;
+  const surah = useSurah(valid ? n : null);
   const total = surah.data?.length ?? 0;
-  const playback = useSurahPlayback(n, total, autoplay);
+  const mode = prefs.autoplay ? (prefs.whole ? 'quran' : 'surah') : 'single';
+  const playback = useSurahPlayback(n, total, mode);
+  const rec = useRecitation();
   useTitle(info ? info.tr : t('read.title'));
 
-  if (!Number.isInteger(n) || n < 1 || n > 114) return <NotFound />;
+  // In whole-Qur'an mode, follow the recitation into the next surah if it was playing here.
+  const wasHere = useRef(false);
+  useEffect(() => {
+    if (rec?.playing && rec.surah === n) wasHere.current = true;
+    else if (wasHere.current && rec?.playing && rec.mode === 'quran' && rec.surah === n + 1) {
+      wasHere.current = false;
+      navigate(`/lire/${n + 1}`);
+    } else if (!rec?.playing) wasHere.current = false;
+  }, [rec, n, navigate]);
 
-  const save = (key: string, v: boolean) => storage.set(key, v ? 'on' : 'off');
-  const playing = playback.active >= 0;
+  if (!valid) return <NotFound />;
+
+  // Each preference keeps its own storage key, exactly as before.
+  const change = <K extends keyof Prefs>(key: K, value: Prefs[K]) => {
+    setPrefs((p) => ({ ...p, [key]: value }));
+    const v = value as unknown;
+    if (key === 'autoplay') storage.set('autoplay', v ? 'on' : 'off');
+    if (key === 'whole') storage.set('wholeQuran', v ? 'on' : 'off');
+    if (key === 'translation') storage.set('translation', v ? 'on' : 'off');
+    if (key === 'colours') storage.set('tajwid', v ? 'on' : 'off');
+    if (key === 'size') storage.set('qsize', String(v));
+    if (key === 'surface') storage.set('surface', String(v));
+    if (key === 'edition') chooseTranslation(lang, String(v));
+  };
+  const { playing, current, resumeAt } = playback;
+  const shown = current >= 0 ? current : resumeAt;
 
   return (
-    <div className="container narrow reader" data-surface={surface} style={{ ['--qsize' as string]: `${size}rem` }}>
+    <div className="container narrow reader" data-surface={prefs.surface} style={{ ['--qsize' as string]: `${prefs.size}rem` }}>
       <nav className="crumbs" aria-label="breadcrumb">
         <Link to="/lire">{t('read.back')}</Link>
       </nav>
@@ -107,109 +312,42 @@ export function ReadSurah() {
       </header>
       <div className="reader-bar">
         <div className="reader-bar-row">
-          {autoplay && (
-            <button
-              type="button"
-              className={`btn play-all ${playing ? 'is-playing' : ''}`}
-              disabled={!playback.ready || !total}
-              onClick={() => (playing ? playback.stop() : playback.start(playback.last))}
-              title={playing ? t('read.nowPlaying', { n: playback.active + 1 }) : undefined}
-            >
-              {playing ? <IconPause /> : <IconPlay />}
-              <span className="play-all-text">
-                {playing ? t('read.pause') : playback.last > 0 ? t('read.resume', { n: playback.last + 1 }) : t('read.playAll')}
-              </span>
-            </button>
-          )}
-          <div className="switches">
-            <Switch
-              label={t('read.autoplay')}
-              short={t('read.autoplayShort')}
-              checked={autoplay}
-              onChange={(v) => {
-                setAutoplay(v);
-                save('autoplay', v);
-              }}
-            />
-            <Switch
-              label={t('read.translation')}
-              short={t('read.translation')}
-              checked={translation}
-              onChange={(v) => {
-                setTranslation(v);
-                save('translation', v);
-              }}
-            />
-            <Switch
-              label={t('read.colours')}
-              short={t('read.coloursShort')}
-              checked={colours}
-              onChange={(v) => {
-                setColours(v);
-                storage.set('tajwid', v ? 'on' : 'off');
-              }}
-            />
-          </div>
           <button
             type="button"
-            className="icon-btn display-btn"
-            aria-expanded={panel}
-            aria-controls="reader-display"
-            onClick={() => setPanel((p) => !p)}
-            title={t('read.display')}
+            className={`play play-main ${playing ? 'playing' : ''}`}
+            disabled={!playback.ready || !total}
+            onClick={() => {
+              setOpen(false);
+              if (playing) playback.pause();
+              else playback.play();
+            }}
+            aria-label={
+              playing ? t('read.pause') : !prefs.autoplay ? t('read.playAyah', { n: shown + 1 }) : resumeAt > 0 ? t('read.resume', { n: resumeAt + 1 }) : t('read.playAll')
+            }
+            title={playing ? t('read.pause') : prefs.autoplay ? t('read.playAll') : t('read.playAyah', { n: shown + 1 })}
+          >
+            {playing ? <IconPause /> : <IconPlay />}
+          </button>
+          <span className="play-status" aria-live="polite">
+            {total > 0 && t('read.verseOf', { n: shown + 1, total })}
+          </span>
+          <button
+            ref={pill}
+            type="button"
+            className="settings-pill"
+            aria-expanded={open}
+            aria-controls="reader-settings"
+            onClick={() => setOpen((o) => !o)}
           >
             <IconType />
-            <span className="display-text">{t('read.display')}</span>
+            <span className="settings-label">{t('read.settings')}</span>
+            {prefs.autoplay && <span className="pill-flag">{t('read.flagAuto')}</span>}
+            {prefs.autoplay && prefs.whole && <span className="pill-flag">{t('read.flagQuran')}</span>}
+            <span className="swatch-dot mini" data-swatch={prefs.surface} aria-hidden="true" />
           </button>
         </div>
-        {panel && (
-          <div className="reader-panel" id="reader-display">
-            <div className="panel-group">
-              <span className="panel-label" id="size-label">{t('read.size')}</span>
-              <div className="segmented" role="group" aria-labelledby="size-label">
-                {SIZES.map((v, i) => (
-                  <button
-                    key={v}
-                    type="button"
-                    className={`a-${['sm', 'md', 'lg', 'xl'][i]}`}
-                    aria-pressed={nearest(size) === v}
-                    aria-label={t('read.sizeOption', { n: i + 1 })}
-                    onClick={() => {
-                      setSize(v);
-                      storage.set('qsize', String(v));
-                    }}
-                  >
-                    A
-                  </button>
-                ))}
-              </div>
-            </div>
-            <div className="panel-group">
-              <span className="panel-label" id="surface-label">{t('read.surface')}</span>
-              <div className="surfaces" role="radiogroup" aria-labelledby="surface-label">
-                {SURFACES.map((sf) => (
-                  <button
-                    key={sf}
-                    type="button"
-                    role="radio"
-                    aria-checked={surface === sf}
-                    className="surface-chip"
-                    data-swatch={sf}
-                    onClick={() => {
-                      setSurface(sf);
-                      storage.set('surface', sf);
-                    }}
-                  >
-                    <span className="swatch-dot" aria-hidden="true" />
-                    {t(`read.surface.${sf}`)}
-                  </button>
-                ))}
-              </div>
-            </div>
-          </div>
-        )}
+        <SettingsPopover open={open} setOpen={setOpen} prefs={prefs} change={change} pill={pill} />
       </div>
-      {colours && <TajwidLegend />}
       {surah.error ? (
         <div className="card" role="alert">
           <p>{t('read.error')}</p>
@@ -221,11 +359,14 @@ export function ReadSurah() {
         <SurahReader
           n={n}
           verses={surah.data}
-          autoplay={autoplay}
-          translation={translation}
-          colours={colours}
-          active={playback.active}
+          autoplay={prefs.autoplay}
+          translation={prefs.translation}
+          edition={prefs.edition}
+          colours={prefs.colours}
+          active={current}
+          playing={playing}
           onPlay={playback.start}
+          onToggleVerse={playback.toggleVerse}
         />
       )}
       <nav className="pager">
