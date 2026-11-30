@@ -1,4 +1,6 @@
 import { useMemo } from 'react';
+import { Link } from 'react-router-dom';
+import { CARD_FOR_RULE } from '../content/tajwidRules';
 import { annotate, type Rule } from '../lib/tajwid';
 import { useI18n } from '../i18n';
 import type { L10n } from '../types';
@@ -42,15 +44,25 @@ export function TajwidText({ text, only }: { text: string; only?: Rule[] }) {
   );
 }
 
-export function TajwidLegend() {
+/** The colour key. With `linked`, each rule opens its card in the tajwīd rules library. */
+export function TajwidLegend({ linked }: { linked?: boolean }) {
   const { l } = useI18n();
   const rules: Rule[] = ['ghunna', 'ikhfa', 'idgham-g', 'idgham-ng', 'iqlab', 'qalqala', 'madd-4', 'madd-6', 'silent'];
   return (
     <ul className="legend">
       {rules.map((r) => (
         <li key={r}>
-          <span className="swatch" data-rule={r} aria-hidden="true" />
-          {l(RULE_LABEL[r])}
+          {linked ? (
+            <Link to={`/tajwid#${CARD_FOR_RULE[r]}`}>
+              <span className="swatch" data-rule={r} aria-hidden="true" />
+              {l(RULE_LABEL[r])}
+            </Link>
+          ) : (
+            <>
+              <span className="swatch" data-rule={r} aria-hidden="true" />
+              {l(RULE_LABEL[r])}
+            </>
+          )}
         </li>
       ))}
     </ul>

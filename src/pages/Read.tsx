@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { Link, useNavigate, useParams } from 'react-router-dom';
+import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { useI18n } from '../i18n';
 import { useSurah, useSurahIndex } from '../lib/quran';
 import { SurahReader, useSurahPlayback } from '../components/SurahReader';
@@ -246,7 +246,10 @@ function SettingsPopover({
         {prefs.colours && (
           <div className="settings-group">
             <span className="panel-label">{t('read.legend')}</span>
-            <TajwidLegend />
+            <TajwidLegend linked />
+            <Link className="legend-more" to="/tajwid">
+              {t('tajwid.legendLink')} <IconArrowR />
+            </Link>
           </div>
         )}
       </div>
@@ -280,6 +283,27 @@ export function ReadSurah() {
   const playback = useSurahPlayback(n, total, mode);
   const rec = useRecitation();
   useTitle(info ? info.tr : t('read.title'));
+
+  // /lire/2?v=255 (from the tajwīd cards): bring that verse into view once the text is there.
+  const [search] = useSearchParams();
+  const target = Number(search.get('v'));
+  const [flash, setFlash] = useState(0);
+  useEffect(() => {
+    if (!surah.data || !Number.isInteger(target) || target < 1 || target > surah.data.length) return;
+    const id = requestAnimationFrame(() => {
+      const el = document.querySelector<HTMLElement>(`.reader [data-ayah="${target}"]`);
+      if (!el) return;
+      el.scrollIntoView({ block: 'start' });
+      el.classList.add('is-target');
+      setFlash(target);
+    });
+    return () => cancelAnimationFrame(id);
+  }, [surah.data, target, n]);
+  useEffect(() => {
+    if (!flash) return;
+    const id = window.setTimeout(() => document.querySelectorAll('.reader .is-target').forEach((el) => el.classList.remove('is-target')), 2600);
+    return () => window.clearTimeout(id);
+  }, [flash]);
 
   // In whole-Qur'an mode, follow the recitation into the next surah if it was playing here.
   const wasHere = useRef(false);
