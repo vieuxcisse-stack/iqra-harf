@@ -36,8 +36,10 @@ describe('pages', () => {
 
 describe('reciter credits', () => {
   it('names al-Ḥudhayfī under lesson words taken from his recitation', () => {
-    renderAt('/lecons/tajwid-5', 'en');
-    expect(screen.getAllByText('Recitation: Sheikh ʿAlī al-Ḥudhayfī').length).toBeGreaterThan(0);
+    const { container } = renderAt('/lecons/tajwid-5', 'en');
+    const credits = [...container.querySelectorAll('.reciter')].map((e) => e.textContent?.trim());
+    expect(credits).toContain('Recitation: Sheikh ʿAlī al-Ḥudhayfī');
+    expect(container.querySelector('.reciter strong')?.textContent).toBe('Sheikh ʿAlī al-Ḥudhayfī');
   });
   it('credits both reciters on the About page, with a placeholder for the letters', () => {
     renderAt('/a-propos', 'fr');

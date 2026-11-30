@@ -1,7 +1,7 @@
 import { useI18n } from '../i18n';
 import { letter } from '../content/letters';
 import { exampleAudio } from '../lib/audioIds';
-import type { Block } from '../types';
+import type { Block, L10n } from '../types';
 import { AudioButton } from './AudioButton';
 import { IconBulb } from './Icons';
 import { LetterRow } from './LetterCard';
@@ -10,6 +10,7 @@ import { useAudio } from '../lib/audio';
 import { TajwidText } from './TajwidText';
 import { annotate, type Rule } from '../lib/tajwid';
 import { reciterOf } from '../content/reciters';
+import { Reciter } from './Reciter';
 
 const DETECTABLE: Rule[] = ['ghunna', 'idgham-g', 'idgham-ng', 'iqlab', 'ikhfa', 'ikhfa-shafawi', 'idgham-shafawi', 'izhar', 'izhar-shafawi', 'qalqala', 'madd-6'];
 const hasRule = (ar: string, r: Rule) => annotate(ar).some((s) => s.rule === r);
@@ -26,10 +27,7 @@ function Paragraphs({ text }: { text: string }) {
 
 /** "Recitation: …" under a block, once per reciter whose audio the block uses. */
 function ReciterNote({ ids }: { ids: (string | undefined)[] }) {
-  const { t, l } = useI18n();
-  const names = [...new Set(ids.map(reciterOf).filter((r) => r !== null).map((r) => l(r!)))];
-  if (!names.length) return null;
-  return <p className="reciter">{t('audio.by', { name: names.join(', ') })}</p>;
+  return <Reciter names={ids.map(reciterOf).filter((r): r is L10n => r !== null)} />;
 }
 
 function Syllable({ ar, tr, audio }: { ar: string; tr: string; audio?: string }) {

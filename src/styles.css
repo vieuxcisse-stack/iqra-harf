@@ -1258,5 +1258,17 @@ h1[tabindex='-1']:focus { outline: none; }
 .review-cta:hover { background: var(--accent-soft); }
 
 /* Reciter credit under audio blocks and above the muṣḥaf */
-.reciter { font-size: 0.85rem; color: var(--muted); margin: 8px 0 0; }
-.mushaf > .reciter { margin: 0 0 8px; text-align: start; }
+.reciter {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 12px 0 0;
+  padding: 6px 14px 6px 10px;
+  border-radius: 999px;
+  background: var(--primary-soft);
+  color: var(--ink);
+  font-size: 0.95rem;
+}
+.reciter svg { width: 18px; height: 18px; color: var(--primary); flex: none; }
+.reciter strong { color: var(--primary); font-weight: 700; }
+.mushaf > .reciter { margin: 0 0 12px; }
