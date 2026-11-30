@@ -8,6 +8,8 @@ import { IconArrowL, IconArrowR } from '../components/Icons';
 import { useProgress } from '../lib/progress';
 import { NotFound } from './NotFound';
 import { useTitle } from '../lib/useTitle';
+import { RichText } from '../components/RichText';
+import { RECITERS } from '../content/reciters';
 
 /** Thin bar under the top bar that fills as the learner scrolls through the lesson. */
 function ReadProgress() {
@@ -71,13 +73,16 @@ export function LessonPage() {
           <span>{t('lesson.of', { n, total: LESSONS.length })}</span>
           <span>{t('learn.minutes', { n: lesson.minutes })}</span>
         </p>
-        <p className="muted">{l(lesson.summary)}</p>
+        <p className="muted"><RichText text={l(lesson.summary)} /></p>
         {p && (
           <p>
             {p.completed && <span className="badge good">{t('learn.done')}</span>} <span className="muted">{t('learn.best', { score: p.best })}</span>
           </p>
         )}
       </header>
+      {!RECITERS.contracted && lesson.blocks.some((b) => b.kind === 'letters' || b.kind === 'syllables') && (
+        <p className="audio-note" role="note">{t('audio.soonNote')}</p>
+      )}
       {lesson.blocks.map((b, i) => (
         <BlockView key={i} block={b} />
       ))}

@@ -11,6 +11,7 @@ import { TajwidText } from './TajwidText';
 import { annotate, type Rule } from '../lib/tajwid';
 import { reciterOf } from '../content/reciters';
 import { Reciter } from './Reciter';
+import { RichText } from './RichText';
 
 const DETECTABLE: Rule[] = ['ghunna', 'idgham-g', 'idgham-ng', 'iqlab', 'ikhfa', 'ikhfa-shafawi', 'idgham-shafawi', 'izhar', 'izhar-shafawi', 'qalqala', 'madd-6'];
 const hasRule = (ar: string, r: Rule) => annotate(ar).some((s) => s.rule === r);
@@ -19,7 +20,9 @@ function Paragraphs({ text }: { text: string }) {
   return (
     <>
       {text.split('\n\n').map((p, i) => (
-        <p key={i}>{p}</p>
+        <p key={i}>
+          <RichText text={p} />
+        </p>
       ))}
     </>
   );
@@ -55,7 +58,9 @@ export function BlockView({ block }: { block: Block }) {
       return (
         <div className="block tip" role="note">
           <IconBulb />
-          <p>{l(block.body)}</p>
+          <p>
+            <RichText text={l(block.body)} />
+          </p>
         </div>
       );
     case 'letters':
@@ -106,7 +111,11 @@ export function BlockView({ block }: { block: Block }) {
                   </span>
                   <AudioButton id={exampleAudio(e)} />
                 </div>
-                {e.note && <p className="note">{l(e.note)}</p>}
+                {e.note && (
+                  <p className="note">
+                    <RichText text={l(e.note)} />
+                  </p>
+                )}
               </div>
             ))}
           </div>

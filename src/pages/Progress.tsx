@@ -76,13 +76,13 @@ export function ProgressPage() {
           <Ring value={done.length} max={LESSONS.length} size={60} stroke={6} title={t('progress.lessons', { done: done.length, total: LESSONS.length })} />
           <div>
             <div className="num">{done.length}<span className="muted" style={{ fontSize: '1.1rem' }}> / {LESSONS.length}</span></div>
-            <div className="label">{t('progress.lessonsShort')}</div>
+            <div className="label">{t('progress.lessonsShort', { n: done.length })}</div>
           </div>
         </div>
         <div className="card stat">
           <div>
             <div className="num">{days}</div>
-            <div className="label">{t('progress.streakShort')}</div>
+            <div className="label">{t('progress.streakShort', { n: days })}</div>
           </div>
         </div>
         {average !== null && (

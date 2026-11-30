@@ -31,8 +31,8 @@ export function shuffle<T>(items: T[], rng: Rng): T[] {
 const pick = <T,>(items: T[], rng: Rng): T => items[Math.floor(rng() * items.length)];
 
 const both = (key: keyof typeof STRINGS.fr, vars?: Record<string, string>): L10n => ({
-  fr: format(STRINGS.fr[key], vars),
-  en: format(STRINGS.en[key], vars),
+  fr: format(STRINGS.fr[key], vars, 'fr'),
+  en: format(STRINGS.en[key], vars, 'en'),
 });
 
 /** Picks `n` distractors from `pool` (excluding `right`), topping up from `fallback`. */

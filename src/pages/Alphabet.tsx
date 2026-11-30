@@ -53,7 +53,7 @@ export function Alphabet() {
           </button>
         ))}
       </div>
-      {RECITERS.contracted && <Reciter names={[RECITERS.contracted]} />}
+      {RECITERS.contracted ? <Reciter names={[RECITERS.contracted]} /> : <p className="audio-note" role="note">{t('audio.soonNote')}</p>}
       <div className="letter-grid" style={{ direction: 'rtl' }}>
         {letters.map((l, i) => (
           <div key={l.id} className="letter-cell" style={{ direction: 'ltr' }}>
@@ -61,6 +61,7 @@ export function Alphabet() {
               <div className={`glyph ${l.heavy ? 'heavy' : ''}`} lang="ar">{l.char}</div>
               <div className="name">{l.name}</div>
               <div className="sound">/{l.sound}/</div>
+              {l.heavy && <span className="badge accent">{t('letters.heavy')}</span>}
             </button>
             <AudioButton id={letterAudio(l.id)} className="letter-play" />
           </div>

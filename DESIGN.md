@@ -47,10 +47,9 @@ typography:
     lineHeight: 1.6
   label:
     fontFamily: "'Alegreya Sans', system-ui, sans-serif"
-    fontSize: "0.8rem"
+    fontSize: "0.86rem"
     fontWeight: 700
     lineHeight: 1.4
-    letterSpacing: "0.08em"
   arabic-text:
     fontFamily: "'Scheherazade New', 'Noto Naskh Arabic', serif"
     fontSize: "1.9rem"
@@ -149,7 +148,7 @@ A warm paper ground, one emerald voice, and gold used sparingly as the "look her
 - **Emerald Mist** (`emerald-mist`): selected keys, the reciter pill, current-tab background.
 
 ### Secondary
-- **Illumination Gold** (`gold`, with `gold-wash` behind tips): the next lesson, ayah number rings, eyebrow labels. **Gold Leaf** (`gold-leaf`) only appears in the logo.
+- **Illumination Gold** (`gold`, with `gold-wash` behind tips and the review prompt): the next lesson, stage numbers, ayah number rings, the review dot on the Lessons tab. **Gold Leaf** (`gold-leaf`) only appears in the logo.
 
 ### Neutral
 - **Paper** (`paper`): page background. **Sheet** (`sheet`): cards and keys. **Parchment** (`parchment`): the stage behind Arabic, wells, chips.
@@ -168,16 +167,16 @@ A warm paper ground, one emerald voice, and gold used sparingly as the "look her
 
 **Display Font:** Alegreya Variable (fallback Georgia, serif)
 **Body Font:** Alegreya Sans, 400, 500, 700 (fallback system-ui)
-**Arabic Font:** Scheherazade New, 400 and 700 (fallback Noto Naskh Arabic)
+**Arabic Font:** Scheherazade New, 400 (fallback Noto Naskh Arabic)
 
-**Character:** Alegreya was drawn with a broad pen and carries a calligraphic rhythm that sits naturally next to naskh. Alegreya Sans is its humanist sibling, warm and very legible at small sizes. Both cover French and every transliteration character the lessons use (ʿ ʾ ā ī ū ḥ ṣ ḍ ṭ ẓ ḏ ṯ ġ š and capitals), which Fraunces, Figtree, DM Sans and Manrope do not. All three families are SIL OFL 1.1 (commercial use allowed) and self-hosted with Fontsource, `latin` and `latin-ext` subsets only, so they are precached for offline use. Inter is removed.
+**Character:** Alegreya was drawn with a broad pen and carries a calligraphic rhythm that sits naturally next to naskh. Alegreya Sans is its humanist sibling, warm and very legible at small sizes. Both cover French and every transliteration character the lessons use (ʿ ʾ ā ī ū ḥ ṣ ḍ ṭ ẓ ḏ ṯ ġ š and capitals), which Fraunces, Figtree, DM Sans and Manrope do not. All three families are SIL OFL 1.1 (commercial use allowed) and self-hosted with Fontsource. Only `latin` and `latin-ext` files are precached for offline use (the PWA ignores Cyrillic, Greek and Vietnamese subsets). Inter is removed.
 
 ### Hierarchy
 - **Display** (700, clamp 2rem to 2.9rem, 1.15): page titles, the result score.
 - **Headline** (700, clamp 1.5rem to 1.85rem, 1.25): stage names, section titles.
 - **Title** (600, 1.25rem, 1.35): lesson titles in the path, card titles.
 - **Body** (400, 17px on phones to 18px, 1.6): lesson prose, max 68ch.
-- **Label** (700, 0.8rem, 0.08em, uppercase): eyebrows and small labels. French accents stay on capitals (É, À).
+- **Label** (700, 0.8rem to 0.92rem): meta lines under titles, badges, chips. No eyebrow labels above headings: a heading carries its own weight.
 - **Arabic text** (400, 1.9rem default, user-adjustable via `qsize`, line height at least 2.25): ayahs and examples.
 - **Arabic glyph** (400, clamp 3.2rem to 4.2rem, line height at least 1.8): single letters, quiz prompts. Hero ٱقۡرَأۡ goes up to 9rem at 1.5.
 
@@ -258,6 +257,9 @@ SVG ring that fills on mount, with a text equivalent for screen readers. The act
 - **Don't** add mascots, confetti, coins, hearts, lives or locked lessons.
 - **Don't** use gold on more than one interactive element per screen.
 - **Don't** load fonts or scripts from a CDN; everything is self-hosted so the PWA works offline.
+- **Don't** put an eyebrow label above a heading, or a coloured bar down one side of a card.
+- **Don't** use Unicode arrows or emoji as icons; use the SVG set in `Icons.tsx`.
+- **Don't** scatter entrance animations. The authored moments are the hero settle on first visit, the quiz answer (spring or nudge) and the result ring.
 
 ## Guardrails (non-negotiable)
 
@@ -273,11 +275,11 @@ Any change that breaks one of these is rejected, whatever it improves.
 
 - **Home ("Today").** First visit: large ٱقۡرَأۡ on a paper stage that fades in, one sentence, one button to start. Returning learner: the next lesson as a big card with its emblem and a course ring, the streak, and a review card when items are due.
 - **Lessons (`/lecons`).** One path per stage, as described in Components.
-- **Lesson (`/lecons/:id`).** Reading progress bar under the top bar. Blocks rise in once as they scroll into view. Letters, syllables and examples are keys. The reciter pill stays under the audio it credits. The quiz is a focused card with the Arabic stage, keys, shortcuts, pinned Check and Continue on phones, explanation inside the feedback, and the right key outlined after a wrong pick. The result counts up and closes a ring.
-- **Alphabet (`/alphabet`).** Grid of letter keys, filter chips (all, sun or moon letters, heavy letters), and a sheet per letter with its four forms, point of articulation and qualities; arrows or swipe move to the next letter.
+- **Lesson (`/lecons/:id`).** Reading progress bar under the top bar. Letters, syllables and examples are keys. The reciter pill stays under the audio it credits. The quiz is a focused card with the Arabic stage, keys, shortcuts, pinned Check and Continue on phones, explanation inside the feedback, and the right key outlined after a wrong pick. The result counts up and closes a ring.
+- **Alphabet (`/alphabet`).** Grid of letter keys, filter chips (all, sun or moon letters, heavy letters), and a sheet per letter with its four forms, point of articulation and qualities; arrow buttons and arrow keys move between letters in Arabic order (left is next).
 - **Read (`/lire`).** Instant search over pressable surah rows. Inside a surah: a sticky toolbar with a text-size segmented control (`qsize`) and the tajwīd switch (`tajwid`). The reciter pill stays above the text.
 - **Review (`/revision`).** Same quiz card, with the number left today. Finishing shows "all done for today" and the date of the next review.
-- **Progress (`/progres`).** Counting stat tiles (lessons done, streak, average score), the 12-week activity grid, and export, import and sync restyled with the same behaviour.
+- **Progress (`/progres`).** Stat tiles (lessons done with a ring, streak, average score), the 12-week activity grid, and export, import and sync restyled with the same behaviour.
 
 ## References
 

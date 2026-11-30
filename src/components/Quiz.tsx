@@ -7,6 +7,7 @@ import type { Choice, L10n, QuizSpec } from '../types';
 import { AudioButton } from './AudioButton';
 import { IconCheck, IconX } from './Icons';
 import { Ring } from './Ring';
+import { RichText } from './RichText';
 
 type Props = {
   lessonId: string;
@@ -72,6 +73,11 @@ export function Quiz({ lessonId, spec, onDone, seed, record = true }: Props) {
           >
             {t('quiz.retry')}
           </button>
+          {!passed && record && (
+            <button className="btn ghost" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}>
+              {t('quiz.reread')}
+            </button>
+          )}
         </div>
       </div>
     );
@@ -119,7 +125,7 @@ export function Quiz({ lessonId, spec, onDone, seed, record = true }: Props) {
           <span style={{ width: `${(i / questions.length) * 100}%` }} />
         </div>
       </div>
-      <p className="quiz-prompt">{l(q.prompt)}</p>
+      <p className="quiz-prompt"><RichText text={l(q.prompt)} /></p>
       {q.ar ? (
         <div className="quiz-ar" lang="ar">
           {q.ar}
@@ -156,7 +162,7 @@ export function Quiz({ lessonId, spec, onDone, seed, record = true }: Props) {
           {isRight ? <IconCheck /> : <IconX />}
           <div>
             {isRight ? t('quiz.correct') : t('quiz.wrong', { answer: label(q.choices[q.answer]) })}
-            {q.explain && <p>{l(q.explain)}</p>}
+            {q.explain && <p><RichText text={l(q.explain)} /></p>}
           </div>
         </div>
       )}

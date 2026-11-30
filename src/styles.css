@@ -441,6 +441,10 @@ main {
 }
 .footer a {
   color: var(--muted);
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin: -12px 0;
 }
 .footer .container {
   display: flex;
@@ -563,7 +567,7 @@ a.card:hover {
   margin: 0 0 20px;
 }
 .chip {
-  min-height: 40px;
+  min-height: 44px;
   padding: 0 16px;
   border-radius: 999px;
   border: 1px solid var(--line);
@@ -639,7 +643,7 @@ a.card:hover {
   font-family: var(--font-ar);
   direction: rtl;
   font-size: clamp(5rem, 18vw, 9rem);
-  line-height: 1.5;
+  line-height: 1.7;
   text-align: center;
   color: var(--primary);
   background: radial-gradient(circle at 50% 38%, var(--accent-soft), transparent 68%), var(--surface);
@@ -999,6 +1003,9 @@ a.card:hover {
   flex-wrap: wrap;
 }
 .crumbs a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
   text-decoration: none;
   font-weight: 700;
 }
@@ -1076,7 +1083,7 @@ a.card:hover {
 .letter-card .glyph {
   font-family: var(--font-ar);
   font-size: 3.6rem;
-  line-height: 1.7;
+  line-height: 1.9;
   color: var(--ink);
 }
 .letter-card .glyph.heavy {
@@ -1111,7 +1118,7 @@ a.card:hover {
 .letter-row .glyph {
   font-family: var(--font-ar);
   font-size: 4rem;
-  line-height: 1.6;
+  line-height: 1.9;
   text-align: center;
   background: var(--surface-2);
   border-radius: 12px;
@@ -1342,7 +1349,7 @@ table.table {
 .quiz-ar {
   font-family: var(--font-ar);
   direction: rtl;
-  font-size: clamp(3rem, 10vw, 4.2rem);
+  font-size: clamp(3.6rem, 12vw, 4.4rem);
   line-height: 1.8;
   text-align: center;
   background: var(--surface-2);
@@ -1533,8 +1540,8 @@ table.table {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 40px;
-  height: 40px;
+  width: 44px;
+  height: 44px;
   border-radius: 999px;
   border: 1px solid var(--line-strong);
   background: var(--surface);
@@ -1669,7 +1676,7 @@ table.table {
 }
 .segmented button {
   min-width: 44px;
-  min-height: 38px;
+  min-height: 44px;
   padding: 0 12px;
   border: 0;
   border-radius: 999px;
@@ -1888,6 +1895,8 @@ dialog.sheet::backdrop {
 }
 .lesson-scores li {
   display: flex;
+  align-items: center;
+  min-height: 44px;
   justify-content: space-between;
   gap: 12px;
   padding: 10px 0;
@@ -1942,7 +1951,7 @@ dialog.sheet::backdrop {
 .tj[data-rule='madd-4'], .tj[data-rule='madd-6'] { color: var(--tj-madd); }
 .tj[data-rule='madd-6'] { text-decoration: underline 2px; text-underline-offset: 0.35em; }
 .tj[data-rule='izhar'], .tj[data-rule='izhar-shafawi'] { color: var(--tj-izhar); }
-.tj[data-rule='silent'] { color: var(--muted); opacity: 0.6; }
+.tj[data-rule='silent'] { color: var(--muted); opacity: 0.8; }
 .legend {
   list-style: none;
   padding: 0;
@@ -2022,4 +2031,24 @@ h1[tabindex='-1']:focus { outline: none; }
   width: 16px;
   height: 16px;
   vertical-align: -3px;
+}
+
+/* Arabic inside French or English prose */
+.ar-inline {
+  font-family: var(--font-ar);
+  font-size: 1.3em;
+  line-height: 1;
+  unicode-bidi: isolate;
+}
+.audio-note {
+  display: inline-flex;
+  margin: 0 0 20px;
+  padding: 8px 14px;
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+.letter-card .badge {
+  margin-top: 6px;
 }

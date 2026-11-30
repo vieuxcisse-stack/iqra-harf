@@ -65,11 +65,11 @@ export function Home() {
           </div>
           <div className="today-side">
             <Link className="card streak" to="/progres">
-              <Ring value={done} max={LESSONS.length} size={64} stroke={6} label={done} title={t('learn.courseProgress', { done, total: LESSONS.length })} />
+              <Ring value={done} max={LESSONS.length} size={64} stroke={6} title={t('learn.courseProgress', { done, total: LESSONS.length })} />
               <span>
                 <strong>{t('learn.courseProgress', { done, total: LESSONS.length })}</strong>
                 <br />
-                <span className="muted">{days > 0 ? `${days} ${t('home.streak.days')}` : t('home.streak.none')}</span>
+                <span className="muted">{days > 0 ? t('home.streak.days', { n: days }) : t('home.streak.none')}</span>
               </span>
             </Link>
             {due > 0 && (
@@ -101,7 +101,7 @@ export function Home() {
         </div>
         <div className="hero-art" aria-hidden="true">
           ٱقۡرَأۡ
-          <small>iqraʾ · « Lis » · "Read"</small>
+          <small>{t('home.hero.caption')}</small>
         </div>
       </section>
       {course}
