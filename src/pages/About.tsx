@@ -2,6 +2,31 @@ import { useI18n } from '../i18n';
 import { useTitle } from '../lib/useTitle';
 import { RECITERS } from '../content/reciters';
 import { TRANSLATIONS } from '../content/translations';
+import type { Lang } from '../types';
+
+/** Every verse translation the reader offers, with its source and licence status. */
+function TranslationList() {
+  const { lang, l } = useI18n();
+  const label: Record<Lang, Record<Lang, string>> = { fr: { fr: 'Français', en: 'Anglais' }, en: { fr: 'French', en: 'English' } };
+  const order: Lang[] = lang === 'fr' ? ['fr', 'en'] : ['en', 'fr'];
+  const colon = lang === 'fr' ? ' :' : ':';
+  return (
+    <ul>
+      {order.flatMap((tl) =>
+        TRANSLATIONS[tl].map((tr) => (
+          <li key={tr.edition}>
+            <strong>
+              {label[lang][tl]}
+              {colon}
+            </strong>{' '}
+            {tr.name} ({tr.year}), {lang === 'fr' ? 'texte repris de' : 'text taken from'} {tr.source}, {lang === 'fr' ? 'sans modification' : 'unchanged'}.{' '}
+            {l(tr.licence)[0].toUpperCase() + l(tr.licence).slice(1)}.
+          </li>
+        )),
+      )}
+    </ul>
+  );
+}
 
 const FR = (
   <>
@@ -35,14 +60,11 @@ const FR = (
       Dans le lecteur, le bouton Traduction affiche le sens de chaque verset sous le texte arabe, dans la langue du site. Une
       traduction rend le sens du Coran, elle n'est pas le Coran lui-même.
     </p>
-    <ul>
-      <li>
-        <strong>Français :</strong> {TRANSLATIONS.fr.name}, texte repris de Tanzil ({TRANSLATIONS.fr.source}), sans modification.
-      </li>
-      <li>
-        <strong>Anglais :</strong> {TRANSLATIONS.en.name}, texte repris de Tanzil ({TRANSLATIONS.en.source}), sans modification.
-      </li>
-    </ul>
+    <TranslationList />
+    <p>
+      Seules les traductions marquées « domaine public » peuvent servir à un usage commercial sans autorisation. Le détail est
+      dans le fichier docs/LICENSES.md du projet.
+    </p>
     <h2>Les leçons</h2>
     <p>
       Toutes les leçons, explications et exercices ont été rédigés spécialement pour Iqra Harf. Ils ne reprennent aucune méthode
@@ -90,14 +112,11 @@ const EN = (
       In the reader, the Translation switch shows the meaning of each verse under the Arabic, in the site's language. A
       translation conveys the meaning of the Qur'an; it is not the Qur'an itself.
     </p>
-    <ul>
-      <li>
-        <strong>English:</strong> {TRANSLATIONS.en.name}, text taken from Tanzil ({TRANSLATIONS.en.source}), unchanged.
-      </li>
-      <li>
-        <strong>French:</strong> {TRANSLATIONS.fr.name}, text taken from Tanzil ({TRANSLATIONS.fr.source}), unchanged.
-      </li>
-    </ul>
+    <TranslationList />
+    <p>
+      Only the translations marked public domain can be used commercially without permission. The details are in the
+      project's docs/LICENSES.md file.
+    </p>
     <h2>The lessons</h2>
     <p>
       All lessons, explanations and exercises were written specifically for Iqra Harf. They do not reuse any existing method

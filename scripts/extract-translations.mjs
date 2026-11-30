@@ -23,6 +23,9 @@ const EDITIONS = {
   'en-sahih': { from: 'en' },
   // Muhammad Hamidullah, via quran-json (source: tanzil.net/trans/fr.hamidullah).
   'fr-hamidullah': { from: 'fr' },
+  // Marmaduke Pickthall (1930, public domain), from fawazahmed0/quran-api's copy of
+  // tanzil.net/trans/en.pickthall, converted by scripts/data/translations/README.md.
+  'en-pickthall': { from: 'scripts/data/translations/en-pickthall.json' },
 };
 
 const AYAHS = JSON.parse(readFileSync(join(qj, 'quran.json'), 'utf8')).map((s) => s.total_verses);
