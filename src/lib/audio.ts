@@ -1,0 +1,130 @@
+import { useEffect, useState, useSyncExternalStore } from 'react';
+
+export type ClipStatus = 'missing' | 'ready';
+
+export type Clip = {
+  source: 'kfgqpc' | 'contracted';
+  /** Path under public/audio/, or an absolute https URL. */
+  file: string;
+  status: ClipStatus;
+  /** What is said in the clip, for the recording checklist. */
+  text: string;
+  tr?: string;
+  /**
+   * For a word cut from a verse recitation: the verse clip id, and where the word sits in it
+   * (seconds). Until start/end are filled in, the whole verse plays instead.
+   */
+  from?: string;
+  start?: number | null;
+  end?: number | null;
+};
+
+export type AudioSource = {
+  label: string;
+  reciter: string | null;
+  licence: string;
+  note?: string;
+  /**
+   * Optional template for verse audio hosted elsewhere, e.g.
+   * "https://cdn.example.org/husary/{sss}{aaa}.mp3". Used for any verse that has no ready clip.
+   */
+  ayahUrlTemplate: string | null;
+};
+
+export type AudioManifest = {
+  version: 1;
+  note?: string;
+  sources: Record<'kfgqpc' | 'contracted', AudioSource>;
+  clips: Record<string, Clip>;
+};
+
+let manifest: AudioManifest | null = null;
+let loading: Promise<AudioManifest | null> | null = null;
+
+export function loadManifest(): Promise<AudioManifest | null> {
+  if (manifest) return Promise.resolve(manifest);
+  loading ??= fetch('/audio/manifest.json')
+    .then((r) => (r.ok ? (r.json() as Promise<AudioManifest>) : null))
+    .then((m) => (manifest = m))
+    .catch(() => null);
+  return loading;
+}
+
+export type Playable = { url: string; start?: number; end?: number };
+
+export function resolveClip(m: AudioManifest | null, id: string): Playable | null {
+  if (!m) return null;
+  const c = m.clips[id];
+  if (c?.status === 'ready') return { url: /^https?:\/\//.test(c.file) ? c.file : `/audio/${c.file}` };
+  if (c?.from) {
+    const whole = resolveClip(m, c.from);
+    if (!whole) return null;
+    return typeof c.start === 'number' && typeof c.end === 'number' ? { ...whole, start: c.start, end: c.end } : whole;
+  }
+  const ayah = /^ayah\.(\d+)\.(\d+)$/.exec(id);
+  const tpl = m.sources.kfgqpc?.ayahUrlTemplate;
+  if (ayah && tpl) {
+    const pad = (n: string) => n.padStart(3, '0');
+    return { url: tpl.replace('{sss}', pad(ayah[1])).replace('{aaa}', pad(ayah[2])).replace('{s}', ayah[1]).replace('{a}', ayah[2]) };
+  }
+  return null;
+}
+
+// One shared player, so starting a clip stops the previous one.
+let player: HTMLAudioElement | null = null;
+let current: string | null = null;
+let stopAt: number | null = null;
+const listeners = new Set<() => void>();
+const emit = () => listeners.forEach((l) => l());
+
+export function play(id: string, clip: Playable) {
+  if (!player) {
+    player = new Audio();
+    player.addEventListener('timeupdate', () => {
+      if (player && stopAt !== null && player.currentTime >= stopAt) {
+        player.pause();
+        current = null;
+        stopAt = null;
+        emit();
+      }
+    });
+    player.addEventListener('ended', () => {
+      current = null;
+      emit();
+    });
+    player.addEventListener('error', () => {
+      current = null;
+      emit();
+    });
+  }
+  if (current === id && !player.paused) {
+    player.pause();
+    current = null;
+    emit();
+    return;
+  }
+  if (player.src !== new URL(clip.url, location.href).href) player.src = clip.url;
+  player.currentTime = clip.start ?? 0;
+  stopAt = clip.end ?? null;
+  current = id;
+  emit();
+  player.play().catch(() => {
+    current = null;
+    emit();
+  });
+}
+
+const subscribe = (l: () => void) => {
+  listeners.add(l);
+  return () => listeners.delete(l);
+};
+
+export function useAudio(id: string | undefined): { url: Playable | null; playing: boolean; toggle: () => void } {
+  const [m, setM] = useState<AudioManifest | null>(manifest);
+  useEffect(() => {
+    if (!m) loadManifest().then(setM);
+  }, [m]);
+  const playingId = useSyncExternalStore(subscribe, () => current, () => null);
+  const url = id ? resolveClip(m, id) : null;
+  return { url, playing: !!id && playingId === id, toggle: () => id && url && play(id, url) };
+}
