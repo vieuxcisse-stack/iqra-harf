@@ -2,10 +2,11 @@ import { useI18n } from '../i18n';
 import { ayahAudio } from '../lib/audioIds';
 import { arabicNumber, showsBasmala, useSurah } from '../lib/quran';
 import { AudioButton } from './AudioButton';
+import { RECITERS } from '../content/reciters';
 import { TajwidText } from './TajwidText';
 
 export function SurahText({ n, colours = false }: { n: number; colours?: boolean }) {
-  const { t } = useI18n();
+  const { t, l } = useI18n();
   const { data, error, retry } = useSurah(n);
   if (error)
     return (
@@ -17,6 +18,7 @@ export function SurahText({ n, colours = false }: { n: number; colours?: boolean
   if (!data) return <p className="muted">{t('read.loading')}</p>;
   return (
     <div className="mushaf">
+      <p className="reciter">{t('audio.by', { name: l(RECITERS.kfgqpc) })}</p>
       {showsBasmala(n) && <div className="bismillah" lang="ar">{t('read.bismillah')}</div>}
       {data.map((text, i) => (
         <div className="ayah" key={i}>

@@ -33,3 +33,15 @@ describe('pages', () => {
     expect(screen.getByText('This lesson could not be found.')).toBeTruthy();
   });
 });
+
+describe('reciter credits', () => {
+  it('names al-Ḥudhayfī under lesson words taken from his recitation', () => {
+    renderAt('/lecons/tajwid-5', 'en');
+    expect(screen.getAllByText('Recitation: Sheikh ʿAlī al-Ḥudhayfī').length).toBeGreaterThan(0);
+  });
+  it('credits both reciters on the About page, with a placeholder for the letters', () => {
+    renderAt('/a-propos', 'fr');
+    expect(screen.getByText(/Cheikh ʿAlī al-Ḥudhayfī, imam/)).toBeTruthy();
+    expect(screen.getByText(/nom à venir/)).toBeTruthy();
+  });
+});

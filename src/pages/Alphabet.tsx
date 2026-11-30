@@ -6,9 +6,10 @@ import { AudioButton } from '../components/AudioButton';
 import { letterAudio } from '../lib/audioIds';
 import { IconX } from '../components/Icons';
 import { useTitle } from '../lib/useTitle';
+import { RECITERS } from '../content/reciters';
 
 export function Alphabet() {
-  const { t } = useI18n();
+  const { t, l: tr } = useI18n();
   useTitle(t('alphabet.title'));
   const [open, setOpen] = useState<Letter | null>(null);
   const dialog = useRef<HTMLDialogElement>(null);
@@ -22,6 +23,7 @@ export function Alphabet() {
     <div className="container">
       <h1>{t('alphabet.title')}</h1>
       <p className="muted">{t('alphabet.intro')}</p>
+      {RECITERS.contracted && <p className="reciter">{t('audio.by', { name: tr(RECITERS.contracted) })}</p>}
       <div className="letter-grid" style={{ direction: 'rtl' }}>
         {ALL_LETTERS.map((l) => (
           <div key={l.id} style={{ position: 'relative', direction: 'ltr' }}>
