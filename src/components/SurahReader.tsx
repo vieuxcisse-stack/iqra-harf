@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, type MouseEvent } from 'react';
 import { useI18n } from '../i18n';
 import { ayahAudio } from '../lib/audioIds';
 import { resolveClip, useManifest } from '../lib/audio';
@@ -10,6 +10,7 @@ import { TRANSLATIONS } from '../content/translations';
 import { IconMute, IconPause, IconPlay, IconReplay } from './Icons';
 import { Reciter } from './Reciter';
 import { TajwidText } from './TajwidText';
+import { VerseNote, VerseTools } from './Study';
 
 /**
  * Scrolls so `el` sits in the middle of the visible reading area (below the top bar and the
@@ -76,10 +77,13 @@ type Props = {
   playing: boolean;
   onPlay: (i: number) => void;
   onToggleVerse: (i: number) => void;
+  /** Passage mode: the verse picked for the action bar (0-based), or -1. */
+  selected?: number;
+  onSelect?: (i: number) => void;
 };
 
 /** The text of a surah in the reader: a flowing passage (autoplay) or one card per verse. */
-export function SurahReader({ n, verses, autoplay, translation, edition, colours, active, playing, onPlay, onToggleVerse }: Props) {
+export function SurahReader({ n, verses, autoplay, translation, edition, colours, active, playing, onPlay, onToggleVerse, selected = -1, onSelect }: Props) {
   const { t, lang } = useI18n();
   const ready = !!resolveClip(useManifest(), ayahAudio(`${n}:1`));
   const tr = TRANSLATIONS[lang].find((e) => e.edition === edition) ?? TRANSLATIONS[lang][0];
@@ -147,24 +151,41 @@ export function SurahReader({ n, verses, autoplay, translation, edition, colours
         <span aria-hidden="true">{place(i)}</span>
       </button>
     );
+    // Keyboard and screen-reader way to the verse tools; pointer users tap the verse itself.
+    const pick = (i: number) =>
+      onSelect && (
+        <button type="button" className="verse-pick" aria-label={t('study.selectVerse', { n: i + 1 })} aria-expanded={selected === i} onClick={() => onSelect(i)}>
+          <span aria-hidden="true">···</span>
+        </button>
+      );
+    const tap = (i: number) => (e: MouseEvent) => {
+      if (!onSelect || (e.target as HTMLElement).closest('button')) return;
+      // Leave a text selection (copying a verse) alone.
+      if (window.getSelection?.()?.toString()) return;
+      onSelect(i);
+    };
     return (
       <div ref={root} className="mushaf passage">
         {head}
+        {onSelect && <p className="tap-hint">{t('study.tapHint')}</p>}
         {basmala}
         {lines ? (
           verses.map((v, i) => (
-            <div key={i} className={`flow-ayah ${active === i ? 'is-active' : ''}`} data-ayah={i + 1}>
+            <div key={i} className={`flow-ayah ${active === i ? 'is-active' : ''} ${selected === i ? 'is-selected' : ''}`} data-ayah={i + 1} onClick={tap(i)}>
               <p className="ar" lang="ar" translate="no">
                 <span className="ayah-text">{text(v)}</span> {marker(i)}
+                {pick(i)}
               </p>
+              <VerseNote surah={n} ayah={i + 1} />
               {trLine(i)}
             </div>
           ))
         ) : (
           <p className="ar flow" lang="ar" translate="no">
             {verses.map((v, i) => (
-              <span key={i} className={`ayah-text ${active === i ? 'is-active' : ''}`} data-ayah={i + 1}>
-                {text(v)} {marker(i)}{' '}
+              <span key={i} className={`ayah-text ${active === i ? 'is-active' : ''} ${selected === i ? 'is-selected' : ''}`} data-ayah={i + 1} onClick={tap(i)}>
+                {text(v)} {marker(i)}
+                {pick(i)}{' '}
               </span>
             ))}
           </p>
@@ -203,6 +224,10 @@ export function SurahReader({ n, verses, autoplay, translation, edition, colours
               {text(v)}
             </p>
             {trLine(i)}
+            <VerseNote surah={n} ayah={i + 1} />
+            <footer className="ayah-card-foot">
+              <VerseTools surah={n} ayah={i + 1} />
+            </footer>
           </article>
         );
       })}

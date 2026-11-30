@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useState, type ReactNode } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { useI18n } from '../i18n';
 import * as recitation from '../lib/recitation';
@@ -64,7 +64,7 @@ export function ago(at: number, lang: 'fr' | 'en', justNow: string) {
 }
 
 /** "Resume recitation" card on the Read page, from the listening bookmark (not lesson progress). */
-export function ResumeCard() {
+export function ResumeCard({ fallback = null }: { fallback?: ReactNode } = {}) {
   const { t, lang } = useI18n();
   const rec = useRecitation();
   const bookmark = useBookmark();
@@ -75,7 +75,8 @@ export function ResumeCard() {
     const id = window.setInterval(() => tick((x) => x + 1), 60000);
     return () => window.clearInterval(id);
   }, []);
-  if (!bookmark || rec?.playing) return null;
+  if (rec?.playing) return null;
+  if (!bookmark) return <>{fallback}</>;
   const info = data?.[bookmark.surah - 1];
   return (
     <section className="resume-card" aria-labelledby="resume-title">

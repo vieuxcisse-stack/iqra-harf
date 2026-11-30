@@ -190,7 +190,7 @@ onClipEnd((id) => {
   const { surah, ayah, mode } = state;
   const total = totalOf(surah, state.total);
   // A verse heard to the end counts toward the daily reading goal.
-  goalsStore.countVerse();
+  goalsStore.countVerse(`${surah}:${ayah}`);
   if (mode === 'single') return set({ ...state, playing: false });
   if (ayah < total) return void start(surah, ayah + 1, mode, total);
   if (mode === 'quran' && surah < 114) return void start(surah + 1, 1, mode);

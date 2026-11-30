@@ -30,6 +30,22 @@ export const IconEye = () => (<svg {...base}><path d="M2 12s3.6-7 10-7 10 7 10 7
 export const IconEyeOff = () => (<svg {...base}><path d="M3 3l18 18M10.6 5.1A10 10 0 0 1 12 5c6.4 0 10 7 10 7a17 17 0 0 1-3.2 4.1M6.6 6.6C3.9 8.3 2 12 2 12s3.6 7 10 7a9.7 9.7 0 0 0 5.4-1.6M9.9 9.9a3 3 0 0 0 4.2 4.2" /></svg>);
 export const IconCloud = () => (<svg {...base}><path d="M7 18h10a4 4 0 0 0 .6-8A6 6 0 0 0 6.2 9.3 4.4 4.4 0 0 0 7 18z" /></svg>);
 export const IconMail = () => (<svg {...base}><rect x="3" y="5" width="18" height="14" rx="2" /><path d="m3 7 9 6 9-6" /></svg>);
+/** Star for favourites; `filled` once saved. */
+export const IconStar = ({ filled = false }: { filled?: boolean }) => (
+  <svg {...base}><path d="m12 3.2 2.7 5.5 6 .9-4.35 4.25 1 6L12 17l-5.35 2.85 1-6L3.3 9.6l6-.9z" fill={filled ? 'currentColor' : 'none'} /></svg>
+);
+/** Ribbon for bookmarks; `filled` once saved. */
+export const IconBookmark = ({ filled = false }: { filled?: boolean }) => (
+  <svg {...base}><path d="M6.5 3.5h11v17l-5.5-4-5.5 4z" fill={filled ? 'currentColor' : 'none'} /></svg>
+);
+export const IconNote = () => (<svg {...base}><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16zM13.5 6.5l4 4" /></svg>);
+export const IconShare = () => (<svg {...base}><path d="M12 3v12M7.5 7.5 12 3l4.5 4.5M5 12v7.5A1.5 1.5 0 0 0 6.5 21h11a1.5 1.5 0 0 0 1.5-1.5V12" /></svg>);
+export const IconLink = () => (<svg {...base}><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1 1M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1-1" /></svg>);
+export const IconBell = () => (<svg {...base}><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15zM10 21h4" /></svg>);
+export const IconSearch = () => (<svg {...base}><circle cx="11" cy="11" r="7" /><path d="m20 20-4-4" /></svg>);
+export const IconChevron = () => (<svg {...base}><path d="m6 9 6 6 6-6" /></svg>);
+export const IconSend = () => (<svg {...base}><path d="M21 3 10 14M21 3l-7 18-4-7-7-4z" /></svg>);
+
 /** Google's "G" mark, in its own colours, as Google's sign-in branding asks. */
 export const IconGoogle = () => (
   <svg viewBox="0 0 48 48" aria-hidden="true">

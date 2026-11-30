@@ -3,12 +3,11 @@ import { useNavigate } from 'react-router-dom';
 import { useI18n } from '../i18n';
 import { Avatar, useDisplayName } from '../components/Account';
 import { ago } from '../components/MiniPlayer';
-import { Ring } from '../components/Ring';
+import { DailyTarget, ShareCard } from '../components/Engage';
 import { IconCheck, IconCloud } from '../components/Icons';
 import { authDialog } from '../lib/authDialog';
-import { localDay } from '../lib/progress';
 import { deleteCloudCopy, signOut, syncNow, useAccount, type AccountState } from '../lib/sync';
-import { GOAL_CHOICES, goalsStore, initials, NAME_MAX, profileStore, useGoals } from '../lib/userdata';
+import { initials, NAME_MAX, profileStore } from '../lib/userdata';
 import { useTitle } from '../lib/useTitle';
 
 function SyncStatus({ account }: { account: AccountState }) {
@@ -35,33 +34,6 @@ function SyncStatus({ account }: { account: AccountState }) {
       <span className="sync-icon" aria-hidden="true">{s === 'synced' ? <IconCheck /> : <IconCloud />}</span>
       <span>{text}</span>
     </p>
-  );
-}
-
-function DailyGoal() {
-  const { t } = useI18n();
-  const goals = useGoals();
-  const today = goals.log[localDay(new Date())] ?? 0;
-  const goal = goals.daily;
-  return (
-    <section className="card profile-section" aria-labelledby="goal-title">
-      <h2 id="goal-title">{t('profile.goal.title')}</h2>
-      <p className="muted">{t('profile.goal.intro')}</p>
-      <div className="chips" role="group" aria-label={t('profile.goal.label')}>
-        {GOAL_CHOICES.map((n) => (
-          <button key={n} type="button" className="chip" aria-pressed={goal === n} onClick={() => goalsStore.setDaily(n)}>
-            {n === 0 ? t('profile.goal.off') : n}
-          </button>
-        ))}
-      </div>
-      <div className="goal-today">
-        {goal > 0 && <Ring value={today} max={goal} size={52} stroke={5} title={t('profile.goal.ring', { n: today, goal })} />}
-        <div>
-          <strong className="tabular">{goal > 0 ? t('profile.goal.today', { n: today, goal }) : t('profile.goal.todayNone', { n: today })}</strong>
-          {goal > 0 && today >= goal && <p className="goal-reached">{t('profile.goal.reached')}</p>}
-        </div>
-      </div>
-    </section>
   );
 }
 
@@ -137,7 +109,8 @@ export function ProfilePage() {
             <p className="muted">{t('auth.off.body')}</p>
           </section>
         )}
-        <DailyGoal />
+        <DailyTarget />
+        <ShareCard />
       </div>
     );
   }
@@ -162,7 +135,7 @@ export function ProfilePage() {
         </button>
       </section>
 
-      <DailyGoal />
+      <DailyTarget />
 
       <section className="card profile-section" aria-labelledby="account-title">
         <h2 id="account-title">{t('profile.account')}</h2>
@@ -193,6 +166,7 @@ export function ProfilePage() {
         </div>
         <p className="muted small">{t('profile.signOutNote')}</p>
       </section>
+      <ShareCard />
     </div>
   );
 }
