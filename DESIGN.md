@@ -155,6 +155,12 @@ A warm paper ground, one emerald voice, and gold used sparingly as the "look her
 - **Ink** (`ink`) for text, **Slate** (`slate`) for secondary text, **Hairline** (`hairline`) for borders.
 - Dark mode: `night-paper`, `night-sheet`, `night-ink`, plus the existing dark values in `src/styles.css` (surface-2 `#1D2928`, muted `#A3ADA9`, line `#2B3836`, accent `#DDB066`, good `#6CC796`, bad `#F08A7C`).
 
+### Appearance modes
+Four modes, chosen from the top-bar Appearance menu: **Light**, **Dark**, **Night** and **System** (follows the OS, the default). Night is true black (`#000000` page, `#0C0F0F` cards) for OLED screens, with ink toned down to `#C2BCB0` (about 10:1 instead of 13:1) and every accent and tajwīd colour dimmed a step, so late reading does not glare. Night tokens live in `:root[data-theme='night']`, after both dark blocks.
+
+### Reading surfaces
+Three surfaces behind the Qur'an text in the reader only (`--sf-*` tokens, one set per mode): **Crisp paper** (default, the card colour as before), **Parchment** (`#F8F3E6`) and **Soft sage** (`#F2F5ED`), each with its own hairline. Each was checked so that every tajwīd colour keeps at least 3:1 against it (the Arabic is always large text) and ink stays above 12:1. The playing verse gets a neutral ink tint (`--read-active`), never emerald, so tajwīd colours stay true.
+
 ### Feedback and tajwīd
 - **Right** (`right` on `right-wash`) and **Wrong** (`wrong` on `wrong-wash`), always paired with an icon and words.
 - Tajwīd rule colours (`--tj-*` in `src/styles.css`) are unchanged and always come with a legend.
@@ -265,9 +271,9 @@ SVG ring that fills on mount, with a text equivalent for screen readers. The act
 
 Any change that breaks one of these is rejected, whatever it improves.
 
-- **Brand and modes.** Emerald `#0F5E57` (dark `#5FBCAE`), the logo (`public/favicon.svg`, `Logo` in `Icons.tsx`) and PWA theme colour stay. Light and Dark modes stay: system default, override in `iqraharf.theme`, applied via `:root[data-theme]`. FR/EN switching stays (`iqraharf.lang`, `useI18n`), with no hard-coded user-facing text.
+- **Brand and modes.** Emerald `#0F5E57` (dark `#5FBCAE`), the logo (`public/favicon.svg`, `Logo` in `Icons.tsx`) and PWA theme colour stay. Light, Dark and Night modes stay: system default, override in `iqraharf.theme`, applied via `:root[data-theme]`. FR/EN switching stays (`iqraharf.lang`, `useI18n`), with no hard-coded user-facing text.
 - **Audio, do not touch.** `scripts/data/hudhaify-word-timings.json` is not edited, regenerated or reformatted. The 105 timed word clips keep their ids, timings and playback path (`src/lib/audio.ts`, `src/lib/audioIds.ts`, manifest generation). The "Recitation: Sheikh ʿAlī al-Ḥudhayfī" badge (`Reciter`, `audio.byLabel`, `RECITERS.kfgqpc`) keeps its wording and stays at least as prominent as in PR #5, wherever verse or word audio plays. The placeholder for the upcoming letter and syllable reciter stays: `RECITERS.contracted = null`, the About page fallback text, and the "Audio coming soon" state.
-- **Data and offline.** These `localStorage` keys (prefix `iqraharf.`) keep their names and formats: `progress.v1`, `review.v1` (with `INTERVALS = [1, 2, 4, 8]`), `theme`, `lang`, `qsize`, `tajwid`. New UI state may add keys, never rename or migrate these. The `/revision` schedule does not change. The PWA config, precache patterns, runtime caches for `/data/quran/` and `/audio/`, and the update prompt stay.
+- **Data and offline.** These `localStorage` keys (prefix `iqraharf.`) keep their names and formats: `progress.v1`, `review.v1` (with `INTERVALS = [1, 2, 4, 8]`), `theme`, `lang`, `qsize`, `tajwid`. `theme` also accepts `night`; System is still stored as no value. Reader keys added later: `autoplay`, `translation` (`on`/`off`) and `surface` (`paper`, `parchment`, `sage`). New UI state may add keys, never rename or migrate these. The `/revision` schedule does not change. The PWA config, precache patterns, runtime caches for `/data/quran/` and `/audio/`, and the update prompt stay.
 - **Tashkīl clearance.** See The Tashkīl Clearance Rule above.
 - **Copy.** Plain, human prose (human-prose-writer rules) in both languages. No em-dashes in UI text.
 
@@ -277,7 +283,7 @@ Any change that breaks one of these is rejected, whatever it improves.
 - **Lessons (`/lecons`).** One path per stage, as described in Components.
 - **Lesson (`/lecons/:id`).** Reading progress bar under the top bar. Letters, syllables and examples are keys. The reciter pill stays under the audio it credits. The quiz is a focused card with the Arabic stage, keys, shortcuts, pinned Check and Continue on phones, explanation inside the feedback, and the right key outlined after a wrong pick. The result counts up and closes a ring.
 - **Alphabet (`/alphabet`).** Grid of letter keys, filter chips (all, sun or moon letters, heavy letters), and a sheet per letter with its four forms, point of articulation and qualities; arrow buttons and arrow keys move between letters in Arabic order (left is next).
-- **Read (`/lire`).** Instant search over pressable surah rows. Inside a surah: a sticky toolbar with a text-size segmented control (`qsize`) and the tajwīd switch (`tajwid`). The reciter pill stays above the text.
+- **Read (`/lire`).** Instant search over pressable surah rows. Inside a surah: a sticky toolbar with three On/Off switches (Autoplay `autoplay`, Translation `translation`, tajwīd colours `tajwid`) and a Display button that opens text size (`qsize`) and the reading surface (`surface`). On phones the switches become small tiles with the label below, so the bar stays one row. Autoplay on: the surah is one flowing passage, a Play button in the bar recites verse after verse, the page follows the verse being recited, and each verse marker is a button that starts from there. Autoplay off: one card per verse with play and replay. The translation sits under each verse in the interface language, credited under the reciter pill. The reciter pill stays above the text.
 - **Review (`/revision`).** Same quiz card, with the number left today. Finishing shows "all done for today" and the date of the next review.
 - **Progress (`/progres`).** Stat tiles (lessons done with a ring, streak, average score), the 12-week activity grid, and export, import and sync restyled with the same behaviour.
 

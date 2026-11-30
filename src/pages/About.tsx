@@ -1,6 +1,7 @@
 import { useI18n } from '../i18n';
 import { useTitle } from '../lib/useTitle';
 import { RECITERS } from '../content/reciters';
+import { TRANSLATIONS } from '../content/translations';
 
 const FR = (
   <>
@@ -29,6 +30,19 @@ const FR = (
       Le nom du récitant s'affiche aussi à côté des lecteurs audio. Tant qu'un enregistrement n'est pas disponible, son bouton
       reste grisé.
     </p>
+    <h2>Les traductions</h2>
+    <p>
+      Dans le lecteur, le bouton Traduction affiche le sens de chaque verset sous le texte arabe, dans la langue du site. Une
+      traduction rend le sens du Coran, elle n'est pas le Coran lui-même.
+    </p>
+    <ul>
+      <li>
+        <strong>Français :</strong> {TRANSLATIONS.fr.name}, texte repris de Tanzil ({TRANSLATIONS.fr.source}), sans modification.
+      </li>
+      <li>
+        <strong>Anglais :</strong> {TRANSLATIONS.en.name}, texte repris de Tanzil ({TRANSLATIONS.en.source}), sans modification.
+      </li>
+    </ul>
     <h2>Les leçons</h2>
     <p>
       Toutes les leçons, explications et exercices ont été rédigés spécialement pour Iqra Harf. Ils ne reprennent aucune méthode
@@ -71,6 +85,19 @@ const EN = (
       </li>
     </ul>
     <p>The reciter's name is also shown next to the audio players. Until a recording is available, its button stays greyed out.</p>
+    <h2>Translations</h2>
+    <p>
+      In the reader, the Translation switch shows the meaning of each verse under the Arabic, in the site's language. A
+      translation conveys the meaning of the Qur'an; it is not the Qur'an itself.
+    </p>
+    <ul>
+      <li>
+        <strong>English:</strong> {TRANSLATIONS.en.name}, text taken from Tanzil ({TRANSLATIONS.en.source}), unchanged.
+      </li>
+      <li>
+        <strong>French:</strong> {TRANSLATIONS.fr.name}, text taken from Tanzil ({TRANSLATIONS.fr.source}), unchanged.
+      </li>
+    </ul>
     <h2>The lessons</h2>
     <p>
       All lessons, explanations and exercises were written specifically for Iqra Harf. They do not reuse any existing method

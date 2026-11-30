@@ -36,6 +36,12 @@ export default defineConfig({
             options: { cacheName: 'quran-text', expiration: { maxEntries: 130 } },
           },
           {
+            // Verse translations, one file per surah, cached as they are read (see src/content/translations.ts).
+            urlPattern: ({ url }) => url.pathname.startsWith('/data/translations/'),
+            handler: 'StaleWhileRevalidate',
+            options: { cacheName: 'quran-translations', expiration: { maxEntries: 240 } },
+          },
+          {
             urlPattern: ({ url }) => url.pathname.startsWith('/audio/'),
             handler: 'CacheFirst',
             options: {

@@ -37,6 +37,9 @@ function useJson<T>(url: string | null): State<T> & { retry: () => void } {
 
 export const useSurahIndex = () => useJson<SurahInfo[]>('/data/quran/index.json');
 export const useSurah = (n: number | null) => useJson<string[]>(n ? `/data/quran/${n}.json` : null);
+/** One surah of a verse translation (see src/content/translations.ts). Pass null to skip loading. */
+export const useTranslation = (edition: string | null, n: number | null) =>
+  useJson<string[]>(edition && n ? `/data/translations/${edition}/${n}.json` : null);
 
 /** Surahs that open with the basmala as a separate line (all but al-Fātiḥa, where it is verse 1, and at-Tawba). */
 export const showsBasmala = (n: number) => n !== 1 && n !== 9;

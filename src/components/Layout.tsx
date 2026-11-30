@@ -1,17 +1,94 @@
-import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
+import { useEffect, useId, useLayoutEffect, useRef, useState, type KeyboardEvent as ReactKeyboardEvent, type ReactNode } from 'react';
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom';
 import { useI18n } from '../i18n';
-import { storage } from '../lib/storage';
+import { APPEARANCES, savedAppearance, setAppearance, type Appearance } from '../lib/theme';
 import { dueKeys, useReview } from '../lib/review';
-import { IconAlef, IconChart, IconMoon, IconOpen, IconBook, IconSun, Logo } from './Icons';
+import { IconAlef, IconChart, IconCheck, IconMoon, IconNight, IconOpen, IconBook, IconSun, IconSystem, Logo } from './Icons';
 import { UpdatePrompt } from './UpdatePrompt';
 
-type Theme = 'light' | 'dark';
+const MODE_ICON: Record<Appearance, ReactNode> = {
+  light: <IconSun />,
+  dark: <IconMoon />,
+  night: <IconNight />,
+  system: <IconSystem />,
+};
 
-function currentTheme(): Theme {
-  const saved = storage.get('theme');
-  if (saved === 'light' || saved === 'dark') return saved;
-  return typeof matchMedia !== 'undefined' && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+/** Top-bar button that opens a small menu with the four appearance modes. */
+function AppearanceMenu() {
+  const { t } = useI18n();
+  const [mode, setMode] = useState<Appearance>(savedAppearance);
+  const [open, setOpen] = useState(false);
+  const wrap = useRef<HTMLDivElement>(null);
+  const button = useRef<HTMLButtonElement>(null);
+  const id = useId();
+
+  useEffect(() => {
+    if (!open) return;
+    const onDown = (e: PointerEvent) => {
+      if (!wrap.current?.contains(e.target as Node)) setOpen(false);
+    };
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setOpen(false);
+        button.current?.focus();
+      }
+    };
+    document.addEventListener('pointerdown', onDown);
+    document.addEventListener('keydown', onKey);
+    wrap.current?.querySelector<HTMLElement>('[aria-checked="true"]')?.focus();
+    return () => {
+      document.removeEventListener('pointerdown', onDown);
+      document.removeEventListener('keydown', onKey);
+    };
+  }, [open]);
+
+  const choose = (a: Appearance) => {
+    setAppearance(a);
+    setMode(a);
+    setOpen(false);
+    button.current?.focus();
+  };
+
+  // Arrow keys move between the four options, as in any radio group.
+  const onKeyDown = (e: ReactKeyboardEvent) => {
+    const step = e.key === 'ArrowDown' || e.key === 'ArrowRight' ? 1 : e.key === 'ArrowUp' || e.key === 'ArrowLeft' ? -1 : 0;
+    if (!step) return;
+    e.preventDefault();
+    const items = [...(wrap.current?.querySelectorAll<HTMLElement>('[role="menuitemradio"]') ?? [])];
+    const at = items.indexOf(document.activeElement as HTMLElement);
+    items[(at + step + items.length) % items.length]?.focus();
+  };
+
+  return (
+    <div className="appearance" ref={wrap}>
+      <button
+        ref={button}
+        className="icon-btn"
+        aria-haspopup="menu"
+        aria-expanded={open}
+        aria-controls={id}
+        aria-label={`${t('theme.label')}, ${t(`theme.${mode}`)}`}
+        title={t('theme.label')}
+        onClick={() => setOpen((o) => !o)}
+      >
+        {MODE_ICON[mode]}
+      </button>
+      {open && (
+        <div className="appearance-menu" id={id} role="menu" aria-label={t('theme.label')} onKeyDown={onKeyDown}>
+          {APPEARANCES.map((a) => (
+            <button key={a} type="button" role="menuitemradio" aria-checked={mode === a} onClick={() => choose(a)}>
+              <span className="mode-icon">{MODE_ICON[a]}</span>
+              <span className="mode-text">
+                <strong>{t(`theme.${a}`)}</strong>
+                <small>{t(`theme.${a}Hint`)}</small>
+              </span>
+              {mode === a && <IconCheck />}
+            </button>
+          ))}
+        </div>
+      )}
+    </div>
+  );
 }
 
 type NavItem = { to: string; label: string; icon: ReactNode; dot?: string };
@@ -57,13 +134,9 @@ function Tabs({ items, className, withIcons }: { items: NavItem[]; className: st
 
 export function Layout() {
   const { t, lang, setLang } = useI18n();
-  const [theme, setTheme] = useState<Theme>(currentTheme);
   const { pathname } = useLocation();
   const due = dueKeys(useReview()).length;
 
-  useEffect(() => {
-    if (storage.get('theme')) document.documentElement.dataset.theme = theme;
-  }, [theme]);
   const first = useRef(true);
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -75,13 +148,6 @@ export function Layout() {
       h1.focus({ preventScroll: true });
     }
   }, [pathname]);
-
-  const toggleTheme = () => {
-    const next = theme === 'dark' ? 'light' : 'dark';
-    storage.set('theme', next);
-    document.documentElement.dataset.theme = next;
-    setTheme(next);
-  };
 
   const nav: NavItem[] = [
     { to: '/lecons', label: t('nav.learn'), icon: <IconBook />, dot: due > 0 ? t('review.due', { n: String(due) }) : undefined },
@@ -104,9 +170,7 @@ export function Layout() {
             <button className="icon-btn" onClick={() => setLang(lang === 'fr' ? 'en' : 'fr')} aria-label={t('lang.switchLabel')} title={t('lang.switchLabel')}>
               {lang === 'fr' ? 'EN' : 'FR'}
             </button>
-            <button className="icon-btn" onClick={toggleTheme} aria-label={t('theme.toggle')} title={t('theme.toggle')}>
-              {theme === 'dark' ? <IconSun /> : <IconMoon />}
-            </button>
+            <AppearanceMenu />
           </div>
         </div>
       </header>
