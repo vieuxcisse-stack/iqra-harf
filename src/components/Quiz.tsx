@@ -2,12 +2,20 @@ import { useMemo, useState } from 'react';
 import { useI18n } from '../i18n';
 import { PASS_MARK, progressStore } from '../lib/progress';
 import { buildQuiz, isChoice } from '../lib/quiz';
+import { itemKey, reviewStore } from '../lib/review';
 import type { Choice, L10n, QuizSpec } from '../types';
 import { AudioButton } from './AudioButton';
 
-type Props = { lessonId: string; spec: QuizSpec; onDone?: (score: number) => void; seed?: () => number };
+type Props = {
+  lessonId: string;
+  spec: QuizSpec;
+  onDone?: (score: number, right: number, total: number) => void;
+  seed?: () => number;
+  /** False for review sessions: the score is not a lesson attempt. */
+  record?: boolean;
+};
 
-export function Quiz({ lessonId, spec, onDone, seed }: Props) {
+export function Quiz({ lessonId, spec, onDone, seed, record = true }: Props) {
   const { t, l } = useI18n();
   const [round, setRound] = useState(0);
   const questions = useMemo(() => buildQuiz(spec, seed), [spec, round, seed]);
@@ -53,6 +61,9 @@ export function Quiz({ lessonId, spec, onDone, seed }: Props) {
     if (picked === null) return;
     setChecked(true);
     if (isRight) setRight((n) => n + 1);
+    // Missed items come back in Review; right answers move reviewed items along.
+    const key = itemKey(q, lessonId);
+    if (key) reviewStore.answer(key, isRight);
   };
   const next = () => {
     if (i + 1 < questions.length) {
@@ -62,9 +73,9 @@ export function Quiz({ lessonId, spec, onDone, seed }: Props) {
       return;
     }
     const score = Math.round((right / questions.length) * 100);
-    progressStore.recordQuiz(lessonId, score);
+    if (record) progressStore.recordQuiz(lessonId, score);
     setFinished(score);
-    onDone?.(score);
+    onDone?.(score, right, questions.length);
   };
 
   return (

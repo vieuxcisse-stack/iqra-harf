@@ -17,6 +17,11 @@ export type Clip = {
   from?: string;
   start?: number | null;
   end?: number | null;
+  /**
+   * How start/end were set: "aligned" = found automatically (scripts/data/hudhaify-word-timings.json),
+   * "aligned-check" = found automatically but worth a listen, "manual" = set or confirmed by ear.
+   */
+  timing?: 'aligned' | 'aligned-check' | 'manual';
 };
 
 export type AudioSource = {
@@ -77,17 +82,25 @@ let stopAt: number | null = null;
 const listeners = new Set<() => void>();
 const emit = () => listeners.forEach((l) => l());
 
+function checkStop() {
+  if (player && stopAt !== null && player.currentTime >= stopAt) {
+    player.pause();
+    current = null;
+    stopAt = null;
+    emit();
+  }
+}
+
+function watchStop() {
+  checkStop();
+  if (stopAt !== null && player && !player.paused) requestAnimationFrame(watchStop);
+}
+
 export function play(id: string, clip: Playable) {
   if (!player) {
     player = new Audio();
-    player.addEventListener('timeupdate', () => {
-      if (player && stopAt !== null && player.currentTime >= stopAt) {
-        player.pause();
-        current = null;
-        stopAt = null;
-        emit();
-      }
-    });
+    // timeupdate only fires about four times a second, so a word clip is also watched every frame.
+    player.addEventListener('timeupdate', checkStop);
     player.addEventListener('ended', () => {
       current = null;
       emit();
@@ -104,14 +117,25 @@ export function play(id: string, clip: Playable) {
     return;
   }
   if (player.src !== new URL(clip.url, location.href).href) player.src = clip.url;
-  player.currentTime = clip.start ?? 0;
+  const start = clip.start ?? 0;
+  // Some browsers ignore a seek before the file's length is known, so seek again once it is.
+  if (player.readyState < 1 && start > 0) {
+    const p = player;
+    p.addEventListener('loadedmetadata', () => (p.currentTime = start), { once: true });
+  }
+  player.currentTime = start;
   stopAt = clip.end ?? null;
   current = id;
   emit();
-  player.play().catch(() => {
-    current = null;
-    emit();
-  });
+  player
+    .play()
+    .then(() => {
+      if (stopAt !== null) requestAnimationFrame(watchStop);
+    })
+    .catch(() => {
+      current = null;
+      emit();
+    });
 }
 
 const subscribe = (l: () => void) => {

@@ -26,6 +26,27 @@ for (const l of ALL_LETTERS) {
   want({ id: letterAudio(l.id), source: 'contracted', text: l.char, tr: l.name, file: `letters/${l.id}.mp3` });
 }
 
+/** Automatic word timings for al-Ḥudhayfī's verse files: [start_ms, end_ms, spread_ms] per word. */
+const timingsPath = join(root, 'scripts', 'data', 'hudhaify-word-timings.json');
+const timings: Record<string, [number, number, number][]> = existsSync(timingsPath) ? JSON.parse(readFileSync(timingsPath, 'utf8')).verses : {};
+const CHECK_SPREAD_MS = 150;
+
+/** Where the words of `ar` sit in verse `ref`, from the automatic timings, padded slightly. */
+function wordTiming(ref: string, verse: string, ar: string): Pick<Clip, 'start' | 'end' | 'timing'> {
+  const words = timings[ref];
+  const at = verse.indexOf(ar);
+  if (!words || at < 0 || words.length !== verse.split(' ').length) return { start: null, end: null };
+  const first = verse.slice(0, at).split(' ').length - 1;
+  const last = verse.slice(0, at + ar.length).split(' ').length - 1;
+  const [s0, , spreadStart] = words[first];
+  const [, e1, spreadEnd] = words[last];
+  // A little lead-in, and room for the last letter to ring out (more at the end of the verse).
+  const end = e1 + (last === words.length - 1 ? 400 : 80);
+  const round = (ms: number) => Math.round(Math.max(0, ms)) / 1000;
+  const check = Math.max(spreadStart, spreadEnd) > CHECK_SPREAD_MS;
+  return { start: round(s0 - 40), end: round(end), timing: check ? 'aligned-check' : 'aligned' };
+}
+
 const surahText = (s: number): string[] =>
   JSON.parse(readFileSync(join(root, 'public', 'data', 'quran', `${s}.json`), 'utf8'));
 const pad = (n: number) => String(n).padStart(3, '0');
@@ -47,7 +68,7 @@ for (const lesson of LESSONS) {
           // Cut from the verse recitation: the app plays the verse between start and end.
           const [s, a] = e.ref.split(':').map(Number);
           wantAyah(s, a);
-          want({ id: wordAudio(e.ref, e.ar), source: 'kfgqpc', text: e.ar, tr: e.tr, file: `words/${pad(s)}${pad(a)}-${surahText(s)[a - 1].indexOf(e.ar)}.mp3`, from: ayahAudio(e.ref), start: null, end: null });
+          want({ id: wordAudio(e.ref, e.ar), source: 'kfgqpc', text: e.ar, tr: e.tr, file: `words/${pad(s)}${pad(a)}-${surahText(s)[a - 1].indexOf(e.ar)}.mp3`, from: ayahAudio(e.ref), ...wordTiming(e.ref, surahText(s)[a - 1], e.ar) });
         }
       }
     }
@@ -60,7 +81,11 @@ for (const w of [...wanted.values()].sort((a, b) => a.id.localeCompare(b.id, 'en
   const old = previous?.clips[w.id];
   const { id, ...rest } = w;
   clips[id] = { ...rest, file: old?.file ?? w.file, status: old?.status ?? 'missing' };
-  if (w.from) Object.assign(clips[id], { start: old?.start ?? null, end: old?.end ?? null });
+  // Timings set by ear ("manual") survive a rebuild; automatic ones follow the timings file.
+  if (w.from) {
+    const keep = old?.timing === 'manual';
+    Object.assign(clips[id], keep ? { start: old.start, end: old.end, timing: 'manual' } : { start: w.start ?? null, end: w.end ?? null, ...(w.timing ? { timing: w.timing } : {}) });
+  }
 }
 
 const manifest: AudioManifest = {
@@ -88,9 +113,9 @@ mkdirSync(dirname(manifestPath), { recursive: true });
 writeFileSync(manifestPath, JSON.stringify(manifest, null, 2) + '\n');
 
 const csv = [
-  'id,source,status,file,from_verse,start_s,end_s,arabic,transliteration',
+  'id,source,status,file,from_verse,start_s,end_s,timing,arabic,transliteration',
   ...Object.entries(clips).map(([id, c]) =>
-    [id, c.source, c.status, c.file, c.from ?? '', c.start ?? '', c.end ?? '', c.text, c.tr ?? ''].map((v) => `"${String(v).replace(/"/g, '""')}"`).join(','),
+    [id, c.source, c.status, c.file, c.from ?? '', c.start ?? '', c.end ?? '', c.timing ?? '', c.text, c.tr ?? ''].map((v) => `"${String(v).replace(/"/g, '""')}"`).join(','),
   ),
 ].join('\n');
 mkdirSync(join(root, 'docs'), { recursive: true });

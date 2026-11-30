@@ -20,6 +20,15 @@ Al-Muʿayqilī's recordings are not a King Fahd Complex production, so they need
 
 **Current setting (interim, chosen by the owner on 2026-11-30):** verses stream from EveryAyah's al-Ḥudhayfī 64 kbps files. Replace this with licensed files before commercial use.
 
+### Word timings
+
+Every lesson word cut from a verse already has `start` and `end`. They come from `scripts/data/hudhaify-word-timings.json`, which `npm run audio:manifest` reads.
+
+- **How they were found.** Quran.com publishes word timings for recitations by other reciters. Al-Ḥudhayfī's recitation of each verse was lined up against nine of them (dynamic time warping on the sound), and the median of the nine answers kept. Tested by hiding al-ʿAfāsī's published timings and predicting them from the others: most words land within about 50 ms.
+- **`timing` on each clip.** `aligned` means the references agreed. `aligned-check` means the references disagreed (typical distance from the median above 150 ms, often at a long madd or a joined word), so give it a listen. After checking or correcting a clip by ear, set `timing` to `manual`: a rebuild then keeps your values.
+- **The timings only fit these exact files.** If the verse audio changes (for example to licensed files from the King Fahd Complex), measure again; a test fails if the verse source no longer points at `Hudhaify_64kbps`.
+- `docs/audio-checklist.csv` lists every word clip with its times and `timing`, so the ones marked `aligned-check` are easy to find.
+
 If verse audio is hosted elsewhere under licence, set `sources.kfgqpc.ayahUrlTemplate`, e.g. `https://example.org/hudhaify/{sss}{aaa}.mp3`. Every verse in the reader then gets audio.
 
 ## Adding audio

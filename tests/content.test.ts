@@ -90,3 +90,36 @@ describe('curriculum', () => {
     }
   });
 });
+
+describe('word timings', () => {
+  const root = join(__dirname, '..');
+  const manifest = JSON.parse(readFileSync(join(root, 'public', 'audio', 'manifest.json'), 'utf8'));
+  const timings = JSON.parse(readFileSync(join(root, 'scripts', 'data', 'hudhaify-word-timings.json'), 'utf8'));
+  const words = Object.entries(manifest.clips as Record<string, { from?: string; start: number | null; end: number | null; timing?: string }>).filter(
+    ([id]) => id.startsWith('word.'),
+  );
+
+  it('belong to the verse audio they were measured on', () => {
+    expect(manifest.sources.kfgqpc.ayahUrlTemplate).toContain('Hudhaify_64kbps');
+  });
+
+  it('have one entry per word of each verse, in order', () => {
+    for (const [ref, ws] of Object.entries(timings.verses as Record<string, [number, number, number][]>)) {
+      expect(ws.length, ref).toBe(verse(ref).split(' ').length);
+      ws.forEach(([s, e], i) => {
+        expect(e, `${ref} word ${i}`).toBeGreaterThan(s);
+        if (i) expect(s, `${ref} word ${i}`).toBeGreaterThanOrEqual(ws[i - 1][0]);
+      });
+    }
+  });
+
+  it('give every example word a start and end inside its verse', () => {
+    expect(words.length).toBeGreaterThan(0);
+    for (const [id, c] of words) {
+      expect(typeof c.start, id).toBe('number');
+      expect(c.end!, id).toBeGreaterThan(c.start!);
+      expect(c.end! - c.start!, id).toBeLessThan(12);
+      expect(c.timing, id).toMatch(/^(aligned|aligned-check|manual)$/);
+    }
+  });
+});

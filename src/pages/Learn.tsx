@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import { useI18n } from '../i18n';
 import { LESSONS, UNITS } from '../content/curriculum';
 import { useProgress } from '../lib/progress';
+import { dueKeys, useReview } from '../lib/review';
 import { IconCheck } from '../components/Icons';
 
 export function Learn() {
@@ -9,6 +10,7 @@ export function Learn() {
   const progress = useProgress();
   const nextId = LESSONS.find((x) => !progress.lessons[x.id]?.completed)?.id;
   const done = LESSONS.filter((x) => progress.lessons[x.id]?.completed).length;
+  const due = dueKeys(useReview()).length;
 
   return (
     <div className="container">
@@ -18,6 +20,12 @@ export function Learn() {
         <span style={{ width: `${(done / LESSONS.length) * 100}%` }} />
       </div>
       <p className="muted" style={{ fontSize: '0.9rem', marginTop: 6 }}>{t('progress.lessons', { done, total: LESSONS.length })}</p>
+      {due > 0 && (
+        <Link className="card review-cta" to="/revision">
+          <strong>{t('review.due', { n: String(due) })}</strong>
+          <span className="muted">{t('review.start')} →</span>
+        </Link>
+      )}
       {UNITS.map((u, ui) => (
         <section className="unit" key={u.id} aria-labelledby={`unit-${u.id}`}>
           <div className="unit-head">
