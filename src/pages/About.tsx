@@ -1,5 +1,6 @@
 import { useI18n } from '../i18n';
 import { useTitle } from '../lib/useTitle';
+import { RECITERS } from '../content/reciters';
 
 const FR = (
   <>
@@ -14,10 +15,19 @@ const FR = (
       modification. Chaque exemple cité dans les leçons est vérifié automatiquement, mot pour mot, par rapport à ce texte.
     </p>
     <h2>Les récitations</h2>
+    <ul>
+      <li>
+        <strong>Versets et mots du Coran :</strong> {RECITERS.kfgqpc.fr}, imam de la Mosquée du Prophète à Médine, d'après
+        l'enregistrement du Complexe du Roi Fahd, diffusé pour l'instant depuis EveryAyah.com. Les mots des leçons sont des
+        extraits de ses versets.
+      </li>
+      <li>
+        <strong>Lettres et syllabes :</strong> {RECITERS.contracted?.fr ?? "un récitant titulaire d'une ijāza (nom à venir)"}.
+      </li>
+    </ul>
     <p>
-      Les versets sont récités par le cheikh ʿAlī al-Ḥudhayfī, d'après l'enregistrement du Complexe du Roi Fahd, diffusé pour
-      l'instant depuis EveryAyah.com. Les lettres et les syllabes seront enregistrées par un récitant titulaire d'une ijāza. Tant
-      qu'un enregistrement n'est pas disponible, son bouton reste grisé.
+      Le nom du récitant s'affiche aussi à côté des lecteurs audio. Tant qu'un enregistrement n'est pas disponible, son bouton
+      reste grisé.
     </p>
     <h2>Les leçons</h2>
     <p>
@@ -50,11 +60,17 @@ const EN = (
       example quoted in the lessons is checked automatically, word for word, against this text.
     </p>
     <h2>Recitations</h2>
-    <p>
-      Verses are recited by Shaykh ʿAlī al-Ḥudhayfī, from the King Fahd Complex recording, currently streamed from
-      EveryAyah.com. Letters and syllables will be recorded by a reciter who holds an ijāza. Until a recording is available,
-      its button stays greyed out.
-    </p>
+    <ul>
+      <li>
+        <strong>Qur'an verses and words:</strong> {RECITERS.kfgqpc.en}, imam of the Prophet's Mosque in Madinah, from the
+        King Fahd Complex recording, currently streamed from EveryAyah.com. The words in the lessons are excerpts from his
+        verses.
+      </li>
+      <li>
+        <strong>Letters and syllables:</strong> {RECITERS.contracted?.en ?? 'a reciter who holds an ijāza (name to come)'}.
+      </li>
+    </ul>
+    <p>The reciter's name is also shown next to the audio players. Until a recording is available, its button stays greyed out.</p>
     <h2>The lessons</h2>
     <p>
       All lessons, explanations and exercises were written specifically for Iqra Harf. They do not reuse any existing method

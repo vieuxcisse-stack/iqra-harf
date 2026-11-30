@@ -9,6 +9,7 @@ import { SurahText } from './SurahText';
 import { useAudio } from '../lib/audio';
 import { TajwidText } from './TajwidText';
 import { annotate, type Rule } from '../lib/tajwid';
+import { reciterOf } from '../content/reciters';
 
 const DETECTABLE: Rule[] = ['ghunna', 'idgham-g', 'idgham-ng', 'iqlab', 'ikhfa', 'ikhfa-shafawi', 'idgham-shafawi', 'izhar', 'izhar-shafawi', 'qalqala', 'madd-6'];
 const hasRule = (ar: string, r: Rule) => annotate(ar).some((s) => s.rule === r);
@@ -21,6 +22,14 @@ function Paragraphs({ text }: { text: string }) {
       ))}
     </>
   );
+}
+
+/** "Recitation: …" under a block, once per reciter whose audio the block uses. */
+function ReciterNote({ ids }: { ids: (string | undefined)[] }) {
+  const { t, l } = useI18n();
+  const names = [...new Set(ids.map(reciterOf).filter((r) => r !== null).map((r) => l(r!)))];
+  if (!names.length) return null;
+  return <p className="reciter">{t('audio.by', { name: names.join(', ') })}</p>;
 }
 
 function Syllable({ ar, tr, audio }: { ar: string; tr: string; audio?: string }) {
@@ -75,6 +84,7 @@ export function BlockView({ block }: { block: Block }) {
               </div>
             ))}
           </div>
+          <ReciterNote ids={block.rows.flat().map((c) => c.audio)} />
         </section>
       );
     case 'examples':
@@ -102,6 +112,7 @@ export function BlockView({ block }: { block: Block }) {
               </div>
             ))}
           </div>
+          <ReciterNote ids={block.items.map(exampleAudio)} />
         </section>
       );
     case 'table':
