@@ -6,6 +6,7 @@ import { LessonPage } from './pages/Lesson';
 import { Alphabet } from './pages/Alphabet';
 import { ReadIndex, ReadSurah } from './pages/Read';
 import { ProgressPage } from './pages/Progress';
+import { ReviewPage } from './pages/Review';
 import { About } from './pages/About';
 import { NotFound } from './pages/NotFound';
 
@@ -20,6 +21,7 @@ export const routes = [
       { path: '/lire', element: <ReadIndex /> },
       { path: '/lire/:n', element: <ReadSurah /> },
       { path: '/progres', element: <ProgressPage /> },
+      { path: '/revision', element: <ReviewPage /> },
       { path: '/a-propos', element: <About /> },
       { path: '*', element: <NotFound /> },
     ],

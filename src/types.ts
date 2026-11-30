@@ -41,6 +41,8 @@ export type Question = {
   choices: (Choice | L10n)[];
   answer: number;
   explain?: L10n;
+  /** Review key for generated questions (see src/lib/review.ts). */
+  item?: string;
 };
 
 export type QuizSpec =

@@ -5,6 +5,7 @@ import { LESSONS } from '../content/curriculum';
 import { parseProgress, progressStore, streak, useProgress } from '../lib/progress';
 import { useTitle } from '../lib/useTitle';
 import { SyncCard } from '../components/SyncCard';
+import { dueKeys, reviewStore, useReview } from '../lib/review';
 
 export function ProgressPage() {
   const { t, l } = useI18n();
@@ -14,6 +15,7 @@ export function ProgressPage() {
   const [confirmReset, setConfirmReset] = useState(false);
   const file = useRef<HTMLInputElement>(null);
   const done = LESSONS.filter((x) => progress.lessons[x.id]?.completed);
+  const due = dueKeys(useReview()).length;
 
   const exportFile = () => {
     const blob = new Blob([JSON.stringify(progress, null, 2)], { type: 'application/json' });
@@ -49,6 +51,12 @@ export function ProgressPage() {
           <div className="muted">{t('progress.streak', { n: streak(progress.days) })}</div>
         </div>
       </div>
+      {due > 0 && (
+        <Link className="card review-cta" to="/revision">
+          <strong>{t('review.due', { n: String(due) })}</strong>
+          <span className="muted">{t('review.start')} →</span>
+        </Link>
+      )}
       {Object.keys(progress.lessons).length === 0 ? (
         <p>
           {t('progress.empty')} <Link to={`/lecons/${LESSONS[0].id}`}>{l(LESSONS[0].title)} →</Link>
@@ -77,6 +85,7 @@ export function ProgressPage() {
             onClick={() => {
               if (!confirmReset) return setConfirmReset(true);
               progressStore.reset();
+              reviewStore.reset();
               setConfirmReset(false);
             }}
             onBlur={() => setConfirmReset(false)}

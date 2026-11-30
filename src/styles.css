@@ -1252,3 +1252,7 @@ dialog.sheet::backdrop {
 
 /* Page headings get focus after navigation; no ring needed there. */
 h1[tabindex='-1']:focus { outline: none; }
+
+/* Review call to action on the lessons page */
+.review-cta { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin: 16px 0; text-decoration: none; color: inherit; border-color: var(--accent); }
+.review-cta:hover { background: var(--accent-soft); }

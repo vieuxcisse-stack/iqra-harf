@@ -48,7 +48,7 @@ function distractors<T>(right: T, pool: T[], fallback: T[], n: number, rng: Rng,
   return out;
 }
 
-function letterQuestion(id: string, pool: string[], rng: Rng, n: number): Question {
+export function letterQuestion(id: string, pool: string[], rng: Rng, n: number): Question {
   const l = letter(id);
   const all = ALL_LETTERS.map((x) => x.id);
   const others = distractors(id, pool, all, 3, rng, (x) => x).map(letter);
@@ -56,6 +56,7 @@ function letterQuestion(id: string, pool: string[], rng: Rng, n: number): Questi
   if (kind === 'fromName') {
     return {
       id: `q${n}-${id}-from-name`,
+      item: `letter:${id}`,
       prompt: both('quiz.prompt.letterFromName', { name: l.name }),
       audio: letterAudio(id),
       choices: [{ text: l.char, ar: true }, ...others.map((o) => ({ text: o.char, ar: true }))],
@@ -67,6 +68,7 @@ function letterQuestion(id: string, pool: string[], rng: Rng, n: number): Questi
     const sounds = distractors(l, noAlif(pool.map(letter)), noAlif(ALL_LETTERS), 3, rng, (x) => x.sound);
     return {
       id: `q${n}-${id}-sound`,
+      item: `letter:${id}`,
       prompt: both('quiz.prompt.letterSound'),
       ar: l.char,
       audio: letterAudio(id),
@@ -76,6 +78,7 @@ function letterQuestion(id: string, pool: string[], rng: Rng, n: number): Questi
   }
   return {
     id: `q${n}-${id}-name`,
+    item: `letter:${id}`,
     prompt: both('quiz.prompt.letterName'),
     ar: l.char,
     audio: letterAudio(id),
@@ -84,7 +87,7 @@ function letterQuestion(id: string, pool: string[], rng: Rng, n: number): Questi
   };
 }
 
-function syllableQuestion(id: string, vowels: Vowel[], pool: string[], rng: Rng, n: number): Question {
+export function syllableQuestion(id: string, vowels: Vowel[], pool: string[], rng: Rng, n: number): Question {
   const v = pick(vowels, rng);
   const right = syllable(id, v);
   // Distractors: same letter with other vowels first, then other letters with the same vowel.
@@ -94,6 +97,7 @@ function syllableQuestion(id: string, vowels: Vowel[], pool: string[], rng: Rng,
   const wrong = distractors(right, [...shuffle(sameLetter, rng), ...shuffle(sameVowel, rng)].slice(0, 6), extra, 3, rng, (x) => x.tr);
   return {
     id: `q${n}-${id}-${v}`,
+    item: `syl:${id}:${v}`,
     prompt: both('quiz.prompt.syllable'),
     ar: right.ar,
     audio: right.audio,
