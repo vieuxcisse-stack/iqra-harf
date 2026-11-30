@@ -81,6 +81,36 @@ let current: string | null = null;
 let stopAt: number | null = null;
 const listeners = new Set<() => void>();
 const emit = () => listeners.forEach((l) => l());
+// Told when a clip plays through to its natural end (not when it is paused or replaced),
+// so the reader can move on to the next verse.
+const endListeners = new Set<(id: string) => void>();
+
+export function onClipEnd(l: (id: string) => void): () => void {
+  endListeners.add(l);
+  return () => void endListeners.delete(l);
+}
+
+/** Id of the clip playing right now, outside React. */
+export const playingNow = () => current;
+
+/** Stops whatever is playing. */
+export function stop() {
+  if (player && !player.paused) player.pause();
+  if (current !== null) {
+    current = null;
+    stopAt = null;
+    emit();
+  }
+}
+
+// Warms the browser cache for the next verse so continuous playback has no long gap.
+let warm: HTMLAudioElement | null = null;
+export function preload(clip: Playable | null) {
+  if (!clip || typeof Audio === 'undefined') return;
+  warm ??= new Audio();
+  warm.preload = 'auto';
+  if (warm.src !== new URL(clip.url, location.href).href) warm.src = clip.url;
+}
 
 function checkStop() {
   if (player && stopAt !== null && player.currentTime >= stopAt) {
@@ -102,8 +132,10 @@ export function play(id: string, clip: Playable) {
     // timeupdate only fires about four times a second, so a word clip is also watched every frame.
     player.addEventListener('timeupdate', checkStop);
     player.addEventListener('ended', () => {
+      const ended = current;
       current = null;
       emit();
+      if (ended) endListeners.forEach((l) => l(ended));
     });
     player.addEventListener('error', () => {
       current = null;
@@ -142,6 +174,18 @@ const subscribe = (l: () => void) => {
   listeners.add(l);
   return () => listeners.delete(l);
 };
+
+/** The manifest, once loaded (null until then). */
+export function useManifest(): AudioManifest | null {
+  const [m, setM] = useState<AudioManifest | null>(manifest);
+  useEffect(() => {
+    if (!m) loadManifest().then(setM);
+  }, [m]);
+  return m;
+}
+
+/** Id of the clip playing right now, or null. */
+export const usePlayingId = () => useSyncExternalStore(subscribe, () => current, () => null);
 
 export function useAudio(id: string | undefined): { url: Playable | null; playing: boolean; toggle: () => void } {
   const [m, setM] = useState<AudioManifest | null>(manifest);

@@ -12,7 +12,8 @@
     "typecheck": "tsc -b",
     "test": "vitest run",
     "audio:manifest": "tsx scripts/build-audio-manifest.ts",
-    "quran:extract": "node scripts/extract-quran.mjs"
+    "quran:extract": "node scripts/extract-quran.mjs",
+    "quran:translations": "node scripts/extract-translations.mjs"
   },
   "engines": {
     "node": ">=20"

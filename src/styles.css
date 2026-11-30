@@ -56,6 +56,15 @@
   --max: 1080px;
   --topbar: 60px;
   --bottombar: 64px;
+  /* Reading surfaces behind the Qur'an text in the reader (iqraharf.surface). Each was checked so
+     every tajwīd colour keeps at least 3:1 against it (the Arabic is always large text). */
+  --sf-paper: #ffffff;
+  --sf-paper-line: #e5dece;
+  --sf-parchment: #f8f3e6;
+  --sf-parchment-line: #e6dabf;
+  --sf-sage: #f2f5ed;
+  --sf-sage-line: #d6dfcd;
+  --read-active: rgb(29 40 38 / 7%);
   color-scheme: light;
 }
 
@@ -90,6 +99,13 @@
     --tj-light: #a3ada9;
     --shadow: 0 1px 2px rgb(0 0 0 / 30%), 0 4px 16px rgb(0 0 0 / 25%);
     --shadow-sheet: 0 12px 40px rgb(0 0 0 / 45%);
+    --sf-paper: #172120;
+    --sf-paper-line: #2b3836;
+    --sf-parchment: #221e17;
+    --sf-parchment-line: #3a3226;
+    --sf-sage: #18231d;
+    --sf-sage-line: #2b3a30;
+    --read-active: rgb(235 230 218 / 8%);
     color-scheme: dark;
   }
 }
@@ -124,6 +140,56 @@
   --tj-light: #a3ada9;
   --shadow: 0 1px 2px rgb(0 0 0 / 30%), 0 4px 16px rgb(0 0 0 / 25%);
   --shadow-sheet: 0 12px 40px rgb(0 0 0 / 45%);
+  --sf-paper: #172120;
+  --sf-paper-line: #2b3836;
+  --sf-parchment: #221e17;
+  --sf-parchment-line: #3a3226;
+  --sf-sage: #18231d;
+  --sf-sage-line: #2b3a30;
+  --read-active: rgb(235 230 218 / 8%);
+  color-scheme: dark;
+}
+
+/* Night: true black for OLED screens, with ink and colours toned down so late reading does not
+   glare. It comes after both dark blocks so it wins whatever the system setting is. */
+:root[data-theme='night'] {
+  --bg: #000000;
+  --surface: #0c0f0f;
+  --surface-2: #121717;
+  --surface-raised: #141919;
+  --ink: #c2bcb0;
+  --muted: #868e8a;
+  --line: #1c2222;
+  --line-strong: #2a3231;
+  --primary: #58aa9d;
+  --primary-strong: #3b8478;
+  --primary-ink: #000000;
+  --primary-soft: #0f2421;
+  --accent: #c9a15f;
+  --accent-soft: #241d10;
+  --good: #5db585;
+  --good-soft: #0e2219;
+  --bad: #de7f72;
+  --bad-soft: #2a1512;
+  --focus: #5b9be0;
+  --tj-izhar: #6e9fd6;
+  --tj-idgham: #a68bd4;
+  --tj-iqlab: #d67faa;
+  --tj-ikhfa: #d99652;
+  --tj-ghunna: #5db585;
+  --tj-qalqala: #54b4c1;
+  --tj-madd: #de7f72;
+  --tj-heavy: #c29f6e;
+  --tj-light: #868e8a;
+  --shadow: 0 1px 2px rgb(0 0 0 / 60%), 0 4px 16px rgb(0 0 0 / 50%);
+  --shadow-sheet: 0 12px 40px rgb(0 0 0 / 70%);
+  --sf-paper: #0c0f0f;
+  --sf-paper-line: #1c2222;
+  --sf-parchment: #13110d;
+  --sf-parchment-line: #2a251c;
+  --sf-sage: #0c120e;
+  --sf-sage-line: #1d2a21;
+  --read-active: rgb(194 188 176 / 8%);
   color-scheme: dark;
 }
 
@@ -1785,6 +1851,461 @@ table.table {
   line-height: 1;
 }
 
+/* Reader: toolbar, reading surfaces, flowing passage and verse cards */
+.reader {
+  --read-bg: var(--sf-paper);
+  --read-line: var(--sf-paper-line);
+}
+.reader[data-surface='parchment'] {
+  --read-bg: var(--sf-parchment);
+  --read-line: var(--sf-parchment-line);
+}
+.reader[data-surface='sage'] {
+  --read-bg: var(--sf-sage);
+  --read-line: var(--sf-sage-line);
+}
+.reader .reader-bar {
+  display: block;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--line);
+}
+.reader-bar-row {
+  display: flex;
+  align-items: center;
+  gap: 10px 14px;
+  flex-wrap: wrap;
+}
+.switches {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 18px;
+  flex: 1 1 auto;
+}
+.toggle-short {
+  display: none;
+}
+.toggle input:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+.toggle:hover input:not(:checked) {
+  background: color-mix(in srgb, var(--line-strong) 80%, var(--ink));
+}
+.toggle input:active::after {
+  width: 26px;
+}
+.toggle input:checked:active::after {
+  transform: translateX(14px);
+}
+.display-btn {
+  margin-inline-start: auto;
+  color: var(--ink);
+}
+.display-btn[aria-expanded='true'] {
+  border-color: var(--primary);
+  color: var(--primary);
+  background: var(--primary-soft);
+}
+.play-all {
+  min-height: 44px;
+  padding: 0 18px 0 14px;
+}
+.play-all.is-playing {
+  --edge: var(--primary-strong);
+}
+.play-all:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  box-shadow: none;
+  transform: none;
+}
+.reader-panel {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px 28px;
+  margin-top: 10px;
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  animation: panel-in var(--dur-2) var(--ease-out);
+}
+@keyframes panel-in {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+}
+.panel-group {
+  display: grid;
+  gap: 8px;
+}
+.panel-label {
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--muted);
+}
+.surfaces {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.surface-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 14px 0 8px;
+  border-radius: 999px;
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.92rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 2px 0 var(--line-strong);
+  transition: transform var(--dur-1) var(--ease-out), box-shadow var(--dur-1) var(--ease-out), border-color var(--dur-2);
+}
+.surface-chip:active {
+  transform: translateY(2px);
+  box-shadow: 0 0 0 var(--line-strong);
+}
+.surface-chip[aria-checked='true'] {
+  border-color: var(--primary);
+  background: var(--primary-soft);
+  color: var(--primary);
+  box-shadow: 0 2px 0 var(--primary-strong);
+}
+.swatch-dot {
+  width: 26px;
+  height: 26px;
+  border-radius: 999px;
+  border: 1px solid var(--line-strong);
+  background: var(--sf-paper);
+  flex: none;
+}
+.surface-chip[data-swatch='parchment'] .swatch-dot {
+  background: var(--sf-parchment);
+}
+.surface-chip[data-swatch='sage'] .swatch-dot {
+  background: var(--sf-sage);
+}
+
+.reader-credits {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 14px;
+  margin: 0 0 12px;
+}
+.reader-credits .reciter {
+  margin: 0;
+}
+.tr-credit {
+  margin: 0;
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--muted);
+}
+.reader .mushaf {
+  background: var(--read-bg);
+  border-color: var(--read-line);
+  transition: background var(--dur-2), border-color var(--dur-2);
+}
+.reader .mushaf .bismillah,
+.reader .ayah-cards .bismillah {
+  border-color: var(--read-line);
+}
+
+/* Flowing passage (autoplay on) */
+.mushaf.passage {
+  padding: 18px 22px 22px;
+}
+.passage .ar {
+  font-size: var(--qsize, 1.9rem);
+  line-height: var(--ar-lh-text);
+  text-align: justify;
+  text-align-last: start;
+  direction: rtl;
+  margin: 0;
+  padding: 0.25em 0;
+}
+.passage .ayah-text {
+  border-radius: 8px;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+  transition: background var(--dur-2) var(--ease-out);
+}
+.passage .ayah-text.is-active,
+.flow-ayah.is-active {
+  background: var(--read-active);
+}
+.flow-ayah {
+  padding: 8px 10px 12px;
+  margin: 0 -10px;
+  border-radius: var(--radius);
+  border-bottom: 1px solid var(--read-line);
+  transition: background var(--dur-2) var(--ease-out);
+}
+.flow-ayah:last-child {
+  border-bottom: 0;
+}
+.ayah-mark {
+  min-width: 1.75em;
+  height: 1.75em;
+  padding: 0 0.3em;
+  font-size: 0.55em;
+  font-weight: 700;
+  background: transparent;
+  cursor: pointer;
+  transition: background var(--dur-2), color var(--dur-2), transform var(--dur-1) var(--ease-out);
+}
+.ayah-mark:hover {
+  background: var(--accent-soft);
+}
+.ayah-mark:active {
+  transform: scale(0.92);
+}
+.is-active .ayah-mark,
+.is-active > .ar .ayah-mark {
+  background: var(--accent);
+  color: var(--read-bg);
+}
+
+/* Translation under a verse */
+.tr {
+  margin: 6px 0 0;
+  font-size: 1.02rem;
+  line-height: 1.6;
+  color: var(--muted);
+  text-align: start;
+  max-width: 68ch;
+}
+
+/* One card per verse (autoplay off) */
+.ayah-cards {
+  display: grid;
+  gap: 14px;
+}
+.ayah-cards > .reader-credits {
+  margin: 0;
+}
+.ayah-cards > .bismillah {
+  text-align: center;
+  font-family: var(--font-ar);
+  font-size: calc(var(--qsize, 1.9rem) * 0.95);
+  line-height: 2.3;
+  color: var(--primary);
+  padding: 0.25em 0;
+  direction: rtl;
+}
+.ayah-card {
+  background: var(--read-bg);
+  border: 1px solid var(--read-line);
+  border-radius: var(--radius);
+  padding: 12px 18px 18px;
+  scroll-margin-top: calc(var(--topbar) + 96px);
+  transition: border-color var(--dur-2) var(--ease-out), box-shadow var(--dur-2) var(--ease-out), background var(--dur-2);
+}
+.ayah-card.is-active {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 1px var(--primary);
+}
+.ayah-card-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--read-line);
+}
+.ayah-card-head .ayah-num {
+  font-size: 0.95rem;
+  margin: 0;
+  min-width: 2em;
+  height: 2em;
+}
+.ayah-label {
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--muted);
+}
+.ayah-actions {
+  display: inline-flex;
+  gap: 8px;
+  margin-inline-start: auto;
+}
+.ayah-card .ar {
+  font-size: var(--qsize, 1.9rem);
+  line-height: var(--ar-lh-text);
+  text-align: right;
+  direction: rtl;
+  margin: 0;
+  padding: 0.3em 0 0.15em;
+}
+.ayah-card .tr {
+  padding-top: 10px;
+  border-top: 1px dashed var(--read-line);
+}
+.play.replay {
+  color: var(--ink);
+}
+
+/* Appearance menu in the top bar */
+.appearance {
+  position: relative;
+}
+.appearance > .icon-btn {
+  color: var(--ink);
+}
+.appearance > .icon-btn[aria-expanded='true'] {
+  border-color: var(--primary);
+  color: var(--primary);
+}
+.appearance-menu {
+  position: absolute;
+  inset-inline-end: 0;
+  top: calc(100% + 8px);
+  z-index: 30;
+  width: min(300px, calc(100vw - 24px));
+  padding: 6px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface-raised);
+  box-shadow: var(--shadow-sheet);
+  animation: panel-in var(--dur-2) var(--ease-out);
+}
+.appearance-menu button {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 52px;
+  padding: 8px 10px;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+.appearance-menu button:hover,
+.appearance-menu button:focus-visible {
+  background: var(--surface-2);
+}
+.appearance-menu button[aria-checked='true'] {
+  background: var(--primary-soft);
+}
+.appearance-menu button[aria-checked='true'] .mode-icon,
+.appearance-menu button > svg {
+  color: var(--primary);
+}
+.appearance-menu button > svg {
+  width: 18px;
+  height: 18px;
+  flex: none;
+}
+.mode-icon {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  flex: none;
+}
+.mode-icon svg {
+  width: 18px;
+  height: 18px;
+}
+.mode-text {
+  display: grid;
+  flex: 1;
+  line-height: 1.3;
+}
+.mode-text small {
+  color: var(--muted);
+  font-size: 0.84rem;
+}
+
+@media (max-width: 600px) {
+  .reader .reader-bar {
+    padding: 6px 0;
+  }
+  .switches {
+    gap: 6px 14px;
+  }
+  /* On phones the bar stays one row: each switch becomes a small tile with its label below. */
+  .reader-bar-row {
+    flex-wrap: nowrap;
+    gap: 8px;
+  }
+  .switches {
+    flex-wrap: nowrap;
+    justify-content: space-around;
+    gap: 4px;
+    min-width: 0;
+  }
+  .toggle-long {
+    display: none;
+  }
+  .toggle-short {
+    display: block;
+  }
+  .switches .toggle {
+    flex-direction: column;
+    gap: 3px;
+    font-size: 0.76rem;
+    line-height: 1.1;
+    text-align: center;
+    white-space: nowrap;
+  }
+  .display-btn {
+    margin-inline-start: 0;
+  }
+  .reader-panel {
+    padding: 12px;
+  }
+  .surfaces {
+    gap: 6px;
+  }
+  .surface-chip {
+    padding: 0 12px 0 6px;
+    gap: 6px;
+    font-size: 0.86rem;
+  }
+  .swatch-dot {
+    width: 22px;
+    height: 22px;
+  }
+  .display-text,
+  .play-all-text {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .play-all {
+    width: 44px;
+    padding: 0;
+  }
+  .mushaf.passage {
+    padding: 14px 14px 18px;
+  }
+  /* Few words fit on a phone line, so justifying would open wide gaps between them. */
+  .passage .ar {
+    text-align: start;
+  }
+  .ayah-card {
+    padding: 10px 14px 14px;
+  }
+}
+
 /* Dialog sheet */
 dialog.sheet {
   border: 0;
@@ -2016,6 +2537,8 @@ h1[tabindex='-1']:focus { outline: none; }
   .syl:active,
   .choice:active,
   .play:active,
+  .surface-chip:active,
+  .ayah-mark:active,
   .node,
   .surah-link:active {
     transform: none !important;
