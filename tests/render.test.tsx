@@ -47,3 +47,20 @@ describe('reciter credits', () => {
     expect(screen.getByText(/nom à venir/)).toBeTruthy();
   });
 });
+
+describe('account, guest only (no Supabase keys)', () => {
+  it('shows a guest avatar in the top bar that leads to the profile page', async () => {
+    renderAt('/', 'en');
+    const button = screen.getByRole('button', { name: 'Sign in or continue as a guest' });
+    button.click();
+    expect(await screen.findByRole('heading', { level: 1, name: 'Guest' })).toBeTruthy();
+    expect(screen.getByText('Accounts are coming soon')).toBeTruthy();
+    // The daily goal works without an account.
+    expect(screen.getByRole('group', { name: 'Verses a day' })).toBeTruthy();
+  });
+  it('never walls off /auth: it explains and offers to continue as a guest', () => {
+    renderAt('/auth', 'fr');
+    expect(screen.getByRole('heading', { level: 1 }).textContent).toBe('Les comptes arrivent bientôt');
+    expect(screen.getByRole('button', { name: 'Continuer en invité' })).toBeTruthy();
+  });
+});

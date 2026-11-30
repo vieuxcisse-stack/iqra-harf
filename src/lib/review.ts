@@ -103,6 +103,10 @@ export const reviewStore = {
   reset() {
     commit(empty());
   },
+  /** Puts in a whole state, e.g. after merging with the cloud copy. */
+  replace(next: ReviewState) {
+    commit(parseReview(next));
+  },
   reload() {
     state = load();
     listeners.forEach((l) => l());

@@ -53,7 +53,7 @@ export function MiniPlayer() {
   );
 }
 
-function ago(at: number, lang: 'fr' | 'en', justNow: string) {
+export function ago(at: number, lang: 'fr' | 'en', justNow: string) {
   const rtf = new Intl.RelativeTimeFormat(lang, { numeric: 'auto' });
   const min = Math.round((at - Date.now()) / 60000);
   if (min > -1) return justNow;

@@ -264,7 +264,7 @@ export function ReadSurah() {
   const navigate = useNavigate();
   const { data } = useSurahIndex();
   const info = data?.find((s) => s.n === n);
-  const [prefs, setPrefs] = useState<Prefs>(() => ({
+  const readPrefs = (): Prefs => ({
     autoplay: onOff('autoplay', false),
     whole: onOff('wholeQuran', false),
     translation: onOff('translation', false),
@@ -272,8 +272,16 @@ export function ReadSurah() {
     size: Number(storage.get('qsize')) || 2,
     surface: savedSurface(),
     edition: translationFor(lang).edition,
-  }));
+  });
+  const [prefs, setPrefs] = useState<Prefs>(readPrefs);
   useEffect(() => setPrefs((p) => ({ ...p, edition: translationFor(lang).edition })), [lang]);
+  // Settings can arrive from another device through the cloud sync.
+  useEffect(() => {
+    const refresh = () => setPrefs(readPrefs());
+    window.addEventListener('iqraharf:prefs', refresh);
+    return () => window.removeEventListener('iqraharf:prefs', refresh);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [lang]);
   const [open, setOpen] = useState(false);
   const pill = useRef<HTMLButtonElement>(null);
   const valid = Number.isInteger(n) && n >= 1 && n <= 114;
