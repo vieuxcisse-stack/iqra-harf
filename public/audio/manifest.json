@@ -5,8 +5,8 @@
     "kfgqpc": {
       "label": "King Fahd Glorious Qur’an Printing Complex",
       "reciter": "ʿAlī ibn ʿAbd ar-Raḥmān al-Ḥudhayfī (first choice); Māhir al-Muʿayqilī (second choice)",
-      "licence": "pending",
-      "ayahUrlTemplate": null,
+      "licence": "pending: interim playback from the EveryAyah mirror, chosen by the owner on 2026-11-30; replace with licensed files",
+      "ayahUrlTemplate": "https://everyayah.com/data/Hudhaify_64kbps/{sss}{aaa}.mp3",
       "note": "Verses and Qur'anic words: al-Ḥudhayfī (King Fahd Complex production). Words play as a segment of the verse file (from/start/end), so no file is cut or altered; confirm the Complex's licence covers this. Al-Muʿayqilī is second choice; his recordings are not a Complex production and need their own licence."
     },
     "contracted": {

@@ -3,6 +3,7 @@ import { Link, useParams } from 'react-router-dom';
 import { useI18n } from '../i18n';
 import { useSurahIndex } from '../lib/quran';
 import { SurahText } from '../components/SurahText';
+import { TajwidLegend } from '../components/TajwidText';
 import { storage } from '../lib/storage';
 import { useTitle } from '../lib/useTitle';
 import { NotFound } from './NotFound';
@@ -56,6 +57,7 @@ export function ReadSurah() {
   const { data } = useSurahIndex();
   const info = data?.find((s) => s.n === n);
   const [size, setSize] = useState(() => Number(storage.get('qsize')) || 2);
+  const [colours, setColours] = useState(() => storage.get('tajwid') !== 'off');
   useTitle(info ? info.tr : t('read.title'));
 
   if (!Number.isInteger(n) || n < 1 || n > 114) return <NotFound />;
@@ -85,8 +87,20 @@ export function ReadSurah() {
             }}
           />
         </label>
+        <label className="switch">
+          <input
+            type="checkbox"
+            checked={colours}
+            onChange={(e) => {
+              setColours(e.target.checked);
+              storage.set('tajwid', e.target.checked ? 'on' : 'off');
+            }}
+          />
+          {t('read.colours')}
+        </label>
       </header>
-      <SurahText n={n} />
+      {colours && <TajwidLegend />}
+      <SurahText n={n} colours={colours} />
       <nav className="pager">
         {n > 1 ? <Link className="btn ghost" to={`/lire/${n - 1}`}>← {n - 1}</Link> : <span />}
         {n < 114 && <Link className="btn secondary" to={`/lire/${n + 1}`}>{n + 1} →</Link>}

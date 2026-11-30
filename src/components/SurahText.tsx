@@ -2,8 +2,9 @@ import { useI18n } from '../i18n';
 import { ayahAudio } from '../lib/audioIds';
 import { arabicNumber, showsBasmala, useSurah } from '../lib/quran';
 import { AudioButton } from './AudioButton';
+import { TajwidText } from './TajwidText';
 
-export function SurahText({ n }: { n: number }) {
+export function SurahText({ n, colours = false }: { n: number; colours?: boolean }) {
   const { t } = useI18n();
   const { data, error, retry } = useSurah(n);
   if (error)
@@ -21,7 +22,7 @@ export function SurahText({ n }: { n: number }) {
         <div className="ayah" key={i}>
           <AudioButton id={ayahAudio(`${n}:${i + 1}`)} label={t('audio.ayah')} />
           <p className="ar" lang="ar" style={{ margin: 0 }}>
-            {text} <span className="ayah-num" aria-label={`${i + 1}`}>{arabicNumber(i + 1)}</span>
+            {colours ? <TajwidText text={text} /> : text} <span className="ayah-num" aria-label={`${i + 1}`}>{arabicNumber(i + 1)}</span>
           </p>
         </div>
       ))}

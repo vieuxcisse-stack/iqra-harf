@@ -15,8 +15,9 @@ const FR = (
     </p>
     <h2>Les récitations</h2>
     <p>
-      Les versets seront récités par des récitants enregistrés par le Complexe du Roi Fahd. Les lettres et les syllabes seront
-      enregistrées par un récitant titulaire d'une ijāza. Tant qu'un enregistrement n'est pas disponible, son bouton reste grisé.
+      Les versets sont récités par le cheikh ʿAlī al-Ḥudhayfī, d'après l'enregistrement du Complexe du Roi Fahd, diffusé pour
+      l'instant depuis EveryAyah.com. Les lettres et les syllabes seront enregistrées par un récitant titulaire d'une ijāza. Tant
+      qu'un enregistrement n'est pas disponible, son bouton reste grisé.
     </p>
     <h2>Les leçons</h2>
     <p>
@@ -50,8 +51,9 @@ const EN = (
     </p>
     <h2>Recitations</h2>
     <p>
-      Verses will be recited by reciters recorded by the King Fahd Complex. Letters and syllables will be recorded by a reciter
-      who holds an ijāza. Until a recording is available, its button stays greyed out.
+      Verses are recited by Shaykh ʿAlī al-Ḥudhayfī, from the King Fahd Complex recording, currently streamed from
+      EveryAyah.com. Letters and syllables will be recorded by a reciter who holds an ijāza. Until a recording is available,
+      its button stays greyed out.
     </p>
     <h2>The lessons</h2>
     <p>
