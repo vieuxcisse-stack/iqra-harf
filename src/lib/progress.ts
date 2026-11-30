@@ -126,3 +126,36 @@ export function streak(days: string[], today = new Date()): number {
   }
   return n;
 }
+
+/**
+ * Combines two copies of the learner's progress (e.g. this device and the cloud) without
+ * losing anything: a lesson stays completed if either copy completed it, and the best
+ * score and attempt count are the highest of the two.
+ */
+export function mergeProgress(a: Progress, b: Progress): Progress {
+  const lessons: Record<string, LessonProgress> = { ...a.lessons };
+  for (const [id, y] of Object.entries(b.lessons)) {
+    const x = lessons[id];
+    lessons[id] = x
+      ? {
+          completed: x.completed || y.completed,
+          best: Math.max(x.best, y.best),
+          attempts: Math.max(x.attempts, y.attempts),
+          last: x.last > y.last ? x.last : y.last,
+        }
+      : y;
+  }
+  return {
+    version: 1,
+    lessons,
+    days: [...new Set([...a.days, ...b.days])].sort(),
+    updatedAt: a.updatedAt > b.updatedAt ? a.updatedAt : b.updatedAt,
+  };
+}
+
+/** True when both copies hold the same learning data (ignoring updatedAt). */
+export function sameProgress(a: Progress, b: Progress): boolean {
+  const norm = (p: Progress) =>
+    JSON.stringify({ l: Object.keys(p.lessons).sort().map((k) => [k, p.lessons[k]]), d: p.days });
+  return norm(a) === norm(b);
+}

@@ -18,6 +18,8 @@ Al-Muʿayqilī's recordings are not a King Fahd Complex production, so they need
 - `ayah.<surah>.<verse>`: a whole verse. File `ayah/112003.mp3` (EveryAyah-style naming).
 - `word.<surah>.<verse>.<arabic>`: a word or phrase from a lesson. It plays a **segment of the verse file**: fill in `start` and `end` (seconds) and it plays only that part. Until timed, it plays the whole verse. No file needs to be cut, so the reciter's recordings stay unaltered. A separate `words/…` file can be used instead by setting the clip to `ready`.
 
+**Current setting (interim, chosen by the owner on 2026-11-30):** verses stream from EveryAyah's al-Ḥudhayfī 64 kbps files. Replace this with licensed files before commercial use.
+
 If verse audio is hosted elsewhere under licence, set `sources.kfgqpc.ayahUrlTemplate`, e.g. `https://example.org/hudhaify/{sss}{aaa}.mp3`. Every verse in the reader then gets audio.
 
 ## Adding audio

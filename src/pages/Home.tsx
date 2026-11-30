@@ -40,7 +40,7 @@ export function Home() {
       <section className="features">
         {features.map(([title, body]) => (
           <div className="card" key={title}>
-            <h3>{t(title)}</h3>
+            <h2>{t(title)}</h2>
             <p>{t(body, { lessons: LESSONS.length, units: UNITS.length })}</p>
           </div>
         ))}

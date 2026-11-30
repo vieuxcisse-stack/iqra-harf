@@ -7,6 +7,11 @@ import { IconBulb } from './Icons';
 import { LetterRow } from './LetterCard';
 import { SurahText } from './SurahText';
 import { useAudio } from '../lib/audio';
+import { TajwidText } from './TajwidText';
+import { annotate, type Rule } from '../lib/tajwid';
+
+const DETECTABLE: Rule[] = ['ghunna', 'idgham-g', 'idgham-ng', 'iqlab', 'ikhfa', 'ikhfa-shafawi', 'idgham-shafawi', 'izhar', 'izhar-shafawi', 'qalqala', 'madd-6'];
+const hasRule = (ar: string, r: Rule) => annotate(ar).some((s) => s.rule === r);
 
 function Paragraphs({ text }: { text: string }) {
   return (
@@ -41,10 +46,10 @@ export function BlockView({ block }: { block: Block }) {
       );
     case 'tip':
       return (
-        <aside className="block tip">
+        <div className="block tip" role="note">
           <IconBulb />
           <p>{l(block.body)}</p>
-        </aside>
+        </div>
       );
     case 'letters':
       return (
@@ -79,7 +84,13 @@ export function BlockView({ block }: { block: Block }) {
           <div className={`examples ${block.size ?? 'md'}`}>
             {block.items.map((e, i) => (
               <div className="example" data-tag={e.tag} key={i}>
-                <span className="ar" lang="ar">{e.ar}</span>
+                {e.tag && DETECTABLE.includes(e.tag as Rule) && hasRule(e.ar, e.tag as Rule) ? (
+                  <span className="ar exact" lang="ar">
+                    <TajwidText text={e.ar} only={[e.tag as Rule]} />
+                  </span>
+                ) : (
+                  <span className="ar" lang="ar">{e.ar}</span>
+                )}
                 <div className="row">
                   <span>
                     {e.tr && <span className="tr">{e.tr}</span>}
