@@ -9,6 +9,35 @@ import { useProgress } from '../lib/progress';
 import { NotFound } from './NotFound';
 import { useTitle } from '../lib/useTitle';
 
+/** Thin bar under the top bar that fills as the learner scrolls through the lesson. */
+function ReadProgress() {
+  const bar = useRef<HTMLSpanElement>(null);
+  useEffect(() => {
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      bar.current?.style.setProperty('--p', String(max > 0 ? Math.min(1, window.scrollY / max) : 0));
+    };
+    const onScroll = () => {
+      if (!frame) frame = requestAnimationFrame(update);
+    };
+    update();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onScroll);
+    };
+  }, []);
+  return (
+    <div className="read-progress" aria-hidden="true">
+      <span ref={bar} />
+    </div>
+  );
+}
+
 export function LessonPage() {
   const { id = '' } = useParams();
   const { t, l } = useI18n();
@@ -31,13 +60,17 @@ export function LessonPage() {
 
   return (
     <article className="container narrow">
+      <ReadProgress />
       <nav className="crumbs" aria-label="breadcrumb">
         <Link to="/lecons">{t('lesson.back')}</Link>
         <span className="muted">/ {l(unit.title)}</span>
       </nav>
       <header className="lesson-head">
-        <p className="eyebrow">{t('lesson.of', { n, total: LESSONS.length })} · {t('learn.minutes', { n: lesson.minutes })}</p>
         <h1>{l(lesson.title)}</h1>
+        <p className="meta-line">
+          <span>{t('lesson.of', { n, total: LESSONS.length })}</span>
+          <span>{t('learn.minutes', { n: lesson.minutes })}</span>
+        </p>
         <p className="muted">{l(lesson.summary)}</p>
         {p && (
           <p>

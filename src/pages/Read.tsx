@@ -7,6 +7,11 @@ import { TajwidLegend } from '../components/TajwidText';
 import { storage } from '../lib/storage';
 import { useTitle } from '../lib/useTitle';
 import { NotFound } from './NotFound';
+import { IconArrowL, IconArrowR } from '../components/Icons';
+
+/** Text sizes in rem. `qsize` keeps storing a plain number, as before. */
+const SIZES = [1.6, 2, 2.5, 3.1];
+const nearest = (v: number) => SIZES.reduce((a, b) => (Math.abs(b - v) < Math.abs(a - v) ? b : a));
 
 const fold = (s: string) => s.normalize('NFD').replace(/[̀-ͯ'ʿʾ\-\s]/g, '').toLowerCase();
 
@@ -28,7 +33,7 @@ export function ReadIndex() {
       <input className="search" type="search" placeholder={t('read.search')} aria-label={t('read.search')} value={q} onChange={(e) => setQ(e.target.value)} />
       {error && (
         <p role="alert">
-          {t('read.error')} <button className="btn ghost" onClick={retry} aria-label={t('quiz.retry')}>↻</button>
+          {t('read.error')} <button className="btn ghost" onClick={retry}>{t('quiz.retry')}</button>
         </p>
       )}
       {!data && !error && <p className="muted">{t('read.loading')}</p>}
@@ -67,29 +72,35 @@ export function ReadSurah() {
       <nav className="crumbs" aria-label="breadcrumb">
         <Link to="/lire">{t('read.back')}</Link>
       </nav>
-      <header className="lesson-head" style={{ display: 'flex', justifyContent: 'space-between', gap: 16, flexWrap: 'wrap', alignItems: 'end' }}>
-        <div>
-          <p className="eyebrow">{n}</p>
-          <h1 style={{ marginBottom: 0 }}>{info?.tr ?? '…'}</h1>
-          {info && <p className="muted" style={{ margin: 0 }}>{info[lang]} · {t('read.ayahs', { n: info.ayahs })}</p>}
+      <header className="lesson-head">
+        <div className="surah-title">
+          <span className="surah-num">{n}</span>
+          <h1>{info?.tr ?? '…'}</h1>
         </div>
-        <label className="size-ctrl">
-          {t('read.size')}
-          <input
-            type="range"
-            min={1.4}
-            max={3.2}
-            step={0.1}
-            value={size}
-            onChange={(e) => {
-              setSize(Number(e.target.value));
-              storage.set('qsize', e.target.value);
-            }}
-          />
-        </label>
-        <label className="switch">
+        {info && <p className="meta-line" style={{ marginTop: 8 }}><span>{info[lang]}</span><span>{t('read.ayahs', { n: info.ayahs })}</span></p>}
+      </header>
+      <div className="reader-bar">
+        <div className="segmented" role="group" aria-label={t('read.size')}>
+          {SIZES.map((v, i) => (
+            <button
+              key={v}
+              type="button"
+              className={`a-${['sm', 'md', 'lg', 'xl'][i]}`}
+              aria-pressed={nearest(size) === v}
+              aria-label={t('read.sizeOption', { n: i + 1 })}
+              onClick={() => {
+                setSize(v);
+                storage.set('qsize', String(v));
+              }}
+            >
+              A
+            </button>
+          ))}
+        </div>
+        <label className="toggle">
           <input
             type="checkbox"
+            role="switch"
             checked={colours}
             onChange={(e) => {
               setColours(e.target.checked);
@@ -98,12 +109,12 @@ export function ReadSurah() {
           />
           {t('read.colours')}
         </label>
-      </header>
+      </div>
       {colours && <TajwidLegend />}
       <SurahText n={n} colours={colours} />
       <nav className="pager">
-        {n > 1 ? <Link className="btn ghost" to={`/lire/${n - 1}`}>← {n - 1}</Link> : <span />}
-        {n < 114 && <Link className="btn secondary" to={`/lire/${n + 1}`}>{n + 1} →</Link>}
+        {n > 1 ? <Link className="btn ghost" to={`/lire/${n - 1}`}><IconArrowL /> {n - 1}</Link> : <span />}
+        {n < 114 && <Link className="btn secondary" to={`/lire/${n + 1}`}>{n + 1} <IconArrowR /></Link>}
       </nav>
     </div>
   );

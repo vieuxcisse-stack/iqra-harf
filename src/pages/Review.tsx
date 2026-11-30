@@ -2,12 +2,13 @@ import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useI18n } from '../i18n';
 import { Quiz } from '../components/Quiz';
-import { buildReview, dueKeys, reviewStore } from '../lib/review';
+import { buildReview, dueKeys, reviewStore, type ReviewState } from '../lib/review';
+import { IconArrowR } from '../components/Icons';
 import { useTitle } from '../lib/useTitle';
 import type { QuizSpec } from '../types';
 
 export function ReviewPage() {
-  const { t } = useI18n();
+  const { t, lang } = useI18n();
   useTitle(t('review.title'));
   // Read once per round, so answering does not reshuffle the session under the learner.
   const [round, setRound] = useState(0);
@@ -26,6 +27,7 @@ export function ReviewPage() {
         <div className="card" role="status">
           <p style={{ fontSize: '1.2rem', margin: 0 }}>{t('review.finish', result)}</p>
           <p className="muted">{t('review.finishNote')}</p>
+          {due === 0 && nextOn(state, lang) && <p>{t('review.nextOn', { date: nextOn(state, lang)! })}</p>}
           <div className="btn-row">
             {due > 0 && (
               <button
@@ -46,15 +48,24 @@ export function ReviewPage() {
       ) : due > 0 ? (
         <div className="card">
           <p style={{ fontSize: '1.2rem', marginTop: 0 }}>{t('review.due', { n: String(due) })}</p>
-          <button className="btn" onClick={() => setStarted(true)}>{t('review.start')}</button>
+          <button className="btn" onClick={() => setStarted(true)}>{t('review.start')} <IconArrowR /></button>
         </div>
       ) : (
         <div className="card">
           <p style={{ marginTop: 0 }}>{t('review.none')}</p>
           {later > 0 && <p className="muted">{t('review.later', { n: String(later) })}</p>}
-          <Link to="/lecons">{t('review.back')} →</Link>
+          {later > 0 && nextOn(state, lang) && <p>{t('review.nextOn', { date: nextOn(state, lang)! })}</p>}
+          <Link className="btn secondary" to="/lecons">{t('review.back')}</Link>
         </div>
       )}
     </div>
   );
+}
+
+/** The earliest day an item comes back, as a readable date, or null when nothing is waiting. */
+function nextOn(state: ReviewState, lang: string): string | null {
+  const days = Object.values(state.items).map((i) => i.due).sort();
+  if (!days.length) return null;
+  const [y, m, d] = days[0].split('-').map(Number);
+  return new Date(y, m - 1, d).toLocaleDateString(lang === 'fr' ? 'fr-FR' : 'en-GB', { weekday: 'long', day: 'numeric', month: 'long' });
 }

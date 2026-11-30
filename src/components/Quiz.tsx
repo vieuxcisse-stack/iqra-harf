@@ -1,10 +1,12 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { useI18n } from '../i18n';
 import { PASS_MARK, progressStore } from '../lib/progress';
 import { buildQuiz, isChoice } from '../lib/quiz';
 import { itemKey, reviewStore } from '../lib/review';
 import type { Choice, L10n, QuizSpec } from '../types';
 import { AudioButton } from './AudioButton';
+import { IconCheck, IconX } from './Icons';
+import { Ring } from './Ring';
 
 type Props = {
   lessonId: string;
@@ -26,13 +28,34 @@ export function Quiz({ lessonId, spec, onDone, seed, record = true }: Props) {
   const [finished, setFinished] = useState<number | null>(null);
 
   const label = (c: Choice | L10n) => (isChoice(c) ? c.text : l(c));
+  const root = useRef<HTMLDivElement>(null);
+  const keys = useRef<{ pick: (k: number) => void; go: () => void }>({ pick: () => {}, go: () => {} });
+
+  // Number keys pick an answer, Enter checks or moves on. Ignored while typing in a field.
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.ctrlKey || e.metaKey || e.altKey) return;
+      const el = e.target as HTMLElement | null;
+      if (el && (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA' || el.isContentEditable)) return;
+      if (!root.current || !document.body.contains(root.current)) return;
+      if (/^[1-9]$/.test(e.key)) {
+        keys.current.pick(Number(e.key) - 1);
+      } else if (e.key === 'Enter' && !(el instanceof HTMLButtonElement) && !(el instanceof HTMLAnchorElement)) {
+        e.preventDefault();
+        keys.current.go();
+      }
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, []);
 
   if (finished !== null) {
+    keys.current = { pick: () => {}, go: () => {} };
     const passed = finished >= PASS_MARK;
     return (
-      <div className="quiz result" aria-live="polite">
+      <div className={`quiz result ${passed ? '' : 'failed'}`} aria-live="polite">
         <h2>{t('quiz.finish.title')}</h2>
-        <div className="score">{finished} %</div>
+        <Ring value={finished} max={100} size={132} stroke={10} label={<CountUp to={finished} suffix=" %" />} title={`${finished} %`} />
         <p className="muted">{t('quiz.finish.score', { right, total: questions.length })}</p>
         <p>{passed ? t('quiz.finish.passed') : t('quiz.finish.retry')}</p>
         <div className="btn-row" style={{ justifyContent: 'center' }}>
@@ -65,6 +88,16 @@ export function Quiz({ lessonId, spec, onDone, seed, record = true }: Props) {
     const key = itemKey(q, lessonId);
     if (key) reviewStore.answer(key, isRight);
   };
+  keys.current = {
+    pick: (k) => {
+      if (finished === null && !checked && k < q.choices.length) setPicked(k);
+    },
+    go: () => {
+      if (finished !== null) return;
+      if (checked) next();
+      else check();
+    },
+  };
   const next = () => {
     if (i + 1 < questions.length) {
       setI(i + 1);
@@ -79,7 +112,7 @@ export function Quiz({ lessonId, spec, onDone, seed, record = true }: Props) {
   };
 
   return (
-    <div className="quiz">
+    <div className="quiz" ref={root}>
       <div className="quiz-top">
         <span>{t('quiz.question', { n: i + 1, total: questions.length })}</span>
         <div className="progressbar" role="progressbar" aria-valuemin={0} aria-valuemax={questions.length} aria-valuenow={i}>
@@ -102,29 +135,32 @@ export function Quiz({ lessonId, spec, onDone, seed, record = true }: Props) {
       <div className="choices" role="group" aria-label={l(q.prompt)}>
         {q.choices.map((c, k) => {
           const ar = isChoice(c) && c.ar;
-          const state = checked ? (k === q.answer ? 'right' : k === picked ? 'wrong' : '') : '';
+          const state = checked ? (k === q.answer ? (picked === k ? 'right mine' : 'right missed') : k === picked ? 'wrong' : '') : '';
           return (
             <button
               key={k}
               type="button"
               className={`choice ${ar ? 'ar-choice' : ''} ${state}`}
-              lang={ar ? 'ar' : undefined}
               aria-pressed={picked === k}
               disabled={checked}
               onClick={() => setPicked(k)}
             >
-              {label(c)}
+              {k < 9 && <span className="kbd" aria-hidden="true">{k + 1}</span>}
+              <span lang={ar ? 'ar' : undefined}>{label(c)}</span>
             </button>
           );
         })}
       </div>
       {checked && (
         <div className={`feedback ${isRight ? 'good' : 'bad'}`} role="status">
-          {isRight ? t('quiz.correct') : t('quiz.wrong', { answer: label(q.choices[q.answer]) })}
-          {q.explain && <p>{l(q.explain)}</p>}
+          {isRight ? <IconCheck /> : <IconX />}
+          <div>
+            {isRight ? t('quiz.correct') : t('quiz.wrong', { answer: label(q.choices[q.answer]) })}
+            {q.explain && <p>{l(q.explain)}</p>}
+          </div>
         </div>
       )}
-      <div className="btn-row">
+      <div className="quiz-actions">
         {checked ? (
           <button className="btn" onClick={next} autoFocus>
             {t('quiz.continue')}
@@ -134,7 +170,30 @@ export function Quiz({ lessonId, spec, onDone, seed, record = true }: Props) {
             {t('quiz.check')}
           </button>
         )}
+        <span className="quiz-hint">{t('quiz.hint')}</span>
       </div>
     </div>
+  );
+}
+
+/** Counts up to a number once, or shows it at once when motion is reduced. */
+function CountUp({ to, suffix = '' }: { to: number; suffix?: string }) {
+  const [n, setN] = useState(() => (typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches ? to : 0));
+  useEffect(() => {
+    if (n === to) return;
+    const start = performance.now();
+    let frame = requestAnimationFrame(function tick(now) {
+      const p = Math.min(1, (now - start) / 700);
+      setN(Math.round(to * (1 - Math.pow(1 - p, 3))));
+      if (p < 1) frame = requestAnimationFrame(tick);
+    });
+    return () => cancelAnimationFrame(frame);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [to]);
+  return (
+    <>
+      {n}
+      {suffix}
+    </>
   );
 }

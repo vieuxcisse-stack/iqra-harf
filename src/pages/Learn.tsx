@@ -1,62 +1,86 @@
-import { Link } from 'react-router-dom';
+import { useEffect } from 'react';
+import { Link, useLocation } from 'react-router-dom';
 import { useI18n } from '../i18n';
 import { LESSONS, UNITS } from '../content/curriculum';
 import { useProgress } from '../lib/progress';
 import { dueKeys, useReview } from '../lib/review';
-import { IconCheck } from '../components/Icons';
+import { IconArrowR, IconCheck } from '../components/Icons';
+import { Ring } from '../components/Ring';
 
 export function Learn() {
   const { t, l } = useI18n();
   const progress = useProgress();
+  const { hash } = useLocation();
   const nextId = LESSONS.find((x) => !progress.lessons[x.id]?.completed)?.id;
   const done = LESSONS.filter((x) => progress.lessons[x.id]?.completed).length;
   const due = dueKeys(useReview()).length;
 
+  // Links from the home page land on a stage.
+  useEffect(() => {
+    if (!hash) return;
+    const el = document.getElementById(decodeURIComponent(hash.slice(1)));
+    if (el) requestAnimationFrame(() => el.scrollIntoView({ block: 'start' }));
+  }, [hash]);
+
   return (
-    <div className="container">
-      <h1>{t('learn.title')}</h1>
-      <p className="muted">{t('learn.intro')}</p>
-      <div className="progressbar" role="progressbar" aria-valuemin={0} aria-valuemax={LESSONS.length} aria-valuenow={done} aria-label={t('progress.lessons', { done, total: LESSONS.length })}>
-        <span style={{ width: `${(done / LESSONS.length) * 100}%` }} />
+    <div className="container narrow">
+      <div className="course-head">
+        <Ring value={done} max={LESSONS.length} size={56} stroke={6} label={done} title={t('learn.courseProgress', { done, total: LESSONS.length })} />
+        <div>
+          <h1>{t('learn.title')}</h1>
+          <p className="muted" style={{ margin: 0 }}>{t('learn.courseProgress', { done, total: LESSONS.length })}</p>
+        </div>
       </div>
-      <p className="muted" style={{ fontSize: '0.9rem', marginTop: 6 }}>{t('progress.lessons', { done, total: LESSONS.length })}</p>
+      <p className="muted" style={{ marginTop: 12 }}>{t('learn.intro')}</p>
       {due > 0 && (
         <Link className="card review-cta" to="/revision">
           <strong>{t('review.due', { n: String(due) })}</strong>
-          <span className="muted">{t('review.start')} →</span>
+          <span className="muted">{t('review.start')} <IconArrowR /></span>
         </Link>
       )}
-      {UNITS.map((u, ui) => (
-        <section className="unit" key={u.id} aria-labelledby={`unit-${u.id}`}>
-          <div className="unit-head">
-            <p className="eyebrow">{t('learn.unit', { n: ui + 1 })}</p>
-            <h2 id={`unit-${u.id}`}>{l(u.title)}</h2>
-            <p className="muted" style={{ margin: 0 }}>{l(u.summary)}</p>
-          </div>
-          <ol className="lesson-list">
-            {u.lessons.map((lesson) => {
-              const p = progress.lessons[lesson.id];
-              const isNext = lesson.id === nextId;
-              return (
-                <li key={lesson.id}>
-                  <Link to={`/lecons/${lesson.id}`} className={`lesson-tile ${p?.completed ? 'done' : ''} ${isNext ? 'next' : ''}`}>
-                    <span className="emblem" lang="ar" aria-hidden="true">{p?.completed ? <IconCheck /> : lesson.emblem}</span>
-                    <span>
-                      <span className="title">{l(lesson.title)}</span>
-                      <span className="meta">
-                        <span>{t('learn.minutes', { n: lesson.minutes })}</span>
-                        {p?.completed && <span className="badge good">{t('learn.done')}</span>}
-                        {p && <span>{t('learn.best', { score: p.best })}</span>}
-                        {isNext && <span className="badge accent">{t('learn.next')}</span>}
+      {UNITS.map((u, ui) => {
+        const unitDone = u.lessons.filter((x) => progress.lessons[x.id]?.completed).length;
+        return (
+          <section className="unit" key={u.id} id={`unit-${u.id}`} aria-labelledby={`unit-title-${u.id}`}>
+            <div className="unit-head">
+              <Ring value={unitDone} max={u.lessons.length} size={44} stroke={4} label={`${unitDone}/${u.lessons.length}`} title={t('learn.unitProgress', { done: unitDone, total: u.lessons.length })} />
+              <div>
+                <h2 id={`unit-title-${u.id}`}>
+                  <span className="n" aria-hidden="true">{ui + 1}</span>
+                  <span className="sr-only">{t('learn.unit', { n: ui + 1 })}, </span>
+                  {l(u.title)}
+                </h2>
+                <p>{l(u.summary)}</p>
+              </div>
+            </div>
+            <ol className="path">
+              {u.lessons.map((lesson) => {
+                const p = progress.lessons[lesson.id];
+                const isNext = lesson.id === nextId;
+                const n = LESSONS.indexOf(lesson) + 1;
+                const state = p?.completed ? 'done' : isNext ? 'next' : '';
+                return (
+                  <li key={lesson.id} className={state}>
+                    <Link to={`/lecons/${lesson.id}`} className="path-row" aria-current={isNext ? 'step' : undefined}>
+                      <span className="node" aria-hidden="true">{p?.completed ? <IconCheck /> : n}</span>
+                      <span>
+                        <span className="title">{l(lesson.title)}</span>
+                        <span className="meta">
+                          <span>{t('learn.minutes', { n: lesson.minutes })}</span>
+                          {p?.completed && <span className="badge good">{t('learn.done')}</span>}
+                          {p && <span>{t('learn.best', { score: p.best })}</span>}
+                          {isNext && <span className="badge accent">{t('learn.next')}</span>}
+                        </span>
                       </span>
-                    </span>
-                  </Link>
-                </li>
-              );
-            })}
-          </ol>
-        </section>
-      ))}
+                      <span className="emblem" lang="ar" aria-hidden="true">{lesson.emblem}</span>
+                    </Link>
+                  </li>
+                );
+              })}
+            </ol>
+          </section>
+        );
+      })}
     </div>
   );
 }
