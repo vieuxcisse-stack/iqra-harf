@@ -1,4 +1,4 @@
-import { createBrowserRouter, RouterProvider } from 'react-router-dom';
+import { createBrowserRouter, Navigate, RouterProvider } from 'react-router-dom';
 import { Layout } from './components/Layout';
 import { Home } from './pages/Home';
 import { Learn } from './pages/Learn';
@@ -9,6 +9,7 @@ import { ProgressPage } from './pages/Progress';
 import { ReviewPage } from './pages/Review';
 import { About } from './pages/About';
 import { NotFound } from './pages/NotFound';
+import { TajwidPage } from './pages/Tajwid';
 
 export const routes = [
   {
@@ -20,6 +21,8 @@ export const routes = [
       { path: '/alphabet', element: <Alphabet /> },
       { path: '/lire', element: <ReadIndex /> },
       { path: '/lire/:n', element: <ReadSurah /> },
+      { path: '/tajwid', element: <TajwidPage /> },
+      { path: '/regles', element: <Navigate to="/tajwid" replace /> },
       { path: '/progres', element: <ProgressPage /> },
       { path: '/revision', element: <ReviewPage /> },
       { path: '/a-propos', element: <About /> },

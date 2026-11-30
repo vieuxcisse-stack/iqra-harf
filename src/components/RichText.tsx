@@ -6,7 +6,7 @@ export function RichText({ text }: { text: string }) {
     <>
       {text.split(ARABIC_RUN).map((part, i) =>
         i % 2 ? (
-          <bdi key={i} lang="ar" className="ar-inline">
+          <bdi key={i} lang="ar" className="ar-inline" translate="no">
             {part}
           </bdi>
         ) : (
