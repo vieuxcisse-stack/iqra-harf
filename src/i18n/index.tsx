@@ -20,9 +20,18 @@ export function initialLang(): Lang {
   return nav.toLowerCase().startsWith('en') ? 'en' : 'fr';
 }
 
-export function format(s: string, vars?: Record<string, string | number>): string {
+/**
+ * Fills {name} placeholders. {name:one|other} picks a word by the plural rules of the language,
+ * e.g. '{n} {n:jour|jours}' gives "1 jour", "2 jours" (French treats 0 as singular, English does not).
+ */
+export function format(s: string, vars?: Record<string, string | number>, lang: Lang = 'fr'): string {
   if (!vars) return s;
-  return s.replace(/\{(\w+)\}/g, (m, k) => (k in vars ? String(vars[k]) : m));
+  const rules = new Intl.PluralRules(lang);
+  return s.replace(/\{(\w+)(?::([^|}]*)\|([^}]*))?\}/g, (m, k, one, other) => {
+    if (!(k in vars)) return m;
+    if (one === undefined) return String(vars[k]);
+    return rules.select(Number(vars[k])) === 'one' ? one : other;
+  });
 }
 
 export function I18nProvider({ children, lang: forced }: { children: ReactNode; lang?: Lang }) {
@@ -41,7 +50,7 @@ export function I18nProvider({ children, lang: forced }: { children: ReactNode; 
     () => ({
       lang,
       setLang,
-      t: (key, vars) => format(STRINGS[lang][key], vars),
+      t: (key, vars) => format(STRINGS[lang][key], vars, lang),
       l: (text) => text[lang],
     }),
     [lang, setLang],

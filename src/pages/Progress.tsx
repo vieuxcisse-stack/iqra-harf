@@ -6,6 +6,35 @@ import { parseProgress, progressStore, streak, useProgress } from '../lib/progre
 import { useTitle } from '../lib/useTitle';
 import { SyncCard } from '../components/SyncCard';
 import { dueKeys, reviewStore, useReview } from '../lib/review';
+import { localDay } from '../lib/progress';
+import { Ring } from '../components/Ring';
+import { IconArrowR } from '../components/Icons';
+
+const WEEKS = 12;
+
+/** The last 12 full weeks plus this one, Monday first, oldest first. */
+function recentDays(days: string[], today = new Date()) {
+  const set = new Set(days);
+  const end = new Date(today.getFullYear(), today.getMonth(), today.getDate());
+  const start = new Date(end);
+  start.setDate(start.getDate() - ((end.getDay() + 6) % 7) - (WEEKS - 1) * 7);
+  const out: { day: string; on: boolean; today: boolean; future: boolean }[] = [];
+  for (let d = new Date(start), i = 0; i < WEEKS * 7; i++, d.setDate(d.getDate() + 1)) {
+    const key = localDay(d);
+    out.push({ day: key, on: set.has(key), today: key === localDay(end), future: d > end });
+  }
+  return out;
+}
+
+function Activity({ days, label }: { days: string[]; label: string }) {
+  return (
+    <div className="activity-grid" role="img" aria-label={label}>
+      {recentDays(days).map((d) => (
+        <span key={d.day} className={`${d.on ? 'on' : ''} ${d.today ? 'today' : ''} ${d.future ? 'future' : ''}`} title={d.future ? undefined : d.day} />
+      ))}
+    </div>
+  );
+}
 
 export function ProgressPage() {
   const { t, l } = useI18n();
@@ -16,6 +45,10 @@ export function ProgressPage() {
   const file = useRef<HTMLInputElement>(null);
   const done = LESSONS.filter((x) => progress.lessons[x.id]?.completed);
   const due = dueKeys(useReview()).length;
+  const days = streak(progress.days);
+  const tried = LESSONS.filter((x) => progress.lessons[x.id]);
+  const average = tried.length ? Math.round(tried.reduce((n, x) => n + progress.lessons[x.id].best, 0) / tried.length) : null;
+  const active = recentDays(progress.days).filter((d) => d.on).length;
 
   const exportFile = () => {
     const blob = new Blob([JSON.stringify(progress, null, 2)], { type: 'application/json' });
@@ -40,35 +73,53 @@ export function ProgressPage() {
       <h1>{t('progress.title')}</h1>
       <div className="stat-grid">
         <div className="card stat">
-          <div className="num">{done.length} / {LESSONS.length}</div>
-          <div className="muted">{t('progress.lessons', { done: done.length, total: LESSONS.length })}</div>
-          <div className="progressbar" style={{ marginTop: 10 }} aria-hidden="true">
-            <span style={{ width: `${(done.length / LESSONS.length) * 100}%` }} />
+          <Ring value={done.length} max={LESSONS.length} size={60} stroke={6} title={t('progress.lessons', { done: done.length, total: LESSONS.length })} />
+          <div>
+            <div className="num">{done.length}<span className="muted" style={{ fontSize: '1.1rem' }}> / {LESSONS.length}</span></div>
+            <div className="label">{t('progress.lessonsShort', { n: done.length })}</div>
           </div>
         </div>
         <div className="card stat">
-          <div className="num">{streak(progress.days)}</div>
-          <div className="muted">{t('progress.streak', { n: streak(progress.days) })}</div>
+          <div>
+            <div className="num">{days}</div>
+            <div className="label">{t('progress.streakShort', { n: days })}</div>
+          </div>
         </div>
+        {average !== null && (
+          <div className="card stat">
+            <div>
+              <div className="num">{average} %</div>
+              <div className="label">{t('progress.average')}</div>
+            </div>
+          </div>
+        )}
       </div>
       {due > 0 && (
         <Link className="card review-cta" to="/revision">
           <strong>{t('review.due', { n: String(due) })}</strong>
-          <span className="muted">{t('review.start')} →</span>
+          <span className="muted">{t('review.start')} <IconArrowR /></span>
         </Link>
       )}
+      <section className="activity" aria-labelledby="activity-title">
+        <h2 id="activity-title">{t('progress.activity')}</h2>
+        <Activity days={progress.days} label={t('progress.activityLabel', { n: active })} />
+      </section>
       {Object.keys(progress.lessons).length === 0 ? (
         <p>
-          {t('progress.empty')} <Link to={`/lecons/${LESSONS[0].id}`}>{l(LESSONS[0].title)} →</Link>
+          {t('progress.empty')} <Link to={`/lecons/${LESSONS[0].id}`}>{l(LESSONS[0].title)}</Link>
         </p>
       ) : (
-        <ul>
-          {LESSONS.filter((x) => progress.lessons[x.id]).map((x) => (
-            <li key={x.id}>
-              <Link to={`/lecons/${x.id}`}>{l(x.title)}</Link> · <span className="muted">{t('learn.best', { score: progress.lessons[x.id].best })}</span>
-            </li>
-          ))}
-        </ul>
+        <section aria-labelledby="scores-title">
+          <h2 id="scores-title">{t('progress.scores')}</h2>
+          <ul className="lesson-scores">
+            {tried.map((x) => (
+              <li key={x.id}>
+                <Link to={`/lecons/${x.id}`}>{l(x.title)}</Link>
+                <span className="score">{t('learn.best', { score: progress.lessons[x.id].best })}</span>
+              </li>
+            ))}
+          </ul>
+        </section>
       )}
       <p className="muted">{t('progress.local')}</p>
       <section className="card" style={{ marginTop: 20 }}>

@@ -1,0 +1,193 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-30T15:07:05.014091Z",
+  "title": "Design System: Iqra Harf",
+  "extensions": {
+    "colorMeta": {
+      "emerald": {
+        "role": "primary",
+        "displayName": "Mushaf Emerald",
+        "canonical": "#0F5E57",
+        "tonalRamp": [
+          "#062824",
+          "#0A4540",
+          "#0F5E57",
+          "#2E7D74",
+          "#5FBCAE",
+          "#9AD4CA",
+          "#CFE9E4",
+          "#E3EFEC"
+        ]
+      },
+      "gold": {
+        "role": "secondary",
+        "displayName": "Illumination Gold",
+        "canonical": "#865C16",
+        "tonalRamp": [
+          "#3A2F1C",
+          "#5E4210",
+          "#865C16",
+          "#A87A2E",
+          "#D9AE5B",
+          "#DDB066",
+          "#EFD8A8",
+          "#F6EAD2"
+        ]
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "Paper",
+        "canonical": "#FBF8F1"
+      },
+      "parchment": {
+        "role": "neutral",
+        "displayName": "Parchment",
+        "canonical": "#F4EFE3"
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "#1D2826"
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Page titles and the quiz score."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Lesson prose and UI."
+      },
+      "arabic-text": {
+        "displayName": "Arabic text",
+        "purpose": "Ayahs and examples; line height never below 2.25."
+      }
+    },
+    "shadows": [
+      {
+        "name": "key-edge",
+        "value": "0 3px 0 var(--edge)",
+        "purpose": "Bottom edge under pressable keys and primary buttons; shrinks to 1px when pressed."
+      },
+      {
+        "name": "lift",
+        "value": "0 1px 2px rgb(29 40 38 / 6%), 0 4px 16px rgb(29 40 38 / 6%)",
+        "purpose": "Hover on link cards, the quiz card."
+      },
+      {
+        "name": "sheet",
+        "value": "0 12px 40px rgb(29 40 38 / 18%)",
+        "purpose": "Dialogs and the toast."
+      }
+    ],
+    "motion": [
+      {
+        "name": "dur-1",
+        "value": "120ms",
+        "purpose": "Press and hover."
+      },
+      {
+        "name": "dur-2",
+        "value": "220ms",
+        "purpose": "State changes, tab pill."
+      },
+      {
+        "name": "dur-3",
+        "value": "360ms",
+        "purpose": "Sheets, progress fills."
+      },
+      {
+        "name": "ease-out",
+        "value": "cubic-bezier(0.2, 0.8, 0.2, 1)",
+        "purpose": "Default."
+      },
+      {
+        "name": "ease-spring",
+        "value": "cubic-bezier(0.34, 1.4, 0.64, 1)",
+        "purpose": "Right answer only."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "phone-max",
+        "value": "819px"
+      },
+      {
+        "name": "desktop",
+        "value": "820px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Main action, pressable.",
+      "html": "<button class=\"ds-btn\">Commencer la leçon</button>",
+      "css": ".ds-btn{background:var(--primary,#0F5E57);color:#fff;border:0;border-radius:999px;min-height:48px;padding:0 22px;font-weight:700;box-shadow:0 3px 0 #0A4540;transition:transform .12s,box-shadow .12s}.ds-btn:hover{filter:brightness(1.06)}.ds-btn:active{transform:translateY(2px);box-shadow:0 1px 0 #0A4540}.ds-btn:focus-visible{outline:3px solid #2B7CD3;outline-offset:2px}"
+    },
+    {
+      "name": "Answer Key",
+      "kind": "custom",
+      "refersTo": "key",
+      "description": "Quiz answer, letter or syllable key with a press edge.",
+      "html": "<button class=\"ds-key\"><span class=\"ds-kbd\">1</span>Alif</button>",
+      "css": ".ds-key{position:relative;min-height:58px;min-width:150px;padding:10px 14px 10px 40px;background:#fff;border:1px solid #D6CDB8;border-radius:14px;box-shadow:0 3px 0 #D6CDB8;font-weight:700;color:#1D2826;transition:transform .12s,box-shadow .12s}.ds-key:hover{border-color:#0F5E57}.ds-key:active{transform:translateY(2px);box-shadow:0 1px 0 #D6CDB8}.ds-kbd{position:absolute;left:10px;top:50%;transform:translateY(-50%);width:22px;height:22px;display:grid;place-items:center;border:1px solid #D6CDB8;border-radius:6px;font-size:.75rem;color:#5B6764}"
+    },
+    {
+      "name": "Reciter Pill",
+      "kind": "chip",
+      "refersTo": "reciter-pill",
+      "description": "Fixed credit for the reciter.",
+      "html": "<p class=\"ds-reciter\">Recitation: <strong>Sheikh ʿAlī al-Ḥudhayfī</strong></p>",
+      "css": ".ds-reciter{display:inline-flex;gap:6px;padding:6px 14px;border-radius:999px;background:#E3EFEC;color:#1D2826}.ds-reciter strong{color:#0F5E57}"
+    },
+    {
+      "name": "Filter Chip",
+      "kind": "chip",
+      "refersTo": "chip",
+      "description": "Alphabet filters.",
+      "html": "<button class=\"ds-chip\" aria-pressed=\"true\">Lourdes</button>",
+      "css": ".ds-chip{min-height:40px;padding:0 16px;border-radius:999px;border:1px solid #E5DECE;background:#fff;color:#5B6764;font-weight:700}.ds-chip[aria-pressed=true]{background:#E3EFEC;color:#0F5E57;border-color:transparent}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Teacher's Desk",
+    "keyCharacteristics": [
+      "Paper and emerald, with gold kept for \"next\" and ayah markers.",
+      "Arabic on its own parchment stage, never cramped, never clipped.",
+      "Pressable keys with a visible bottom edge.",
+      "Calm, short motion that explains state, off under reduced motion.",
+      "Equal care for French and English."
+    ],
+    "rules": [
+      {
+        "name": "The One Emerald Rule",
+        "section": "colors",
+        "body": "Emerald marks what you can do or what you have done. It is never used as decoration behind Arabic text."
+      },
+      {
+        "name": "The Gold Means Next Rule",
+        "section": "colors",
+        "body": "Gold appears on at most one interactive thing per screen: the next step."
+      },
+      {
+        "name": "The Tashkīl Clearance Rule",
+        "section": "typography",
+        "body": "Arabic line height is never below 1.9 for single words and 2.25 for running text; no vertical clipping, no fixed heights."
+      },
+      {
+        "name": "The Untouched Script Rule",
+        "section": "typography",
+        "body": "Arabic is never letter-spaced, faux-bolded, scaled by an animation or used as ornament."
+      },
+      {
+        "name": "The Earned Depth Rule",
+        "section": "elevation",
+        "body": "Only pressable things have an edge."
+      }
+    ]
+  }
+}

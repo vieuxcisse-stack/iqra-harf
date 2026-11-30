@@ -2,6 +2,7 @@ import { useI18n } from '../i18n';
 import { forms, MAKHRAJ_LABEL, type Letter } from '../content/letters';
 import { letterAudio } from '../lib/audioIds';
 import { AudioButton } from './AudioButton';
+import { RichText } from './RichText';
 
 export function LetterTags({ l }: { l: Letter }) {
   const { t } = useI18n();
@@ -49,9 +50,9 @@ export function LetterRow({ l, showForms = false }: { l: Letter; showForms?: boo
           <span className="muted" style={{ fontWeight: 400 }}>/{l.sound}/</span>
           <AudioButton id={letterAudio(l.id)} />
         </h3>
-        <p>{tr(l.hint)}</p>
+        <p><RichText text={tr(l.hint)} /></p>
         <p className="muted" style={{ fontSize: '0.9rem' }}>
-          <strong>{t('letters.place')}</strong> {tr(l.place)} · {tr(MAKHRAJ_LABEL[l.makhraj])}
+          <strong>{t('letters.place')}</strong> <RichText text={tr(l.place)} /> · {tr(MAKHRAJ_LABEL[l.makhraj])}
         </p>
         <LetterTags l={l} />
         {showForms && <Forms l={l} />}
