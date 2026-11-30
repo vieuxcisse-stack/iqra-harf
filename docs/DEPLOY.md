@@ -21,7 +21,7 @@ What syncs: lesson progress and scores, `/revision` boxes and due dates, the rec
 ### 1. Create the Supabase project
 
 1. Sign in at [supabase.com](https://supabase.com) and create a new project (the free plan is enough to start). Pick a region in Europe, the closest to West Africa and France. Keep the database password somewhere safe; the app never needs it.
-2. Open *SQL Editor*, paste the whole of `supabase/migrations/001_user_sync.sql` and run it. It creates the `user_data` table with row-level security, so each signed-in learner can only read and change their own rows, and visitors who are not signed in get nothing. Running it twice is harmless.
+2. Open *SQL Editor*, paste the whole of `supabase/migrations/001_user_sync.sql` and run it. It creates the `user_data` table with row-level security, so each signed-in learner can only read and change their own rows, and visitors who are not signed in get nothing. Running it twice is harmless. Then run `supabase/migrations/002_review_deck_and_steps.sql` the same way: it allows the two newer kinds of synced data (`deck`, the daily review deck, and `steps`, how far each lesson was read). Without it, sync fails with a check-constraint error as soon as a learner has reviewed.
 3. Open *Project Settings → API* and copy the *Project URL* and the *anon public* key. The anon key is meant to be public: row-level security is what protects the data. Never put the `service_role` key in the site.
 
 ### 2. Email and password

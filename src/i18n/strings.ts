@@ -1,4 +1,5 @@
 import { studyEn, studyFr } from './study';
+import { practiceEn, practiceFr } from './practice';
 
 const frBase = {
   'app.name': 'Iqra Harf',
@@ -212,7 +213,7 @@ const frBase = {
   'progress.streakShort': '{n:jour|jours} de suite',
   'progress.average': 'score moyen',
   'progress.activity': 'Les 12 dernières semaines',
-  'progress.activityLabel': "{n} {n:jour|jours} d'exercice sur les 12 dernières semaines",
+  'progress.activityLabel': "{n} {n:jour|jours} d'étude sur les 12 dernières semaines",
   'progress.scores': 'Vos scores',
   'account.label': "Compte",
   'account.signedIn': "Votre compte, {name}",
@@ -306,11 +307,12 @@ const frBase = {
   'progress.account.manage': "Gérer le compte",
 };
 
-const fr = { ...frBase, ...studyFr };
+const fr = { ...frBase, ...studyFr, ...practiceFr };
 export type StringKey = keyof typeof fr;
 
 const en: Record<StringKey, string> = {
   ...studyEn,
+  ...practiceEn,
   'app.name': 'Iqra Harf',
   'app.tagline': "Learn to read the Qur'an, letter by letter, with tajwīd.",
   'nav.home': 'Home',
@@ -522,7 +524,7 @@ const en: Record<StringKey, string> = {
   'progress.streakShort': '{n:day|days} in a row',
   'progress.average': 'average score',
   'progress.activity': 'The last 12 weeks',
-  'progress.activityLabel': '{n} {n:day|days} with an exercise in the last 12 weeks',
+  'progress.activityLabel': '{n} study {n:day|days} in the last 12 weeks',
   'progress.scores': 'Your scores',
   'account.label': "Account",
   'account.signedIn': "Your account, {name}",
