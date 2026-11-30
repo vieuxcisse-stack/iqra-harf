@@ -1896,8 +1896,9 @@
       "text": "ٱلرَّحۡمَٰنِ",
       "file": "words/001001-15.mp3",
       "from": "ayah.1.1",
-      "start": null,
-      "end": null,
+      "start": 2.01,
+      "end": 3.27,
+      "timing": "aligned",
       "status": "missing"
     },
     "word.1.1.ٱلرَّحِيمِ": {
@@ -1906,8 +1907,9 @@
       "tr": "ar-raḥīmi",
       "file": "words/001001-28.mp3",
       "from": "ayah.1.1",
-      "start": null,
-      "end": null,
+      "start": 3.16,
+      "end": 6.96,
+      "timing": "aligned",
       "status": "missing"
     },
     "word.1.1.بِسۡمِ": {
@@ -1916,8 +1918,9 @@
       "tr": "bismi",
       "file": "words/001001-0.mp3",
       "from": "ayah.1.1",
-      "start": null,
-      "end": null,
+      "start": 0.81,
+      "end": 1.46,
+      "timing": "aligned",
       "status": "missing"
     },
     "word.1.1.بِسۡمِ ٱللَّهِ": {
@@ -1926,8 +1929,9 @@
       "tr": "bismi-llāhi",
       "file": "words/001001-0.mp3",
       "from": "ayah.1.1",
-      "start": null,
-      "end": null,
+      "start": 0.81,
+      "end": 2.12,
+      "timing": "aligned",
       "status": "missing"
     },
     "word.1.2.ٱلۡحَمۡدُ": {
@@ -1936,8 +1940,9 @@
       "tr": "al-ḥamdu",
       "file": "words/001002-0.mp3",
       "from": "ayah.1.2",
-      "start": null,
-      "end": null,
+      "start": 0.62,
+      "end": 1.48,
+      "timing": "aligned",
       "status": "missing"
     },
     "word.1.2.ٱلۡعَٰلَمِينَ": {
@@ -1946,8 +1951,9 @@
       "tr": "al-ʿālamīn",
       "file": "words/001002-24.mp3",
       "from": "ayah.1.2",
-      "start": null,
-      "end": null,
+      "start": 2.94,
+      "end": 6.44,
+      "timing": "aligned",
       "status": "missing"
     },
     "word.1.2.رَبِّ": {
@@ -1956,8 +1962,9 @@
       "tr": "rabbi",
       "file": "words/001002-18.mp3",
       "from": "ayah.1.2",
-      "start": null,
-      "end": null,
+      "start": 2.27,
+      "end": 3.05,
+      "timing": "aligned",
       "status": "missing"
     },
     "word.1.4.ٱلدِّينِ": {
@@ -1966,8 +1973,9 @@
       "tr": "ad-dīni",
       "file": "words/001004-15.mp3",
       "from": "ayah.1.4",
-      "start": null,
-      "end": null,
+      "start": 2.21,
+      "end": 5.37,
+      "timing": "aligned",
       "status": "missing"
     },
     "word.1.4.مَٰلِكِ": {
@@ -1976,8 +1984,9 @@
       "tr": "māliki",
       "file": "words/001004-0.mp3",
       "from": "ayah.1.4",
-      "start": null,
-      "end": null,
+      "start": 0.65,
+      "end": 1.66,
+      "timing": "aligned",
       "status": "missing"
     },
     "word.1.5.إِيَّاكَ": {
@@ -1986,8 +1995,9 @@
       "tr": "iyyāka",
       "file": "words/001005-0.mp3",
       "from": "ayah.1.5",
-      "start": null,
-      "end": null,
+      "start": 0.22,
+      "end": 1.26,
+      "timing": "aligned",
       "status": "missing"
     },
     "word.1.5.نَسۡتَعِينُ": {
@@ -1996,8 +2006,9 @@
       "tr": "nastaʿīn",
       "file": "words/001005-29.mp3",
       "from": "ayah.1.5",
-      "start": null,
-      "end": null,
+      "start": 3.27,
+      "end": 6.81,
+      "timing": "aligned",
       "status": "missing"
     },
     "word.1.5.نَعۡبُدُ": {
@@ -2006,8 +2017,9 @@
       "tr": "naʿbudu",
       "file": "words/001005-9.mp3",
       "from": "ayah.1.5",
-      "start": null,
-      "end": null,
+      "start": 1.15,
+      "end": 2.1,
+      "timing": "aligned",
       "status": "missing"
     },
     "word.1.6.ٱلۡمُسۡتَقِيمَ": {
@@ -2016,8 +2028,9 @@
       "tr": "al-mustaqīma",
       "file": "words/001006-20.mp3",
       "from": "ayah.1.6",
-      "start": null,
-      "end": null,
+      "start": 2.12,
+      "end": 5.61,
+      "timing": "aligned",
       "status": "missing"
     },
     "word.1.7.أَنۡعَمۡتَ": {
@@ -2026,8 +2039,9 @@
       "tr": "anʿamta",
       "file": "words/001007-18.mp3",
       "from": "ayah.1.7",
-      "start": null,
-      "end": null,
+      "start": 2.25,
+      "end": 3.23,
+      "timing": "aligned",
       "status": "missing"
     },
     "word.1.7.ٱلضَّآلِّينَ": {
@@ -2036,8 +2050,9 @@
       "tr": "aḍ-ḍāllīn",
       "file": "words/001007-77.mp3",
       "from": "ayah.1.7",
-      "start": null,
-      "end": null,
+      "start": 7.37,
+      "end": 14.44,
+      "timing": "aligned",
       "status": "missing"
     },
     "word.2.8.مَن يَقُولُ": {
@@ -2046,8 +2061,9 @@
       "tr": "may-yaqūlu",
       "file": "words/002008-16.mp3",
       "from": "ayah.2.8",
-      "start": null,
-      "end": null,
+      "start": 2.95,
+      "end": 4.72,
+      "timing": "aligned",
       "status": "missing"
     },
     "word.98.4.مِنۢ بَعۡدِ": {
@@ -2056,8 +2072,9 @@
       "tr": "mim baʿdi",
       "file": "words/098004-53.mp3",
       "from": "ayah.98.4",
-      "start": null,
-      "end": null,
+      "start": 5.16,
+      "end": 7.04,
+      "timing": "aligned",
       "status": "missing"
     },
     "word.103.2.ٱلۡإِنسَٰنَ": {
@@ -2066,8 +2083,9 @@
       "tr": "al-insāna",
       "file": "words/103002-6.mp3",
       "from": "ayah.103.2",
-      "start": null,
-      "end": null,
+      "start": 1.74,
+      "end": 3.82,
+      "timing": "aligned",
       "status": "missing"
     },
     "word.103.2.إِنَّ": {
@@ -2076,8 +2094,9 @@
       "tr": "inna",
       "file": "words/103002-0.mp3",
       "from": "ayah.103.2",
-      "start": null,
-      "end": null,
+      "start": 0.31,
+      "end": 1.85,
+      "timing": "aligned",
       "status": "missing"
     },
     "word.103.2.خُسۡرٍ": {
@@ -2086,8 +2105,9 @@
       "tr": "khusrin",
       "file": "words/103002-24.mp3",
       "from": "ayah.103.2",
-      "start": null,
-      "end": null,
+      "start": 4.33,
+      "end": 5.29,
+      "timing": "aligned",
       "status": "missing"
     },
     "word.103.3.ءَامَنُواْ": {
@@ -2096,8 +2116,9 @@
       "tr": "āmanū",
       "file": "words/103003-17.mp3",
       "from": "ayah.103.3",
-      "start": null,
-      "end": null,
+      "start": 1.75,
+      "end": 2.83,
+      "timing": "aligned",
       "status": "missing"
     },
     "word.104.1.هُمَزَةٖ لُّمَزَةٍ": {
@@ -2106,8 +2127,9 @@
       "tr": "humazatil-lumazah",
       "file": "words/104001-16.mp3",
       "from": "ayah.104.1",
-      "start": null,
-      "end": null,
+      "start": 1.79,
+      "end": 4.19,
+      "timing": "aligned",
       "status": "missing"
     },
     "word.104.1.وَيۡلٞ لِّكُلِّ": {
@@ -2116,8 +2138,9 @@
       "tr": "waylul-likulli",
       "file": "words/104001-0.mp3",
       "from": "ayah.104.1",
-      "start": null,
-      "end": null,
+      "start": 0.28,
+      "end": 1.9,
+      "timing": "aligned",
       "status": "missing"
     },
     "word.104.2.جَمَعَ": {
@@ -2126,8 +2149,9 @@
       "tr": "jamaʿa",
       "file": "words/104002-8.mp3",
       "from": "ayah.104.2",
-      "start": null,
-      "end": null,
+      "start": 1.38,
+      "end": 2.15,
+      "timing": "aligned",
       "status": "missing"
     },
     "word.104.3.مَالَهُۥٓ أَخۡلَدَهُۥ": {
@@ -2136,8 +2160,9 @@
       "tr": "mālahū akhladah",
       "file": "words/104003-15.mp3",
       "from": "ayah.104.3",
-      "start": null,
-      "end": null,
+      "start": 2.44,
+      "end": 6.44,
+      "timing": "aligned",
       "status": "missing"
     },
     "word.104.4.ٱلۡحُطَمَةِ": {
@@ -2146,8 +2171,9 @@
       "tr": "al-ḥuṭamah",
       "file": "words/104004-26.mp3",
       "from": "ayah.104.4",
-      "start": null,
-      "end": null,
+      "start": 3.91,
+      "end": 5.29,
+      "timing": "aligned",
       "status": "missing"
     },
     "word.104.4.كَلَّا": {
@@ -2156,8 +2182,9 @@
       "tr": "kallā",
       "file": "words/104004-0.mp3",
       "from": "ayah.104.4",
-      "start": null,
-      "end": null,
+      "start": 0.14,
+      "end": 1.22,
+      "timing": "aligned-check",
       "status": "missing"
     },
     "word.104.4.لَيُنۢبَذَنَّ": {
@@ -2166,8 +2193,9 @@
       "tr": "layumbadhanna",
       "file": "words/104004-8.mp3",
       "from": "ayah.104.4",
-      "start": null,
-      "end": null,
+      "start": 1.11,
+      "end": 3.8,
+      "timing": "aligned-check",
       "status": "missing"
     },
     "word.104.5.أَدۡرَىٰكَ": {
@@ -2176,8 +2204,9 @@
       "tr": "adrāka",
       "file": "words/104005-7.mp3",
       "from": "ayah.104.5",
-      "start": null,
-      "end": null,
+      "start": 2.19,
+      "end": 3.61,
+      "timing": "aligned-check",
       "status": "missing"
     },
     "word.104.5.وَمَآ أَدۡرَىٰكَ": {
@@ -2186,8 +2215,9 @@
       "tr": "wa mā adrāka",
       "file": "words/104005-0.mp3",
       "from": "ayah.104.5",
-      "start": null,
-      "end": null,
+      "start": 0.52,
+      "end": 3.61,
+      "timing": "aligned-check",
       "status": "missing"
     },
     "word.104.6.نَارُ": {
@@ -2196,8 +2226,9 @@
       "tr": "nāru",
       "file": "words/104006-0.mp3",
       "from": "ayah.104.6",
-      "start": null,
-      "end": null,
+      "start": 0.49,
+      "end": 1.17,
+      "timing": "aligned",
       "status": "missing"
     },
     "word.104.8.عَلَيۡهِم مُّؤۡصَدَةٞ": {
@@ -2206,8 +2237,9 @@
       "tr": "ʿalayhim-muʾṣadah",
       "file": "words/104008-9.mp3",
       "from": "ayah.104.8",
-      "start": null,
-      "end": null,
+      "start": 1.93,
+      "end": 5.24,
+      "timing": "aligned",
       "status": "missing"
     },
     "word.105.1.أَلَمۡ تَرَ": {
@@ -2216,8 +2248,9 @@
       "tr": "alam tara",
       "file": "words/105001-0.mp3",
       "from": "ayah.105.1",
-      "start": null,
-      "end": null,
+      "start": 0.36,
+      "end": 1.33,
+      "timing": "aligned",
       "status": "missing"
     },
     "word.105.1.فَعَلَ": {
@@ -2226,8 +2259,9 @@
       "tr": "faʿala",
       "file": "words/105001-19.mp3",
       "from": "ayah.105.1",
-      "start": null,
-      "end": null,
+      "start": 1.86,
+      "end": 2.55,
+      "timing": "aligned",
       "status": "missing"
     },
     "word.105.2.كَيۡدَهُمۡ فِي": {
@@ -2236,8 +2270,9 @@
       "tr": "kaydahum fī",
       "file": "words/105002-16.mp3",
       "from": "ayah.105.2",
-      "start": null,
-      "end": null,
+      "start": 1.7,
+      "end": 3.2,
+      "timing": "aligned",
       "status": "missing"
     },
     "word.105.2.يَجۡعَلۡ": {
@@ -2246,8 +2281,9 @@
       "tr": "yajʿal",
       "file": "words/105002-7.mp3",
       "from": "ayah.105.2",
-      "start": null,
-      "end": null,
+      "start": 0.91,
+      "end": 1.81,
+      "timing": "aligned",
       "status": "missing"
     },
     "word.105.3.طَيۡرًا": {
@@ -2256,8 +2292,9 @@
       "tr": "ṭayran",
       "file": "words/105003-22.mp3",
       "from": "ayah.105.3",
-      "start": null,
-      "end": null,
+      "start": 2.31,
+      "end": 3.19,
+      "timing": "aligned",
       "status": "missing"
     },
     "word.105.3.طَيۡرًا أَبَابِيلَ": {
@@ -2266,8 +2303,9 @@
       "tr": "ṭayran abābīla",
       "file": "words/105003-22.mp3",
       "from": "ayah.105.3",
-      "start": null,
-      "end": null,
+      "start": 2.31,
+      "end": 5.66,
+      "timing": "aligned",
       "status": "missing"
     },
     "word.105.4.تَرۡمِيهِم بِحِجَارَةٖ": {
@@ -2276,8 +2314,9 @@
       "tr": "tarmīhim biḥijāratin",
       "file": "words/105004-0.mp3",
       "from": "ayah.105.4",
-      "start": null,
-      "end": null,
+      "start": 0.49,
+      "end": 4.57,
+      "timing": "aligned",
       "status": "missing"
     },
     "word.106.1.قُرَيۡشٍ": {
@@ -2286,8 +2325,9 @@
       "tr": "quraysh",
       "file": "words/106001-11.mp3",
       "from": "ayah.106.1",
-      "start": null,
-      "end": null,
+      "start": 1.73,
+      "end": 4,
+      "timing": "aligned",
       "status": "missing"
     },
     "word.106.2.ٱلشِّتَآءِ": {
@@ -2296,8 +2336,9 @@
       "tr": "ash-shitāʾi",
       "file": "words/106002-22.mp3",
       "from": "ayah.106.2",
-      "start": null,
-      "end": null,
+      "start": 2.46,
+      "end": 4.77,
+      "timing": "aligned",
       "status": "missing"
     },
     "word.106.2.رِحۡلَةَ": {
@@ -2306,8 +2347,9 @@
       "tr": "riḥlata",
       "file": "words/106002-13.mp3",
       "from": "ayah.106.2",
-      "start": null,
-      "end": null,
+      "start": 1.75,
+      "end": 2.57,
+      "timing": "aligned",
       "status": "missing"
     },
     "word.106.3.ٱلۡبَيۡتِ": {
@@ -2316,8 +2358,9 @@
       "tr": "al-bayt",
       "file": "words/106003-29.mp3",
       "from": "ayah.106.3",
-      "start": null,
-      "end": null,
+      "start": 2.99,
+      "end": 5.32,
+      "timing": "aligned",
       "status": "missing"
     },
     "word.106.4.أَطۡعَمَهُم مِّن": {
@@ -2326,8 +2369,9 @@
       "tr": "aṭʿamahum-min",
       "file": "words/106004-9.mp3",
       "from": "ayah.106.4",
-      "start": null,
-      "end": null,
+      "start": 3.49,
+      "end": 6.52,
+      "timing": "aligned",
       "status": "missing"
     },
     "word.106.4.خَوۡفِۭ": {
@@ -2336,8 +2380,9 @@
       "tr": "khawf",
       "file": "words/106004-51.mp3",
       "from": "ayah.106.4",
-      "start": null,
-      "end": null,
+      "start": 10.4,
+      "end": 12.77,
+      "timing": "aligned",
       "status": "missing"
     },
     "word.106.4.مِّن جُوعٖ": {
@@ -2346,8 +2391,9 @@
       "tr": "min jūʿ",
       "file": "words/106004-21.mp3",
       "from": "ayah.106.4",
-      "start": null,
-      "end": null,
+      "start": 5.6,
+      "end": 7.66,
+      "timing": "aligned-check",
       "status": "missing"
     },
     "word.106.4.مِّنۡ خَوۡفِۭ": {
@@ -2356,8 +2402,9 @@
       "tr": "min khawf",
       "file": "words/106004-45.mp3",
       "from": "ayah.106.4",
-      "start": null,
-      "end": null,
+      "start": 10.13,
+      "end": 12.77,
+      "timing": "aligned",
       "status": "missing"
     },
     "word.107.3.عَلَىٰ": {
@@ -2366,8 +2413,9 @@
       "tr": "ʿalā",
       "file": "words/107003-14.mp3",
       "from": "ayah.107.3",
-      "start": null,
-      "end": null,
+      "start": 1.76,
+      "end": 2.47,
+      "timing": "aligned",
       "status": "missing"
     },
     "word.107.5.عَن صَلَاتِهِمۡ": {
@@ -2376,8 +2424,9 @@
       "tr": "ʿan ṣalātihim",
       "file": "words/107005-15.mp3",
       "from": "ayah.107.5",
-      "start": null,
-      "end": null,
+      "start": 1.72,
+      "end": 4.41,
+      "timing": "aligned",
       "status": "missing"
     },
     "word.107.6.يُرَآءُونَ": {
@@ -2386,8 +2435,9 @@
       "tr": "yurāʾūn",
       "file": "words/107006-15.mp3",
       "from": "ayah.107.6",
-      "start": null,
-      "end": null,
+      "start": 1.92,
+      "end": 5.86,
+      "timing": "aligned",
       "status": "missing"
     },
     "word.108.1.ٱلۡكَوۡثَرَ": {
@@ -2396,8 +2446,9 @@
       "tr": "al-kawthara",
       "file": "words/108001-22.mp3",
       "from": "ayah.108.1",
-      "start": null,
-      "end": null,
+      "start": 4.98,
+      "end": 6.39,
+      "timing": "aligned",
       "status": "missing"
     },
     "word.108.1.إِنَّآ أَعۡطَيۡنَٰكَ": {
@@ -2406,8 +2457,9 @@
       "tr": "innā aʿṭaynāka",
       "file": "words/108001-0.mp3",
       "from": "ayah.108.1",
-      "start": null,
-      "end": null,
+      "start": 0.22,
+      "end": 5.1,
+      "timing": "aligned-check",
       "status": "missing"
     },
     "word.108.3.ٱلۡأَبۡتَرُ": {
@@ -2416,8 +2468,9 @@
       "tr": "al-abtaru",
       "file": "words/108003-21.mp3",
       "from": "ayah.108.3",
-      "start": null,
-      "end": null,
+      "start": 3.18,
+      "end": 4.7,
+      "timing": "aligned",
       "status": "missing"
     },
     "word.109.2.أَعۡبُدُ": {
@@ -2426,8 +2479,9 @@
       "tr": "aʿbudu",
       "file": "words/109002-5.mp3",
       "from": "ayah.109.2",
-      "start": null,
-      "end": null,
+      "start": 2.26,
+      "end": 3.21,
+      "timing": "aligned",
       "status": "missing"
     },
     "word.109.2.تَعۡبُدُونَ": {
@@ -2436,8 +2490,9 @@
       "tr": "taʿbudūn",
       "file": "words/109002-18.mp3",
       "from": "ayah.109.2",
-      "start": null,
-      "end": null,
+      "start": 3.41,
+      "end": 5.91,
+      "timing": "aligned",
       "status": "missing"
     },
     "word.109.2.لَآ أَعۡبُدُ": {
@@ -2446,8 +2501,9 @@
       "tr": "lā aʿbudu",
       "file": "words/109002-0.mp3",
       "from": "ayah.109.2",
-      "start": null,
-      "end": null,
+      "start": 0.46,
+      "end": 3.21,
+      "timing": "aligned",
       "status": "missing"
     },
     "word.109.3.أَنتُمۡ": {
@@ -2456,8 +2512,9 @@
       "tr": "antum",
       "file": "words/109003-7.mp3",
       "from": "ayah.109.3",
-      "start": null,
-      "end": null,
+      "start": 2.62,
+      "end": 4.47,
+      "timing": "aligned",
       "status": "missing"
     },
     "word.109.4.أَنَا۠": {
@@ -2466,8 +2523,9 @@
       "tr": "ana / anā",
       "file": "words/109004-7.mp3",
       "from": "ayah.109.4",
-      "start": null,
-      "end": null,
+      "start": 2.36,
+      "end": 2.88,
+      "timing": "aligned",
       "status": "missing"
     },
     "word.109.4.عَابِدٞ مَّا": {
@@ -2476,8 +2534,9 @@
       "tr": "ʿābidum-mā",
       "file": "words/109004-14.mp3",
       "from": "ayah.109.4",
-      "start": null,
-      "end": null,
+      "start": 2.77,
+      "end": 5.07,
+      "timing": "aligned",
       "status": "missing"
     },
     "word.109.6.دِينِ": {
@@ -2486,8 +2545,9 @@
       "tr": "dīni",
       "file": "words/109006-24.mp3",
       "from": "ayah.109.6",
-      "start": null,
-      "end": null,
+      "start": 2.78,
+      "end": 4.97,
+      "timing": "aligned",
       "status": "missing"
     },
     "word.110.1.جَآءَ": {
@@ -2496,8 +2556,9 @@
       "tr": "jāʾa",
       "file": "words/110001-6.mp3",
       "from": "ayah.110.1",
-      "start": null,
-      "end": null,
+      "start": 0.97,
+      "end": 3.64,
+      "timing": "aligned",
       "status": "missing"
     },
     "word.110.1.نَصۡرُ": {
@@ -2506,8 +2567,9 @@
       "tr": "naṣru",
       "file": "words/110001-13.mp3",
       "from": "ayah.110.1",
-      "start": null,
-      "end": null,
+      "start": 3.54,
+      "end": 4.35,
+      "timing": "aligned",
       "status": "missing"
     },
     "word.110.1.نَصۡرُ ٱللَّهِ": {
@@ -2516,8 +2578,9 @@
       "tr": "naṣru-llāhi",
       "file": "words/110001-13.mp3",
       "from": "ayah.110.1",
-      "start": null,
-      "end": null,
+      "start": 3.54,
+      "end": 4.97,
+      "timing": "aligned",
       "status": "missing"
     },
     "word.110.2.أَفۡوَاجٗا": {
@@ -2526,8 +2589,9 @@
       "tr": "afwājā",
       "file": "words/110002-50.mp3",
       "from": "ayah.110.2",
-      "start": null,
-      "end": null,
+      "start": 5.71,
+      "end": 7.42,
+      "timing": "aligned",
       "status": "missing"
     },
     "word.110.2.دِينِ ٱللَّهِ": {
@@ -2536,8 +2600,9 @@
       "tr": "dīni-llāhi",
       "file": "words/110002-36.mp3",
       "from": "ayah.110.2",
-      "start": null,
-      "end": null,
+      "start": 4.37,
+      "end": 5.82,
+      "timing": "aligned",
       "status": "missing"
     },
     "word.110.3.تَوَّابَۢا": {
@@ -2546,8 +2611,9 @@
       "tr": "tawwābā",
       "file": "words/110003-59.mp3",
       "from": "ayah.110.3",
-      "start": null,
-      "end": null,
+      "start": 7.46,
+      "end": 9.31,
+      "timing": "aligned",
       "status": "missing"
     },
     "word.110.3.وَٱسۡتَغۡفِرۡهُ": {
@@ -2556,8 +2622,9 @@
       "tr": "wastaghfirhu",
       "file": "words/110003-27.mp3",
       "from": "ayah.110.3",
-      "start": null,
-      "end": null,
+      "start": 2.88,
+      "end": 4.44,
+      "timing": "aligned-check",
       "status": "missing"
     },
     "word.111.1.تَبَّ": {
@@ -2566,8 +2633,9 @@
       "tr": "tabba",
       "file": "words/111001-0.mp3",
       "from": "ayah.111.1",
-      "start": null,
-      "end": null,
+      "start": 0.46,
+      "end": 1.23,
+      "timing": "aligned",
       "status": "missing"
     },
     "word.111.1.لَهَبٖ": {
@@ -2576,8 +2644,9 @@
       "tr": "lahabin",
       "file": "words/111001-21.mp3",
       "from": "ayah.111.1",
-      "start": null,
-      "end": null,
+      "start": 4.18,
+      "end": 5.63,
+      "timing": "aligned",
       "status": "missing"
     },
     "word.111.1.لَهَبٖ وَتَبَّ": {
@@ -2586,8 +2655,9 @@
       "tr": "lahabiw-watabb",
       "file": "words/111001-21.mp3",
       "from": "ayah.111.1",
-      "start": null,
-      "end": null,
+      "start": 4.18,
+      "end": 6.94,
+      "timing": "aligned",
       "status": "missing"
     },
     "word.111.2.عَنۡهُ": {
@@ -2596,8 +2666,9 @@
       "tr": "ʿanhu",
       "file": "words/111002-14.mp3",
       "from": "ayah.111.2",
-      "start": null,
-      "end": null,
+      "start": 2.77,
+      "end": 3.54,
+      "timing": "aligned",
       "status": "missing"
     },
     "word.111.2.كَسَبَ": {
@@ -2606,8 +2677,9 @@
       "tr": "kasaba",
       "file": "words/111002-36.mp3",
       "from": "ayah.111.2",
-      "start": null,
-      "end": null,
+      "start": 4.83,
+      "end": 5.93,
+      "timing": "aligned",
       "status": "missing"
     },
     "word.111.3.نَارٗا ذَاتَ": {
@@ -2616,8 +2688,9 @@
       "tr": "nāran dhāta",
       "file": "words/111003-11.mp3",
       "from": "ayah.111.3",
-      "start": null,
-      "end": null,
+      "start": 1.45,
+      "end": 4,
+      "timing": "aligned",
       "status": "missing"
     },
     "word.111.4.ٱلۡحَطَبِ": {
@@ -2626,8 +2699,9 @@
       "tr": "al-ḥaṭab",
       "file": "words/111004-26.mp3",
       "from": "ayah.111.4",
-      "start": null,
-      "end": null,
+      "start": 3.65,
+      "end": 4.92,
+      "timing": "aligned",
       "status": "missing"
     },
     "word.111.4.حَمَّالَةَ": {
@@ -2636,8 +2710,9 @@
       "tr": "ḥammālata",
       "file": "words/111004-15.mp3",
       "from": "ayah.111.4",
-      "start": null,
-      "end": null,
+      "start": 1.67,
+      "end": 3.76,
+      "timing": "aligned",
       "status": "missing"
     },
     "word.111.5.حَبۡلٞ": {
@@ -2646,8 +2721,9 @@
       "tr": "ḥablun",
       "file": "words/111005-13.mp3",
       "from": "ayah.111.5",
-      "start": null,
-      "end": null,
+      "start": 1.71,
+      "end": 3.36,
+      "timing": "aligned",
       "status": "missing"
     },
     "word.111.5.مِّن مَّسَدِۭ": {
@@ -2656,8 +2732,9 @@
       "tr": "mim-masad",
       "file": "words/111005-20.mp3",
       "from": "ayah.111.5",
-      "start": null,
-      "end": null,
+      "start": 3.25,
+      "end": 5.54,
+      "timing": "aligned-check",
       "status": "missing"
     },
     "word.112.1.أَحَدٌ": {
@@ -2666,8 +2743,9 @@
       "tr": "aḥadun",
       "file": "words/112001-18.mp3",
       "from": "ayah.112.1",
-      "start": null,
-      "end": null,
+      "start": 2.05,
+      "end": 3.11,
+      "timing": "aligned",
       "status": "missing"
     },
     "word.112.1.قُلۡ": {
@@ -2676,8 +2754,9 @@
       "tr": "qul",
       "file": "words/112001-0.mp3",
       "from": "ayah.112.1",
-      "start": null,
-      "end": null,
+      "start": 0.47,
+      "end": 0.88,
+      "timing": "aligned",
       "status": "missing"
     },
     "word.112.1.هُوَ ٱللَّهُ": {
@@ -2686,8 +2765,9 @@
       "tr": "huwa-llāhu",
       "file": "words/112001-5.mp3",
       "from": "ayah.112.1",
-      "start": null,
-      "end": null,
+      "start": 0.77,
+      "end": 2.17,
+      "timing": "aligned",
       "status": "missing"
     },
     "word.112.2.ٱلصَّمَدُ": {
@@ -2696,8 +2776,9 @@
       "tr": "aṣ-ṣamadu",
       "file": "words/112002-8.mp3",
       "from": "ayah.112.2",
-      "start": null,
-      "end": null,
+      "start": 1.47,
+      "end": 2.78,
+      "timing": "aligned",
       "status": "missing"
     },
     "word.112.3.لَمۡ": {
@@ -2706,8 +2787,9 @@
       "tr": "lam",
       "file": "words/112003-0.mp3",
       "from": "ayah.112.3",
-      "start": null,
-      "end": null,
+      "start": 0.48,
+      "end": 0.91,
+      "timing": "aligned",
       "status": "missing"
     },
     "word.112.3.لَمۡ يَلِدۡ": {
@@ -2716,8 +2798,9 @@
       "tr": "lam yalid",
       "file": "words/112003-0.mp3",
       "from": "ayah.112.3",
-      "start": null,
-      "end": null,
+      "start": 0.48,
+      "end": 1.51,
+      "timing": "aligned",
       "status": "missing"
     },
     "word.112.3.وَلَمۡ يُولَدۡ": {
@@ -2726,8 +2809,9 @@
       "tr": "wa lam yūlad",
       "file": "words/112003-12.mp3",
       "from": "ayah.112.3",
-      "start": null,
-      "end": null,
+      "start": 1.4,
+      "end": 3.29,
+      "timing": "aligned",
       "status": "missing"
     },
     "word.112.3.يَلِدۡ": {
@@ -2736,8 +2820,9 @@
       "tr": "yalid",
       "file": "words/112003-5.mp3",
       "from": "ayah.112.3",
-      "start": null,
-      "end": null,
+      "start": 0.8,
+      "end": 1.51,
+      "timing": "aligned",
       "status": "missing"
     },
     "word.112.4.كُفُوًا": {
@@ -2746,8 +2831,9 @@
       "tr": "kufuwan",
       "file": "words/112004-20.mp3",
       "from": "ayah.112.4",
-      "start": null,
-      "end": null,
+      "start": 2.15,
+      "end": 3.21,
+      "timing": "aligned",
       "status": "missing"
     },
     "word.112.4.كُفُوًا أَحَدُۢ": {
@@ -2755,8 +2841,9 @@
       "text": "كُفُوًا أَحَدُۢ",
       "file": "words/112004-20.mp3",
       "from": "ayah.112.4",
-      "start": null,
-      "end": null,
+      "start": 2.15,
+      "end": 4.14,
+      "timing": "aligned",
       "status": "missing"
     },
     "word.112.4.لَّهُۥ": {
@@ -2765,8 +2852,9 @@
       "tr": "lahū",
       "file": "words/112004-13.mp3",
       "from": "ayah.112.4",
-      "start": null,
-      "end": null,
+      "start": 1.41,
+      "end": 2.26,
+      "timing": "aligned",
       "status": "missing"
     },
     "word.112.4.لَّهُۥ كُفُوًا": {
@@ -2775,8 +2863,9 @@
       "tr": "lahū kufuwan",
       "file": "words/112004-13.mp3",
       "from": "ayah.112.4",
-      "start": null,
-      "end": null,
+      "start": 1.41,
+      "end": 3.21,
+      "timing": "aligned",
       "status": "missing"
     },
     "word.112.4.يَكُن لَّهُۥ": {
@@ -2785,8 +2874,9 @@
       "tr": "yakul-lahū",
       "file": "words/112004-7.mp3",
       "from": "ayah.112.4",
-      "start": null,
-      "end": null,
+      "start": 0.91,
+      "end": 2.26,
+      "timing": "aligned",
       "status": "missing"
     },
     "word.113.1.ٱلۡفَلَقِ": {
@@ -2795,8 +2885,9 @@
       "tr": "al-falaqi",
       "file": "words/113001-21.mp3",
       "from": "ayah.113.1",
-      "start": null,
-      "end": null,
+      "start": 2.47,
+      "end": 3.73,
+      "timing": "aligned",
       "status": "missing"
     },
     "word.113.2.خَلَقَ": {
@@ -2805,8 +2896,9 @@
       "tr": "khalaqa",
       "file": "words/113002-14.mp3",
       "from": "ayah.113.2",
-      "start": null,
-      "end": null,
+      "start": 2.52,
+      "end": 3.68,
+      "timing": "aligned",
       "status": "missing"
     },
     "word.113.2.شَرِّ": {
@@ -2815,8 +2907,9 @@
       "tr": "sharri",
       "file": "words/113002-4.mp3",
       "from": "ayah.113.2",
-      "start": null,
-      "end": null,
+      "start": 1.52,
+      "end": 2.31,
+      "timing": "aligned",
       "status": "missing"
     },
     "word.113.2.مِن شَرِّ": {
@@ -2825,8 +2918,9 @@
       "tr": "min sharri",
       "file": "words/113002-0.mp3",
       "from": "ayah.113.2",
-      "start": null,
-      "end": null,
+      "start": 0.56,
+      "end": 2.31,
+      "timing": "aligned",
       "status": "missing"
     },
     "word.113.3.غَاسِقٍ": {
@@ -2835,8 +2929,9 @@
       "tr": "ghāsiqin",
       "file": "words/113003-12.mp3",
       "from": "ayah.113.3",
-      "start": null,
-      "end": null,
+      "start": 2.12,
+      "end": 3.32,
+      "timing": "aligned",
       "status": "missing"
     },
     "word.113.3.غَاسِقٍ إِذَا": {
@@ -2844,8 +2939,9 @@
       "text": "غَاسِقٍ إِذَا",
       "file": "words/113003-12.mp3",
       "from": "ayah.113.3",
-      "start": null,
-      "end": null,
+      "start": 2.12,
+      "end": 3.91,
+      "timing": "aligned",
       "status": "missing"
     },
     "word.113.3.وَقَبَ": {
@@ -2854,8 +2950,9 @@
       "tr": "waqaba",
       "file": "words/113003-26.mp3",
       "from": "ayah.113.3",
-      "start": null,
-      "end": null,
+      "start": 3.8,
+      "end": 4.88,
+      "timing": "aligned",
       "status": "missing"
     },
     "word.113.4.ٱلنَّفَّـٰثَٰتِ": {
@@ -2863,8 +2960,9 @@
       "text": "ٱلنَّفَّـٰثَٰتِ",
       "file": "words/113004-12.mp3",
       "from": "ayah.113.4",
-      "start": null,
-      "end": null,
+      "start": 2.24,
+      "end": 4.56,
+      "timing": "aligned",
       "status": "missing"
     },
     "word.113.5.حَسَدَ": {
@@ -2873,8 +2971,9 @@
       "tr": "ḥasada",
       "file": "words/113005-26.mp3",
       "from": "ayah.113.5",
-      "start": null,
-      "end": null,
+      "start": 3.91,
+      "end": 4.98,
+      "timing": "aligned",
       "status": "missing"
     },
     "word.114.1.ٱلنَّاسِ": {
@@ -2883,8 +2982,9 @@
       "tr": "an-nāsi",
       "file": "words/114001-21.mp3",
       "from": "ayah.114.1",
-      "start": null,
-      "end": null,
+      "start": 2.64,
+      "end": 5.72,
+      "timing": "aligned",
       "status": "missing"
     },
     "word.114.2.مَلِكِ": {
@@ -2893,8 +2993,9 @@
       "tr": "maliki",
       "file": "words/114002-0.mp3",
       "from": "ayah.114.2",
-      "start": null,
-      "end": null,
+      "start": 0.79,
+      "end": 1.62,
+      "timing": "aligned",
       "status": "missing"
     },
     "word.114.3.إِلَٰهِ": {
@@ -2903,8 +3004,9 @@
       "tr": "ilāhi",
       "file": "words/114003-0.mp3",
       "from": "ayah.114.3",
-      "start": null,
-      "end": null,
+      "start": 0.59,
+      "end": 1.71,
+      "timing": "aligned",
       "status": "missing"
     },
     "word.114.4.ٱلۡخَنَّاسِ": {
@@ -2912,8 +3014,9 @@
       "text": "ٱلۡخَنَّاسِ",
       "file": "words/114004-23.mp3",
       "from": "ayah.114.4",
-      "start": null,
-      "end": null,
+      "start": 3.05,
+      "end": 6.61,
+      "timing": "aligned",
       "status": "missing"
     },
     "word.114.5.صُدُورِ": {
@@ -2922,8 +3025,9 @@
       "tr": "ṣudūri",
       "file": "words/114005-23.mp3",
       "from": "ayah.114.5",
-      "start": null,
-      "end": null,
+      "start": 2.84,
+      "end": 3.9,
+      "timing": "aligned",
       "status": "missing"
     },
     "word.114.6.ٱلۡجِنَّةِ": {
@@ -2932,8 +3036,9 @@
       "tr": "al-jinnati",
       "file": "words/114006-5.mp3",
       "from": "ayah.114.6",
-      "start": null,
-      "end": null,
+      "start": 1.06,
+      "end": 3.32,
+      "timing": "aligned",
       "status": "missing"
     }
   }
