@@ -1,0 +1,30 @@
+import { useI18n } from '../i18n';
+import { ayahAudio } from '../lib/audioIds';
+import { arabicNumber, showsBasmala, useSurah } from '../lib/quran';
+import { AudioButton } from './AudioButton';
+
+export function SurahText({ n }: { n: number }) {
+  const { t } = useI18n();
+  const { data, error, retry } = useSurah(n);
+  if (error)
+    return (
+      <div className="card" role="alert">
+        <p>{t('read.error')}</p>
+        <button className="btn secondary" onClick={retry}>↻</button>
+      </div>
+    );
+  if (!data) return <p className="muted">{t('read.loading')}</p>;
+  return (
+    <div className="mushaf">
+      {showsBasmala(n) && <div className="bismillah" lang="ar">{t('read.bismillah')}</div>}
+      {data.map((text, i) => (
+        <div className="ayah" key={i}>
+          <AudioButton id={ayahAudio(`${n}:${i + 1}`)} label={t('audio.ayah')} />
+          <p className="ar" lang="ar" style={{ margin: 0 }}>
+            {text} <span className="ayah-num" aria-label={`${i + 1}`}>{arabicNumber(i + 1)}</span>
+          </p>
+        </div>
+      ))}
+    </div>
+  );
+}

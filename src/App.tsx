@@ -1,0 +1,33 @@
+import { createBrowserRouter, RouterProvider } from 'react-router-dom';
+import { Layout } from './components/Layout';
+import { Home } from './pages/Home';
+import { Learn } from './pages/Learn';
+import { LessonPage } from './pages/Lesson';
+import { Alphabet } from './pages/Alphabet';
+import { ReadIndex, ReadSurah } from './pages/Read';
+import { ProgressPage } from './pages/Progress';
+import { About } from './pages/About';
+import { NotFound } from './pages/NotFound';
+
+export const routes = [
+  {
+    element: <Layout />,
+    children: [
+      { path: '/', element: <Home /> },
+      { path: '/lecons', element: <Learn /> },
+      { path: '/lecons/:id', element: <LessonPage /> },
+      { path: '/alphabet', element: <Alphabet /> },
+      { path: '/lire', element: <ReadIndex /> },
+      { path: '/lire/:n', element: <ReadSurah /> },
+      { path: '/progres', element: <ProgressPage /> },
+      { path: '/a-propos', element: <About /> },
+      { path: '*', element: <NotFound /> },
+    ],
+  },
+];
+
+const router = createBrowserRouter(routes);
+
+export function App() {
+  return <RouterProvider router={router} />;
+}
