@@ -11,6 +11,23 @@ import { IconMute, IconPause, IconPlay, IconReplay } from './Icons';
 import { Reciter } from './Reciter';
 import { TajwidText } from './TajwidText';
 
+/**
+ * Scrolls so `el` sits in the middle of the visible reading area (below the top bar and the
+ * sticky reader bar, above the bottom tab bar). A verse taller than that area is aligned to its top.
+ */
+function followVerse(el: HTMLElement) {
+  const header = document.querySelector('.reader-bar')?.getBoundingClientRect().bottom ?? 0;
+  const footer = document.querySelector('.bottomnav')?.getBoundingClientRect();
+  const bottom = footer && footer.height > 0 ? footer.top : window.innerHeight;
+  const room = bottom - header;
+  const box = el.getBoundingClientRect();
+  const offset = box.height >= room - 24 ? 12 : (room - box.height) / 2;
+  const top = window.scrollY + box.top - header - offset;
+  // Already comfortably in view: leave the page still.
+  if (box.top >= header + 8 && box.bottom <= bottom - 8 && Math.abs(box.top - header - offset) < room / 4) return;
+  window.scrollTo({ top: Math.max(0, top), behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
+}
+
 const prefersReducedMotion = () => typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /**
@@ -69,12 +86,18 @@ export function SurahReader({ n, verses, autoplay, translation, edition, colours
   const trans = useTranslation(translation ? tr.edition : null, n);
   const root = useRef<HTMLDivElement>(null);
 
-  // Keep the verse being recited in view while the recitation flows.
+  // Bring the verse being recited into view each time playback moves on (all modes), centred in
+  // the space left under the sticky header. Runs again once the translation has loaded, since
+  // that changes where the verse sits.
+  const lineCount = translation ? (trans.data?.length ?? 0) : 0;
   useEffect(() => {
     if (active < 0 || !playing) return;
-    const el = root.current?.querySelector<HTMLElement>(`[data-ayah="${active + 1}"]`);
-    el?.scrollIntoView({ block: 'center', behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
-  }, [active, playing]);
+    const frame = requestAnimationFrame(() => {
+      const el = root.current?.querySelector<HTMLElement>(`[data-ayah="${active + 1}"]`);
+      if (el) followVerse(el);
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [active, playing, lineCount]);
 
   if (!verses) return null;
   const total = verses.length;
