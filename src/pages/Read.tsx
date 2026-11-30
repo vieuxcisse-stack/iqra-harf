@@ -61,14 +61,24 @@ export function ReadIndex() {
 }
 
 /** A settings row: the label on the left, a tactile On/Off switch on the right. */
+/**
+ * A settings row: the label on the left, an On/Off switch on the right. The switch says its state
+ * in words as well as colour: solid emerald with "On" in white, or a neutral track with "Off".
+ */
 function SwitchRow({ label, hint, checked, onChange }: { label: string; hint?: string; checked: boolean; onChange: (v: boolean) => void }) {
+  const { t } = useI18n();
   return (
-    <label className="toggle setting-row">
+    <label className="toggle setting-row" data-on={checked}>
       <span className="setting-text">
         <span>{label}</span>
         {hint && <small>{hint}</small>}
       </span>
-      <input type="checkbox" role="switch" checked={checked} onChange={(e) => onChange(e.target.checked)} />
+      <span className="switch-ctl">
+        <input type="checkbox" role="switch" checked={checked} onChange={(e) => onChange(e.target.checked)} />
+        <span className="switch-word" aria-hidden="true">
+          {checked ? t('read.on') : t('read.off')}
+        </span>
+      </span>
     </label>
   );
 }
@@ -365,8 +375,16 @@ export function ReadSurah() {
           >
             <IconType />
             <span className="settings-label">{t('read.settings')}</span>
-            {prefs.autoplay && <span className="pill-flag">{t('read.flagAuto')}</span>}
-            {prefs.autoplay && prefs.whole && <span className="pill-flag">{t('read.flagQuran')}</span>}
+            {/* One badge for the playback mode: solid when continuous, muted for a single verse. */}
+            {prefs.autoplay && prefs.whole ? (
+              <span className="mode-badge is-on">
+                {t('read.flagQuran')} 1<IconArrowR />114
+              </span>
+            ) : prefs.autoplay ? (
+              <span className="mode-badge is-on">{t('read.flagAuto')}</span>
+            ) : (
+              <span className="mode-badge">{t('read.flagSingle')}</span>
+            )}
             <span className="swatch-dot mini" data-swatch={prefs.surface} aria-hidden="true" />
           </button>
         </div>
