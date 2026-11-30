@@ -11,6 +11,23 @@ import { IconMute, IconPause, IconPlay, IconReplay } from './Icons';
 import { Reciter } from './Reciter';
 import { TajwidText } from './TajwidText';
 
+/**
+ * Scrolls so `el` sits in the middle of the visible reading area (below the top bar and the
+ * sticky reader bar, above the bottom tab bar). A verse taller than that area is aligned to its top.
+ */
+function followVerse(el: HTMLElement) {
+  const header = document.querySelector('.reader-bar')?.getBoundingClientRect().bottom ?? 0;
+  const footer = document.querySelector('.bottomnav')?.getBoundingClientRect();
+  const bottom = footer && footer.height > 0 ? footer.top : window.innerHeight;
+  const room = bottom - header;
+  const box = el.getBoundingClientRect();
+  const offset = box.height >= room - 24 ? 12 : (room - box.height) / 2;
+  const top = window.scrollY + box.top - header - offset;
+  // Already comfortably in view: leave the page still.
+  if (box.top >= header + 8 && box.bottom <= bottom - 8 && Math.abs(box.top - header - offset) < room / 4) return;
+  window.scrollTo({ top: Math.max(0, top), behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
+}
+
 const prefersReducedMotion = () => typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /**
@@ -69,12 +86,18 @@ export function SurahReader({ n, verses, autoplay, translation, edition, colours
   const trans = useTranslation(translation ? tr.edition : null, n);
   const root = useRef<HTMLDivElement>(null);
 
-  // Keep the verse being recited in view while the recitation flows.
+  // Bring the verse being recited into view each time playback moves on (all modes), centred in
+  // the space left under the sticky header. Runs again once the translation has loaded, since
+  // that changes where the verse sits.
+  const lineCount = translation ? (trans.data?.length ?? 0) : 0;
   useEffect(() => {
     if (active < 0 || !playing) return;
-    const el = root.current?.querySelector<HTMLElement>(`[data-ayah="${active + 1}"]`);
-    el?.scrollIntoView({ block: 'center', behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
-  }, [active, playing]);
+    const frame = requestAnimationFrame(() => {
+      const el = root.current?.querySelector<HTMLElement>(`[data-ayah="${active + 1}"]`);
+      if (el) followVerse(el);
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [active, playing, lineCount]);
 
   if (!verses) return null;
   const total = verses.length;
@@ -131,14 +154,14 @@ export function SurahReader({ n, verses, autoplay, translation, edition, colours
         {lines ? (
           verses.map((v, i) => (
             <div key={i} className={`flow-ayah ${active === i ? 'is-active' : ''}`} data-ayah={i + 1}>
-              <p className="ar" lang="ar">
+              <p className="ar" lang="ar" translate="no">
                 <span className="ayah-text">{text(v)}</span> {marker(i)}
               </p>
               {trLine(i)}
             </div>
           ))
         ) : (
-          <p className="ar flow" lang="ar">
+          <p className="ar flow" lang="ar" translate="no">
             {verses.map((v, i) => (
               <span key={i} className={`ayah-text ${active === i ? 'is-active' : ''}`} data-ayah={i + 1}>
                 {text(v)} {marker(i)}{' '}
@@ -176,7 +199,7 @@ export function SurahReader({ n, verses, autoplay, translation, edition, colours
                 />
               </span>
             </header>
-            <p className="ar" lang="ar">
+            <p className="ar" lang="ar" translate="no">
               {text(v)}
             </p>
             {trLine(i)}

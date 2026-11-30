@@ -69,6 +69,7 @@ globalThis.MediaMetadata = class {
   }
 } as unknown as typeof MediaMetadata;
 Element.prototype.scrollIntoView = vi.fn();
+window.scrollTo = vi.fn() as unknown as typeof window.scrollTo;
 
 const { routes } = await import('../src/App');
 
@@ -215,8 +216,25 @@ describe('reader', () => {
     expect(storage.get('translation')).toBe('on');
     expect(storage.get('tajwid')).toBe('off');
     expect(storage.get('wholeQuran')).toBe('on');
-    // The pill shows which continuous modes are on.
-    expect(screen.getByRole('button', { name: /^Settings/ }).textContent).toContain("AutoQur'an");
+  });
+
+  it('shows one clear badge for the playback mode, and says On or Off on every switch', async () => {
+    const { container } = renderAt('/lire/112');
+    const badge = () => container.querySelectorAll('.settings-pill .mode-badge');
+    expect(badge()).toHaveLength(1);
+    expect(badge()[0].textContent).toBe('1 verse');
+    expect(badge()[0].classList.contains('is-on')).toBe(false);
+    fireEvent.click(screen.getByRole('button', { name: /^Settings/ }));
+    const auto = screen.getByRole('switch', { name: /^Autoplay/ });
+    expect(auto.closest('label')?.querySelector('.switch-word')?.textContent).toBe('Off');
+    fireEvent.click(auto);
+    expect(auto.closest('label')?.querySelector('.switch-word')?.textContent).toBe('On');
+    expect(badge()[0].textContent).toBe('Auto');
+    expect(badge()[0].classList.contains('is-on')).toBe(true);
+    fireEvent.click(screen.getByRole('switch', { name: /^Whole Qur'an/ }));
+    expect(badge()).toHaveLength(1);
+    expect(badge()[0].textContent).toBe("Qur'an 1114");
+    expect(badge()[0].querySelector('svg')).toBeTruthy();
   });
 
   it('flows verse to verse, then goes back to verse 1 ready for the next Play', async () => {
@@ -227,10 +245,13 @@ describe('reader', () => {
     expect(container.querySelector('.ayah-card')).toBeNull();
     await act(async () => fireEvent.click(start));
     expect(player().src).toContain('112001');
+    vi.mocked(window.scrollTo).mockClear();
     await act(async () => player().end());
     expect(player().src).toContain('112002');
     expect(container.querySelector('[data-ayah="2"]')?.className).toContain('is-active');
     expect(screen.getByText('verse 2/4')).toBeTruthy();
+    // The page follows the verse being recited.
+    await waitFor(() => expect(window.scrollTo).toHaveBeenCalled());
     await act(async () => player().end());
     await act(async () => player().end());
     expect(player().src).toContain('112004');
