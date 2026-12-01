@@ -35,8 +35,8 @@
   --shadow-sheet: 0 12px 40px rgb(29 40 38 / 18%);
   --edge: var(--line-strong);
 
-  --font: 'Alegreya Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-  --font-display: 'Alegreya Variable', Alegreya, Georgia, serif;
+  --font: 'Inter Variable', Inter, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-display: 'Lexend Variable', Lexend, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   --font-ar: 'Scheherazade New', 'Noto Naskh Arabic', serif;
   --ar-lh-tight: 1.9;
   --ar-lh-text: 2.25;
