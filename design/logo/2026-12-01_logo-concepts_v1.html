@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Iqra Harf logo concepts, round 1</title>
+<style>
+  :root{
+    /* DESIGN.md tokens */
+    --emerald:#0F5E57; --gold:#865C16; --gold-leaf:#D9AE5B; --paper-t:#FBF8F1;
+    --ink-t:#1D2826; --night-paper:#0F1615; --night-ink:#EBE6DA;
+    --page:#FBF8F1; --text:#1D2826; --muted:#5B6764; --line:#E5DECE;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font:16px/1.55 "Alegreya Sans",system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--page);color:var(--text)}
+  main{max-width:1280px;margin:0 auto;padding:32px 16px 80px}
+  h1{font:700 30px/1.2 Alegreya,Georgia,serif;margin:0 0 8px}
+  h2{font:700 22px/1.25 Alegreya,Georgia,serif}
+  .brief{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 20px;margin:16px 0 24px;color:var(--muted)}
+  .brief p{margin:2px 0}
+  .toolbar{display:flex;gap:16px;align-items:center;margin-bottom:24px;color:var(--muted)}
+  .concept{background:#fff;border:1px solid var(--line);border-radius:22px;padding:20px;margin-bottom:32px}
+  .concept h2{margin:0 0 4px}
+  .route{color:var(--muted);margin:0 0 12px}
+  .rationale{max-width:68ch;margin:0 0 20px}
+  .modes{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+  .mode{border-radius:14px;padding:12px;border:1px solid var(--line)}
+  .mode h3{font-size:12px;text-transform:uppercase;letter-spacing:.06em;margin:0 0 10px}
+  .sizes{display:flex;align-items:flex-end;gap:14px;flex-wrap:wrap}
+  .sizes figure{margin:0;text-align:center;font-size:11px;color:color-mix(in srgb,currentColor 65%,transparent)}
+  .sizes svg{display:block;margin:0 auto 4px}
+  .m-brand{--ink:var(--emerald);--accent:var(--gold);--paper:var(--paper-t);background:var(--paper-t);color:var(--emerald)}
+  .m-dark{--ink:var(--ink-t);--accent:var(--ink-t);--paper:#fff;background:#fff;color:var(--ink-t)}
+  .m-light{--ink:var(--night-ink);--accent:var(--night-ink);--paper:var(--night-paper);background:var(--night-paper);color:var(--night-ink)}
+  .m-mask{--ink:var(--paper-t);--accent:var(--gold-leaf);--paper:var(--emerald);background:#eee;color:#333}
+  .m-mask .tile{display:inline-block;line-height:0;border-radius:22%;overflow:hidden}
+  .safe{display:none}
+  body:has(#safezone:checked) .safe{display:inline}
+  body:has(#circle:checked) .m-mask .tile{border-radius:50%}
+  .large{margin-top:8px;display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+  .large > div{border-radius:14px;display:flex;justify-content:center;align-items:center;padding:12px}
+  .large .m-mask{padding:0;overflow:hidden;background:var(--emerald)}
+  .large svg{width:100%;height:auto;max-width:512px}
+  .notes{color:var(--muted);max-width:76ch}
+  bdi[lang=ar]{font-family:"Scheherazade New","Noto Naskh Arabic",serif;font-size:1.2em}
+  @media (max-width:900px){.modes,.large{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+    <!-- A. Open mushaf + qalam. Axis x = 256. Pages mirrored as 512 - x. Pen cut 29.7 deg. -->
+    <symbol id="concept-a" viewBox="0 0 512 512">
+      <g transform="translate(0 22)">
+        <g fill="var(--ink)">
+          <path d="M248 214 C204 184 140 178 96 192 V384 C140 370 204 376 248 406 Z"/>
+          <path d="M264 214 C308 184 372 178 416 192 V384 C372 370 308 376 264 406 Z"/>
+        </g>
+        <path fill="var(--accent)" fill-rule="evenodd"
+              d="M240 70 H272 V152 L263 194 L249 202 L240 152 Z M255 160 H257 V194 H255 Z"/>
+      </g>
+    </symbol>
+    <symbol id="concept-a-fav" viewBox="0 0 64 64">
+      <g fill="var(--ink)">
+        <path d="M30 28 C25 24 17 23 10 25 V51 C17 49 25 50 30 54 Z"/>
+        <path d="M34 28 C39 24 47 23 54 25 V51 C47 49 39 50 34 54 Z"/>
+      </g>
+      <path fill="var(--accent)" d="M28.5 5 H35.5 V17 L33.8 24.5 L30.2 26.5 L28.5 17 Z"/>
+    </symbol>
+
+    <!-- B. Alif + Qaf monogram (first two letters of iqra). Draft Naskh, nib w = 34.
+         Alif height 200 = about 6 dots. Qaf dots rhombic, rotated -13 deg (pen 32 deg). -->
+    <symbol id="concept-b" viewBox="0 0 512 512">
+      <g transform="translate(-12 -38)">
+        <path fill="none" stroke="var(--ink)" stroke-width="34" stroke-linecap="round" stroke-linejoin="round"
+              d="M300 326 C268 326 250 306 250 282 C250 258 270 238 296 238 C322 238 342 258 342 282 C342 300 338 318 330 340
+                 C318 400 290 432 236 438 C176 444 124 418 112 372 C108 356 112 344 120 336"/>
+        <path fill="var(--ink)"
+              d="M396 146 C404 136 424 138 430 148 L416 330 C414 344 396 346 394 332 Z"/>
+        <g fill="var(--accent)">
+          <rect x="-12" y="-12" width="24" height="24" rx="1.5" transform="translate(274 186) rotate(-13)"/>
+          <rect x="-12" y="-12" width="24" height="24" rx="1.5" transform="translate(318 186) rotate(-13)"/>
+        </g>
+      </g>
+    </symbol>
+    <symbol id="concept-b-fav" viewBox="0 0 64 64">
+      <g transform="scale(.125) translate(-12 -38)">
+        <path fill="none" stroke="var(--ink)" stroke-width="44" stroke-linecap="round" stroke-linejoin="round"
+              d="M300 330 C262 330 240 308 240 280 C240 252 266 228 296 228 C326 228 350 252 350 280 C350 302 342 320 332 342
+                 C318 400 290 432 236 438 C176 444 124 418 112 372 C108 356 112 344 120 336"/>
+        <path fill="var(--ink)" d="M390 142 C400 130 430 132 436 146 L420 330 C418 348 392 350 390 332 Z"/>
+        <g fill="var(--accent)">
+          <rect x="-17" y="-17" width="34" height="34" rx="2" transform="translate(268 172) rotate(-13)"/>
+          <rect x="-17" y="-17" width="34" height="34" rx="2" transform="translate(326 172) rotate(-13)"/>
+        </g>
+      </g>
+    </symbol>
+
+    <!-- C. Pointed arch (mihrab outline) framing an open page, square dot above. Axis x = 256. -->
+    <symbol id="concept-c" viewBox="0 0 512 512">
+      <g transform="translate(0 -10)">
+        <path fill="none" stroke="var(--ink)" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"
+              d="M148 428 V256 C148 184 192 132 256 110 C320 132 364 184 364 256 V428"/>
+        <g fill="var(--ink)">
+          <path d="M249 318 C228 302 204 298 186 304 V398 C204 392 228 396 249 412 Z"/>
+          <path d="M263 318 C284 302 308 298 326 304 V398 C308 392 284 396 263 412 Z"/>
+        </g>
+        <rect fill="var(--accent)" x="-19" y="-19" width="38" height="38" rx="2" transform="translate(256 236) rotate(45)"/>
+      </g>
+    </symbol>
+    <symbol id="concept-c-fav" viewBox="0 0 64 64">
+      <path fill="none" stroke="var(--ink)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"
+            d="M15 58 V31 C15 20 22 11 32 7 C42 11 49 20 49 31 V58"/>
+      <g fill="var(--ink)">
+        <path d="M31 40 C28 38 25 37.5 22.5 38.5 V53 C25 52 28 52.5 31 55 Z"/>
+        <path d="M33 40 C36 38 39 37.5 41.5 38.5 V53 C39 52 36 52.5 33 55 Z"/>
+      </g>
+      <rect fill="var(--accent)" x="-3.6" y="-3.6" width="7.2" height="7.2" transform="translate(32 27) rotate(45)"/>
+    </symbol>
+
+    <symbol id="safe" viewBox="0 0 512 512">
+      <circle cx="256" cy="256" r="204.8" fill="none" stroke="#e0f" stroke-width="3" stroke-dasharray="10 8"/>
+      <rect x="77" y="77" width="358" height="358" fill="none" stroke="#0bd" stroke-width="3"/>
+    </symbol>
+</defs></svg>
+<main>
+  <h1>Iqra Harf logo concepts, round 1</h1>
+  <div class="brief">
+    <p><strong>Name:</strong> Iqra Harf (iqraharf.wise2know.com). The word <bdi dir="rtl" lang="ar">ٱقۡرَأۡ</bdi> opens Surah al-ʿAlaq.</p>
+    <p><strong>Does:</strong> teaches adults and older children to read the Qur'an letter by letter, with tajwīd, free, in French and English.</p>
+    <p><strong>Personality:</strong> calm, warm, exact. "The Teacher's Desk" from DESIGN.md: cream paper, emerald binding, a little gold.</p>
+    <p><strong>Palette:</strong> emerald #0F5E57, gold leaf #D9AE5B (logo only), gold #865C16, paper #FBF8F1, ink #1D2826, night paper #0F1615, night ink #EBE6DA.</p>
+    <p><strong>Lives on:</strong> favicon, PWA home screen icon, the app header. Today's mark is an emerald square with a cream arc and a gold diamond.</p>
+  </div>
+  <div class="toolbar">
+    <label><input type="checkbox" id="safezone"> Show maskable safe zone</label>
+    <label><input type="checkbox" id="circle"> Preview maskable as a circle</label>
+  </div>
+
+  <section class="concept" id="a">
+    <h2>A. Muṣḥaf and qalam</h2>
+    <p class="route">Route: geometric muṣḥaf and reed pen nib</p>
+    <p class="rationale">An open muṣḥaf with a reed pen standing in the fold, cut at the angle a calligrapher would cut it. It says reading and writing in one shape and keeps the simple, quiet silhouette of the current logo. The two pages are mirror images, so the mark sits still at any size.</p>
+    <div class="modes">
+      <div class="mode m-brand"><h3>Brand</h3><div class="sizes">
+        <figure><svg width="16" height="16"><use href="#concept-a-fav"/></svg>16</figure>
+        <figure><svg width="32" height="32"><use href="#concept-a-fav"/></svg>32</figure>
+        <figure><svg width="192" height="192"><use href="#concept-a"/></svg>192</figure>
+      </div></div>
+      <div class="mode m-dark"><h3>Mono dark</h3><div class="sizes">
+        <figure><svg width="16" height="16"><use href="#concept-a-fav"/></svg>16</figure>
+        <figure><svg width="32" height="32"><use href="#concept-a-fav"/></svg>32</figure>
+        <figure><svg width="192" height="192"><use href="#concept-a"/></svg>192</figure>
+      </div></div>
+      <div class="mode m-light"><h3>Mono light</h3><div class="sizes">
+        <figure><svg width="16" height="16"><use href="#concept-a-fav"/></svg>16</figure>
+        <figure><svg width="32" height="32"><use href="#concept-a-fav"/></svg>32</figure>
+        <figure><svg width="192" height="192"><use href="#concept-a"/></svg>192</figure>
+      </div></div>
+      <div class="mode m-mask"><h3>Maskable</h3><div class="sizes">
+        <figure><span class="tile"><svg viewBox="0 0 512 512" width="16" height="16"><rect width="512" height="512" fill="var(--paper)"/><use href="#concept-a" transform="translate(51.2 51.2) scale(.8)"/><use class="safe" href="#safe"/></svg></span>16</figure>
+        <figure><span class="tile"><svg viewBox="0 0 512 512" width="32" height="32"><rect width="512" height="512" fill="var(--paper)"/><use href="#concept-a" transform="translate(51.2 51.2) scale(.8)"/><use class="safe" href="#safe"/></svg></span>32</figure>
+        <figure><span class="tile"><svg viewBox="0 0 512 512" width="192" height="192"><rect width="512" height="512" fill="var(--paper)"/><use href="#concept-a" transform="translate(51.2 51.2) scale(.8)"/><use class="safe" href="#safe"/></svg></span>192</figure>
+      </div></div>
+    </div>
+    <p class="route" style="margin-top:20px">512px</p>
+    <div class="large">
+      <div class="m-brand"><svg viewBox="0 0 512 512" width="512" height="512"><use href="#concept-a"/></svg></div>
+      <div class="m-dark"><svg viewBox="0 0 512 512" width="512" height="512"><use href="#concept-a"/></svg></div>
+      <div class="m-light"><svg viewBox="0 0 512 512" width="512" height="512"><use href="#concept-a"/></svg></div>
+      <div class="m-mask"><svg viewBox="0 0 512 512" width="512" height="512"><rect width="512" height="512" fill="var(--paper)"/><use href="#concept-a" transform="translate(51.2 51.2) scale(.8)"/><use class="safe" href="#safe"/></svg></div>
+    </div>
+  </section>
+
+  <section class="concept" id="b">
+    <h2>B. Alif and Qāf</h2>
+    <p class="route">Route: letter monogram (first two letters of <bdi dir="rtl" lang="ar">اقرأ</bdi>)</p>
+    <p class="rationale">The Alif and the Qāf that open <bdi dir="rtl" lang="ar">اقرأ</bdi>, drawn as if with one pen: upright Alif, deep Qāf bowl and its two gold dots. It is the most calligraphic of the three and the most personal to the name. The letterforms are a first draft and need a check by someone who writes Naskh before they go further.</p>
+    <div class="modes">
+      <div class="mode m-brand"><h3>Brand</h3><div class="sizes">
+        <figure><svg width="16" height="16"><use href="#concept-b-fav"/></svg>16</figure>
+        <figure><svg width="32" height="32"><use href="#concept-b-fav"/></svg>32</figure>
+        <figure><svg width="192" height="192"><use href="#concept-b"/></svg>192</figure>
+      </div></div>
+      <div class="mode m-dark"><h3>Mono dark</h3><div class="sizes">
+        <figure><svg width="16" height="16"><use href="#concept-b-fav"/></svg>16</figure>
+        <figure><svg width="32" height="32"><use href="#concept-b-fav"/></svg>32</figure>
+        <figure><svg width="192" height="192"><use href="#concept-b"/></svg>192</figure>
+      </div></div>
+      <div class="mode m-light"><h3>Mono light</h3><div class="sizes">
+        <figure><svg width="16" height="16"><use href="#concept-b-fav"/></svg>16</figure>
+        <figure><svg width="32" height="32"><use href="#concept-b-fav"/></svg>32</figure>
+        <figure><svg width="192" height="192"><use href="#concept-b"/></svg>192</figure>
+      </div></div>
+      <div class="mode m-mask"><h3>Maskable</h3><div class="sizes">
+        <figure><span class="tile"><svg viewBox="0 0 512 512" width="16" height="16"><rect width="512" height="512" fill="var(--paper)"/><use href="#concept-b" transform="translate(51.2 51.2) scale(.8)"/><use class="safe" href="#safe"/></svg></span>16</figure>
+        <figure><span class="tile"><svg viewBox="0 0 512 512" width="32" height="32"><rect width="512" height="512" fill="var(--paper)"/><use href="#concept-b" transform="translate(51.2 51.2) scale(.8)"/><use class="safe" href="#safe"/></svg></span>32</figure>
+        <figure><span class="tile"><svg viewBox="0 0 512 512" width="192" height="192"><rect width="512" height="512" fill="var(--paper)"/><use href="#concept-b" transform="translate(51.2 51.2) scale(.8)"/><use class="safe" href="#safe"/></svg></span>192</figure>
+      </div></div>
+    </div>
+    <p class="route" style="margin-top:20px">512px</p>
+    <div class="large">
+      <div class="m-brand"><svg viewBox="0 0 512 512" width="512" height="512"><use href="#concept-b"/></svg></div>
+      <div class="m-dark"><svg viewBox="0 0 512 512" width="512" height="512"><use href="#concept-b"/></svg></div>
+      <div class="m-light"><svg viewBox="0 0 512 512" width="512" height="512"><use href="#concept-b"/></svg></div>
+      <div class="m-mask"><svg viewBox="0 0 512 512" width="512" height="512"><rect width="512" height="512" fill="var(--paper)"/><use href="#concept-b" transform="translate(51.2 51.2) scale(.8)"/><use class="safe" href="#safe"/></svg></div>
+    </div>
+  </section>
+
+  <section class="concept" id="c">
+    <h2>C. Arch and page</h2>
+    <p class="route">Route: minimal Kūfī arch and open page</p>
+    <p class="rationale">A pointed arch, like a miḥrāb outline, around an open page, with the gold diamond from today's logo kept above it. It uses no letters at all, so there is nothing to get wrong in the script and nothing sacred to worry about on printed items. It reads well as a small app icon.</p>
+    <div class="modes">
+      <div class="mode m-brand"><h3>Brand</h3><div class="sizes">
+        <figure><svg width="16" height="16"><use href="#concept-c-fav"/></svg>16</figure>
+        <figure><svg width="32" height="32"><use href="#concept-c-fav"/></svg>32</figure>
+        <figure><svg width="192" height="192"><use href="#concept-c"/></svg>192</figure>
+      </div></div>
+      <div class="mode m-dark"><h3>Mono dark</h3><div class="sizes">
+        <figure><svg width="16" height="16"><use href="#concept-c-fav"/></svg>16</figure>
+        <figure><svg width="32" height="32"><use href="#concept-c-fav"/></svg>32</figure>
+        <figure><svg width="192" height="192"><use href="#concept-c"/></svg>192</figure>
+      </div></div>
+      <div class="mode m-light"><h3>Mono light</h3><div class="sizes">
+        <figure><svg width="16" height="16"><use href="#concept-c-fav"/></svg>16</figure>
+        <figure><svg width="32" height="32"><use href="#concept-c-fav"/></svg>32</figure>
+        <figure><svg width="192" height="192"><use href="#concept-c"/></svg>192</figure>
+      </div></div>
+      <div class="mode m-mask"><h3>Maskable</h3><div class="sizes">
+        <figure><span class="tile"><svg viewBox="0 0 512 512" width="16" height="16"><rect width="512" height="512" fill="var(--paper)"/><use href="#concept-c" transform="translate(51.2 51.2) scale(.8)"/><use class="safe" href="#safe"/></svg></span>16</figure>
+        <figure><span class="tile"><svg viewBox="0 0 512 512" width="32" height="32"><rect width="512" height="512" fill="var(--paper)"/><use href="#concept-c" transform="translate(51.2 51.2) scale(.8)"/><use class="safe" href="#safe"/></svg></span>32</figure>
+        <figure><span class="tile"><svg viewBox="0 0 512 512" width="192" height="192"><rect width="512" height="512" fill="var(--paper)"/><use href="#concept-c" transform="translate(51.2 51.2) scale(.8)"/><use class="safe" href="#safe"/></svg></span>192</figure>
+      </div></div>
+    </div>
+    <p class="route" style="margin-top:20px">512px</p>
+    <div class="large">
+      <div class="m-brand"><svg viewBox="0 0 512 512" width="512" height="512"><use href="#concept-c"/></svg></div>
+      <div class="m-dark"><svg viewBox="0 0 512 512" width="512" height="512"><use href="#concept-c"/></svg></div>
+      <div class="m-light"><svg viewBox="0 0 512 512" width="512" height="512"><use href="#concept-c"/></svg></div>
+      <div class="m-mask"><svg viewBox="0 0 512 512" width="512" height="512"><rect width="512" height="512" fill="var(--paper)"/><use href="#concept-c" transform="translate(51.2 51.2) scale(.8)"/><use class="safe" href="#safe"/></svg></div>
+    </div>
+  </section>
+  <section class="notes">
+    <h2>Notes</h2>
+    <p>Brand mode on paper uses gold (#865C16) for the accent, because gold leaf is too pale on cream. Gold leaf takes over on the emerald tile, which is how the favicon and app icon will look.</p>
+    <p>The maskable icon puts the mark at 80% on a full emerald square, so every part stays inside the safe circle on Android.</p>
+    <p>Concept B uses letters from a Qur'anic word. If you pick it, decide whether the logo may appear on printed items that get thrown away, and have someone who writes Naskh check the Alif and the Qāf first.</p>
+    <p>These are design concepts, not a trademark search.</p>
+  </section>
+</main>
+</body>
+</html>
