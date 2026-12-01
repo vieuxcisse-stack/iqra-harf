@@ -4,6 +4,15 @@ import { RECITERS } from '../content/reciters';
 import { TRANSLATIONS } from '../content/translations';
 import type { Lang } from '../types';
 
+/** Arabic word inside French or English prose, isolated so it stays right-to-left. */
+function Ar({ children }: { children: string }) {
+  return (
+    <bdi lang="ar" dir="rtl" className="ar-inline" translate="no">
+      {children}
+    </bdi>
+  );
+}
+
 /** Every verse translation the reader offers, with its source and licence status. */
 function TranslationList() {
   const { lang, l } = useI18n();
@@ -33,6 +42,12 @@ const FR = (
     <p>
       Iqra Harf est un site et une application gratuits pour apprendre à lire le Coran en arabe, avec les règles du tajwīd, en
       français et en anglais. Il n'y a ni publicité ni compte obligatoire.
+    </p>
+    <h2>Le nom</h2>
+    <p>
+      <em>Iqra</em> (<Ar>اقرأ</Ar>) signifie « Lis ! ». C'est le premier mot révélé du Coran, dans la sourate al-ʿAlaq (96:1).{' '}
+      <em>Harf</em> (<Ar>حرف</Ar>) signifie « lettre ». Ensemble, Iqra Harf veut dire « Lis, lettre par lettre » : c'est ainsi
+      que tout lecteur du Coran commence, une lettre après l'autre, jusqu'à ce que les mots s'ouvrent à lui.
     </p>
     <h2>Le texte du Coran</h2>
     <p>
@@ -88,6 +103,12 @@ const EN = (
     <p>
       Iqra Harf is a free website and app for learning to read the Qur'an in Arabic, with the rules of tajwīd, in French and
       English. There are no ads and no account is required.
+    </p>
+    <h2>The name</h2>
+    <p>
+      <em>Iqra</em> (<Ar>اقرأ</Ar>) means "Read!". It is the first word revealed of the Qur'an, in Sūrat al-ʿAlaq (96:1).{' '}
+      <em>Harf</em> (<Ar>حرف</Ar>) means "letter". Together, Iqra Harf means "Read, letter by letter": the way every reader of
+      the Qur'an begins, one letter at a time, until the words open up.
     </p>
     <h2>The Qur'an text</h2>
     <p>
