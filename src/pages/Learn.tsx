@@ -3,8 +3,10 @@ import { Link, useLocation } from 'react-router-dom';
 import { useI18n } from '../i18n';
 import { LESSONS, UNITS } from '../content/curriculum';
 import { useProgress } from '../lib/progress';
-import { dueKeys, useReview } from '../lib/review';
-import { IconArrowR, IconCheck } from '../components/Icons';
+import { ReviewCta } from '../components/Practice';
+import { PartsBar } from '../components/LessonSteps';
+import { useSteps } from '../lib/steps';
+import { IconCheck } from '../components/Icons';
 import { Ring } from '../components/Ring';
 
 export function Learn() {
@@ -13,7 +15,7 @@ export function Learn() {
   const { hash } = useLocation();
   const nextId = LESSONS.find((x) => !progress.lessons[x.id]?.completed)?.id;
   const done = LESSONS.filter((x) => progress.lessons[x.id]?.completed).length;
-  const due = dueKeys(useReview()).length;
+  const steps = useSteps();
 
   // Links from the home page land on a stage.
   useEffect(() => {
@@ -32,12 +34,7 @@ export function Learn() {
         </div>
       </div>
       <p className="muted" style={{ marginTop: 12 }}>{t('learn.intro')}</p>
-      {due > 0 && (
-        <Link className="card review-cta" to="/revision">
-          <strong>{t('review.due', { n: String(due) })}</strong>
-          <span className="muted">{t('review.start')} <IconArrowR /></span>
-        </Link>
-      )}
+      <ReviewCta />
       {UNITS.map((u, ui) => {
         const unitDone = u.lessons.filter((x) => progress.lessons[x.id]?.completed).length;
         return (
@@ -59,6 +56,7 @@ export function Learn() {
                 const isNext = lesson.id === nextId;
                 const n = LESSONS.indexOf(lesson) + 1;
                 const state = p?.completed ? 'done' : isNext ? 'next' : '';
+                const read = !p?.completed ? steps.lessons[lesson.id] : undefined;
                 return (
                   <li key={lesson.id} className={state}>
                     <Link to={`/lecons/${lesson.id}`} className="path-row" aria-current={isNext ? 'step' : undefined}>
@@ -71,6 +69,12 @@ export function Learn() {
                           {p && <span>{t('learn.best', { score: p.best })}</span>}
                           {isNext && <span className="badge accent">{t('learn.next')}</span>}
                         </span>
+                        {read && (
+                          <span className="row-parts">
+                            <PartsBar seen={read.seen} of={read.of} label={t('steps.read', { n: read.seen, total: read.of })} />
+                            <span className="tabular" aria-hidden="true">{read.seen}/{read.of}</span>
+                          </span>
+                        )}
                       </span>
                       <span className="emblem" lang="ar" aria-hidden="true">{lesson.emblem}</span>
                     </Link>

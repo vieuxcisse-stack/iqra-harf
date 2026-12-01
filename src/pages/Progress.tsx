@@ -2,10 +2,14 @@ import { useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useI18n } from '../i18n';
 import { LESSONS } from '../content/curriculum';
-import { parseProgress, progressStore, streak, useProgress } from '../lib/progress';
+import { parseProgress, progressStore, useProgress } from '../lib/progress';
 import { useTitle } from '../lib/useTitle';
 import { SyncCard } from '../components/SyncCard';
-import { dueKeys, reviewStore, useReview } from '../lib/review';
+import { reviewStore } from '../lib/review';
+import { deckStore } from '../lib/deck';
+import { stepsStore } from '../lib/steps';
+import { ReviewCta, StreakCard } from '../components/Practice';
+import { useStreak } from '../lib/streak';
 import { localDay } from '../lib/progress';
 import { Ring } from '../components/Ring';
 import { IconArrowR, IconBookmark, IconNote, IconStar } from '../components/Icons';
@@ -47,11 +51,10 @@ export function ProgressPage() {
   const [confirmReset, setConfirmReset] = useState(false);
   const file = useRef<HTMLInputElement>(null);
   const done = LESSONS.filter((x) => progress.lessons[x.id]?.completed);
-  const due = dueKeys(useReview()).length;
-  const days = streak(progress.days);
+  const streak = useStreak();
   const tried = LESSONS.filter((x) => progress.lessons[x.id]);
   const average = tried.length ? Math.round(tried.reduce((n, x) => n + progress.lessons[x.id].best, 0) / tried.length) : null;
-  const active = recentDays(progress.days).filter((d) => d.on).length;
+  const active = recentDays(streak.days).filter((d) => d.on).length;
   const nb = { f: liveEntries(useFavourites()).length, b: liveEntries(useBookmarks()).length, n: liveEntries(useNotes()).length };
 
   const exportFile = () => {
@@ -83,12 +86,6 @@ export function ProgressPage() {
             <div className="label">{t('progress.lessonsShort', { n: done.length })}</div>
           </div>
         </div>
-        <div className="card stat">
-          <div>
-            <div className="num">{days}</div>
-            <div className="label">{t('progress.streakShort', { n: days })}</div>
-          </div>
-        </div>
         {average !== null && (
           <div className="card stat">
             <div>
@@ -98,12 +95,8 @@ export function ProgressPage() {
           </div>
         )}
       </div>
-      {due > 0 && (
-        <Link className="card review-cta" to="/revision">
-          <strong>{t('review.due', { n: String(due) })}</strong>
-          <span className="muted">{t('review.start')} <IconArrowR /></span>
-        </Link>
-      )}
+      <ReviewCta />
+      <StreakCard full />
       <DailyTarget />
       <Link className="card notebook-link" to="/carnet">
         <span className="notebook-icons" aria-hidden="true">
@@ -119,7 +112,7 @@ export function ProgressPage() {
       </Link>
       <section className="activity" aria-labelledby="activity-title">
         <h2 id="activity-title">{t('progress.activity')}</h2>
-        <Activity days={progress.days} label={t('progress.activityLabel', { n: active })} />
+        <Activity days={streak.days} label={t('progress.activityLabel', { n: active })} />
       </section>
       {Object.keys(progress.lessons).length === 0 ? (
         <p>
@@ -155,6 +148,8 @@ export function ProgressPage() {
               if (!confirmReset) return setConfirmReset(true);
               progressStore.reset();
               reviewStore.reset();
+              deckStore.reset();
+              stepsStore.replace({ version: 1, lessons: {} });
               setConfirmReset(false);
             }}
             onBlur={() => setConfirmReset(false)}

@@ -3,7 +3,7 @@ import { useI18n } from '../i18n';
 import { PASS_MARK, progressStore } from '../lib/progress';
 import { buildQuiz, isChoice } from '../lib/quiz';
 import { itemKey, reviewStore } from '../lib/review';
-import type { Choice, L10n, QuizSpec } from '../types';
+import type { Choice, L10n, Question, QuizSpec } from '../types';
 import { AudioButton } from './AudioButton';
 import { IconCheck, IconX } from './Icons';
 import { Ring } from './Ring';
@@ -16,12 +16,16 @@ type Props = {
   seed?: () => number;
   /** False for review sessions: the score is not a lesson attempt. */
   record?: boolean;
+  /** Called once per checked answer (the daily review uses it to move its deck along). */
+  onAnswer?: (q: Question, right: boolean) => void;
+  /** Fixed questions, used as given instead of being built from `spec`. */
+  questions?: Question[];
 };
 
-export function Quiz({ lessonId, spec, onDone, seed, record = true }: Props) {
+export function Quiz({ lessonId, spec, onDone, seed, record = true, onAnswer, questions: fixed }: Props) {
   const { t, l } = useI18n();
   const [round, setRound] = useState(0);
-  const questions = useMemo(() => buildQuiz(spec, seed), [spec, round, seed]);
+  const questions = useMemo(() => fixed ?? buildQuiz(spec, seed), [spec, round, seed, fixed]);
   const [i, setI] = useState(0);
   const [picked, setPicked] = useState<number | null>(null);
   const [checked, setChecked] = useState(false);
@@ -93,6 +97,7 @@ export function Quiz({ lessonId, spec, onDone, seed, record = true }: Props) {
     // Missed items come back in Review; right answers move reviewed items along.
     const key = itemKey(q, lessonId);
     if (key) reviewStore.answer(key, isRight);
+    onAnswer?.(q, isRight);
   };
   keys.current = {
     pick: (k) => {

@@ -65,3 +65,6 @@ export const Logo = () => (
     <path d="M32 13l7 7-7 7-7-7z" fill="#D9AE5B" />
   </svg>
 );
+export const IconSprout = () => (<svg {...base}><path d="M12 21v-9" /><path d="M12 12c0-4 2.7-6.5 7-6.5 0 4.2-2.8 6.5-7 6.5z" /><path d="M12 14.5c0-3.3-2.2-5.5-6-5.5 0 3.5 2.3 5.5 6 5.5z" /></svg>);
+export const IconRepeat = () => (<svg {...base}><path d="M17 2l3 3-3 3" /><path d="M4 11V9a4 4 0 0 1 4-4h12" /><path d="M7 22l-3-3 3-3" /><path d="M20 13v2a4 4 0 0 1-4 4H4" /></svg>);
+export const IconPlus = () => (<svg {...base}><path d="M12 5v14M5 12h14" /></svg>);

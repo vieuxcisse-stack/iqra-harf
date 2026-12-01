@@ -2,7 +2,7 @@ import { useEffect, useId, useLayoutEffect, useRef, useState, type KeyboardEvent
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom';
 import { useI18n } from '../i18n';
 import { APPEARANCES, savedAppearance, setAppearance, type Appearance } from '../lib/theme';
-import { dueKeys, useReview } from '../lib/review';
+import { useQueue } from '../lib/deck';
 import { IconAlef, IconChart, IconCheck, IconMoon, IconNight, IconOpen, IconBook, IconRules, IconSun, IconSystem, Logo } from './Icons';
 import { UpdatePrompt } from './UpdatePrompt';
 import { MiniPlayer } from './MiniPlayer';
@@ -150,7 +150,7 @@ function Tabs({ items, className, withIcons }: { items: NavItem[]; className: st
 export function Layout() {
   const { t, lang, setLang } = useI18n();
   const { pathname } = useLocation();
-  const due = dueKeys(useReview()).length;
+  const due = useQueue().entries.length;
 
   useEffect(() => {
     wireMediaSession();

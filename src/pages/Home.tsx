@@ -1,20 +1,21 @@
 import { Link } from 'react-router-dom';
 import { useI18n } from '../i18n';
 import { findLesson, LESSONS, UNITS } from '../content/curriculum';
-import { streak, useProgress } from '../lib/progress';
-import { dueKeys, useReview } from '../lib/review';
+import { useProgress } from '../lib/progress';
 import { IconArrowR } from '../components/Icons';
 import { Ring } from '../components/Ring';
 import { DailyMini, ShareCard, useToday } from '../components/Engage';
+import { ReviewCta, StreakCard } from '../components/Practice';
+import { useSteps } from '../lib/steps';
+import { PartsBar } from '../components/LessonSteps';
 
 export function Home() {
   const { t, l } = useI18n();
   const progress = useProgress();
-  const due = dueKeys(useReview()).length;
   const started = Object.keys(progress.lessons).length > 0;
   const next = LESSONS.find((x) => !progress.lessons[x.id]?.completed) ?? LESSONS[0];
   const done = LESSONS.filter((x) => progress.lessons[x.id]?.completed).length;
-  const days = streak(progress.days);
+  const steps = useSteps();
   const target = useToday();
 
   const facts = [
@@ -45,6 +46,8 @@ export function Home() {
   if (started) {
     const found = findLesson(next.id)!;
     const p = progress.lessons[next.id];
+    const read = steps.lessons[next.id];
+    const resumeAt = read && read.seen < read.of ? read.seen : 0;
     return (
       <div className="container">
         <h1>{t('home.today.title')}</h1>
@@ -59,20 +62,23 @@ export function Home() {
               </p>
               <h2>{l(next.title)}</h2>
               <p className="muted" style={{ margin: 0 }}>{l(next.summary)}</p>
-              <Link className="btn" to={`/lecons/${next.id}`}>
-                {p ? t('home.today.resume') : t('home.today.startNext')}
+              {read && (
+                <p className="continue-parts">
+                  <PartsBar seen={read.seen} of={read.of} label={t('steps.read', { n: read.seen, total: read.of })} />
+                  <span className="muted tabular" aria-hidden="true">{t('steps.read', { n: read.seen, total: read.of })}</span>
+                </p>
+              )}
+              <Link className="btn" to={resumeAt ? `/lecons/${next.id}#part-${resumeAt}` : `/lecons/${next.id}`}>
+                {resumeAt ? t('steps.resume', { n: resumeAt }) : p ? t('home.today.resume') : t('home.today.startNext')}
                 <IconArrowR />
               </Link>
             </div>
           </div>
           <div className="today-side">
-            <Link className="card streak" to="/progres">
-              <Ring value={done} max={LESSONS.length} size={64} stroke={6} title={t('learn.courseProgress', { done, total: LESSONS.length })} />
-              <span>
-                <strong>{t('learn.courseProgress', { done, total: LESSONS.length })}</strong>
-                <br />
-                <span className="muted">{days > 0 ? t('home.streak.days', { n: days }) : t('home.streak.none')}</span>
-              </span>
+            <StreakCard />
+            <Link className="card streak" to="/lecons">
+              <Ring value={done} max={LESSONS.length} size={56} stroke={6} title={t('learn.courseProgress', { done, total: LESSONS.length })} />
+              <strong>{t('learn.courseProgress', { done, total: LESSONS.length })}</strong>
             </Link>
             {target.goal > 0 && (
               <Link className="card today-target" to="/progres#target">
@@ -80,12 +86,7 @@ export function Home() {
                 <DailyMini link={false} />
               </Link>
             )}
-            {due > 0 && (
-              <Link className="card review-cta" to="/revision" style={{ margin: 0 }}>
-                <strong>{t('review.due', { n: String(due) })}</strong>
-                <span className="muted">{t('review.start')} <IconArrowR /></span>
-              </Link>
-            )}
+            <ReviewCta style={{ margin: 0 }} />
           </div>
         </div>
         {course}
