@@ -5065,3 +5065,447 @@ a.nb-main:hover strong {
     transform: none;
   }
 }
+
+/* ================================================================== streak, daily review, lesson parts */
+
+/* Streak card: a sprout that grows each study day, this week as seven dots, one kind sentence. */
+.streak-card {
+  display: grid;
+  gap: 12px;
+  color: inherit;
+  text-decoration: none;
+}
+.streak-card.full {
+  margin: 0 0 24px;
+}
+.streak-card h2 {
+  margin: 0;
+}
+.streak-top {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+.streak-badge {
+  display: inline-grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  flex: none;
+  border-radius: 50%;
+  background: var(--primary-soft);
+  color: var(--primary);
+}
+.streak-badge svg {
+  width: 24px;
+  height: 24px;
+}
+.streak-badge.lit {
+  background: var(--primary);
+  color: var(--surface);
+}
+.streak-count {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  flex-wrap: wrap;
+  min-width: 0;
+}
+.streak-count .num {
+  font-family: var(--font-display);
+  font-size: 2.2rem;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--primary);
+}
+.streak-count .label {
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+.streak-best {
+  margin-left: auto;
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  color: var(--muted);
+  font-size: 0.86rem;
+  font-weight: 700;
+}
+.streak-msg {
+  margin: 0;
+}
+.streak-rule {
+  margin: 0;
+}
+.week-strip {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  max-width: 340px;
+}
+.week-strip li {
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+}
+.week-strip .wd {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--muted);
+  text-transform: capitalize;
+}
+.week-strip .dot {
+  display: inline-grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 1.5px solid var(--line);
+  background: var(--surface-2);
+  color: var(--surface);
+  transition: background var(--dur-2), border-color var(--dur-2);
+}
+.week-strip .dot svg {
+  width: 16px;
+  height: 16px;
+  stroke-width: 3;
+}
+.week-strip [data-state='done'] .dot {
+  background: var(--primary);
+  border-color: var(--primary);
+}
+.week-strip [data-state='rest'] .dot {
+  background: transparent;
+  border-style: dashed;
+  border-color: var(--primary);
+}
+.week-strip [data-state='today'] .dot {
+  background: var(--surface);
+  border: 2px solid var(--primary);
+}
+.week-strip [data-state='future'] .dot {
+  background: transparent;
+  border-color: var(--line);
+  opacity: 0.6;
+}
+.week-strip.compact {
+  gap: 4px;
+  max-width: 220px;
+}
+.week-strip.compact .dot {
+  width: 20px;
+  height: 20px;
+}
+.week-strip.compact .dot svg {
+  width: 12px;
+  height: 12px;
+}
+a.streak-card:hover {
+  box-shadow: var(--shadow);
+}
+.today-side .card.streak {
+  gap: 14px;
+}
+
+/* "Today's review" link card */
+.review-cta {
+  justify-content: flex-start;
+  flex-wrap: nowrap;
+  color: inherit;
+  text-decoration: none;
+}
+.review-cta-icon {
+  display: inline-grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  flex: none;
+  border-radius: 50%;
+  background: var(--surface);
+  color: var(--accent);
+}
+.review-cta-icon svg {
+  width: 22px;
+  height: 22px;
+}
+.review-cta-text {
+  display: grid;
+  flex: 1;
+  min-width: 0;
+}
+.review-cta > svg {
+  flex: none;
+  color: var(--accent);
+}
+
+/* /revision */
+.review-today {
+  display: grid;
+  gap: 4px;
+}
+.review-today-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 4px 16px;
+  flex-wrap: wrap;
+}
+.review-today-head h2 {
+  margin: 0;
+}
+.review-today-head p {
+  margin: 0;
+  color: var(--muted);
+}
+.review-today > .btn {
+  justify-self: start;
+  margin-top: 8px;
+}
+.day-bar {
+  display: grid;
+  gap: 6px;
+  margin: 12px 0 0;
+}
+.review-mix .chips {
+  list-style: none;
+  padding: 0;
+  margin: 14px 0 8px;
+  gap: 6px;
+}
+.review-mix .chip {
+  min-height: 32px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 12px;
+  background: var(--surface-2);
+  border-color: transparent;
+  cursor: default;
+  font-size: 0.9rem;
+}
+.review-mix .chip.src-missed {
+  background: var(--bad-soft);
+  color: var(--bad);
+}
+.review-mix .chip.kind {
+  background: var(--surface);
+  border-color: var(--line);
+}
+.review-done-score {
+  font-size: 1.2rem;
+  margin: 0;
+}
+.review-done .goal-reached {
+  margin: 4px 0 12px;
+}
+.deck-stages {
+  margin: 32px 0 8px;
+}
+.deck-stages h2 {
+  margin: 0 0 12px;
+}
+.stage-bar {
+  display: flex;
+  gap: 3px;
+  height: 12px;
+  border-radius: 999px;
+  overflow: hidden;
+  background: var(--surface-2);
+}
+.stage-bar span,
+.stage-legend .swatch {
+  flex-basis: 0;
+  min-width: 6px;
+  background: var(--primary);
+}
+.stage-bar .learning,
+.stage-legend .learning {
+  background: var(--primary-soft);
+  box-shadow: inset 0 0 0 1.5px var(--primary);
+}
+.stage-bar .settling,
+.stage-legend .settling {
+  background: color-mix(in srgb, var(--primary) 55%, var(--surface));
+}
+.stage-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  list-style: none;
+  padding: 0;
+  margin: 12px 0 8px;
+}
+.stage-legend li {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.stage-legend .swatch {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border-radius: 4px;
+}
+.deck-tajwid {
+  margin: 16px 0 24px;
+}
+.deck-tajwid h2 {
+  margin: 0 0 4px;
+}
+.deck-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 0 12px;
+  font-size: 0.86rem;
+}
+.deck-toggle svg {
+  width: 16px;
+  height: 16px;
+}
+.rule-meta .deck-li {
+  list-style: none;
+}
+
+/* Lesson parts bar: pinned under the top bar, one segment per part, each a button. */
+.lesson-steps {
+  position: sticky;
+  top: var(--topbar);
+  z-index: 15;
+  margin: 0 -16px 16px;
+  padding: 8px 16px 2px;
+  background: color-mix(in srgb, var(--bg) 92%, transparent);
+  backdrop-filter: saturate(1.4) blur(10px);
+  border-bottom: 1px solid var(--line);
+}
+.steps-label {
+  display: flex;
+  gap: 10px;
+  align-items: baseline;
+  margin: 0;
+  font-size: 0.86rem;
+  font-weight: 700;
+  min-width: 0;
+}
+.steps-title {
+  color: var(--muted);
+  font-weight: 400;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  min-width: 0;
+}
+.steps-track {
+  display: flex;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.steps-track li {
+  flex: 1;
+  min-width: 0;
+}
+.step {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 26px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  border-radius: 6px;
+}
+.step::before,
+.step-fill {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 10px;
+  height: 6px;
+  border-radius: 999px;
+}
+.step::before {
+  background: var(--surface-2);
+  box-shadow: inset 0 0 0 1px var(--line);
+  transition: background var(--dur-1);
+}
+.step-fill {
+  background: var(--primary);
+  transform-origin: 0 50%;
+  transition: transform var(--dur-2) var(--ease-out);
+}
+.step:hover::before {
+  background: var(--primary-soft);
+}
+.step.here::before {
+  box-shadow: inset 0 0 0 1.5px var(--primary);
+}
+.step:focus-visible {
+  outline: 3px solid var(--focus, #2b7cd3);
+  outline-offset: 1px;
+}
+.lesson-part {
+  scroll-margin-top: calc(var(--topbar) + 76px);
+}
+.lesson-part:focus {
+  outline: none;
+}
+.parts-bar {
+  display: inline-flex;
+  gap: 3px;
+  vertical-align: middle;
+}
+.parts-bar span {
+  width: 12px;
+  height: 5px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  box-shadow: inset 0 0 0 1px var(--line-strong);
+}
+.parts-bar span.on {
+  background: var(--primary);
+  box-shadow: none;
+}
+.row-parts {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 6px;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+.continue-parts {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin: 12px 0 0;
+  font-size: 0.9rem;
+}
+@media (prefers-reduced-motion: reduce) {
+  .step-fill,
+  .week-strip .dot {
+    transition: none;
+  }
+}
+.review-done .goal-reached,
+.review-today .goal-reached {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+.review-done .goal-reached svg,
+.review-today .goal-reached svg {
+  width: 20px;
+  height: 20px;
+  flex: none;
+  margin-top: 0.2em;
+}

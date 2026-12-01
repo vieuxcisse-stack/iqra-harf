@@ -1,6 +1,7 @@
 /**
  * Every kind of learner data the cloud sync carries, each bound to its store on this device.
- * One kind is one row in `public.user_data` (see supabase/migrations/001_user_sync.sql).
+ * One kind is one row in `public.user_data` (see supabase/migrations/001_user_sync.sql, and 002 for
+ * `deck` and `steps`).
  *
  * localStorage stays the source of truth: the app reads and writes it as before, and the sync
  * notices writes through `storage.subscribe`, merges with the cloud and writes back the result.
@@ -10,6 +11,8 @@ import { mergeProgress, parseProgress, progressStore, sameProgress, type Progres
 import { parseReview, reviewStore, type ReviewState } from './review';
 import { BOOKMARK_CLEARED_KEY, readBookmark, refreshBookmark, type Bookmark } from './recitation';
 import { storage } from './storage';
+import { deckStore, mergeDeck, parseDeck, type Deck } from './deck';
+import { mergeSteps, parseSteps, stepsStore, type Steps } from './steps';
 import {
   bookmarksStore,
   favouritesStore,
@@ -25,7 +28,7 @@ import {
 } from './userdata';
 import { mergeBookmark, mergeGoals, mergeLww, mergePrefs, mergeProfile, mergeReview, sameJson, type BookmarkDoc, type Prefs } from './merge';
 
-export const KINDS = ['progress', 'review', 'recitation', 'prefs', 'goals', 'favourites', 'bookmarks', 'notes', 'profile'] as const;
+export const KINDS = ['progress', 'review', 'recitation', 'prefs', 'goals', 'favourites', 'bookmarks', 'notes', 'profile', 'deck', 'steps'] as const;
 export type Kind = (typeof KINDS)[number];
 
 export type Domain<T> = {
@@ -178,6 +181,26 @@ const profile: Domain<Profile> = {
   same: sameJson,
 };
 
+const deck: Domain<Deck> = {
+  kind: 'deck',
+  keys: [deckStore.key],
+  read: () => deckStore.get(),
+  write: (v) => deckStore.replace(v),
+  parse: (x) => (isObj(x) && x.version === 1 ? parseDeck(x) : null),
+  merge: mergeDeck,
+  same: sameJson,
+};
+
+const steps: Domain<Steps> = {
+  kind: 'steps',
+  keys: [stepsStore.key],
+  read: () => stepsStore.get(),
+  write: (v) => stepsStore.replace(v),
+  parse: (x) => (isObj(x) && x.version === 1 ? parseSteps(x) : null),
+  merge: mergeSteps,
+  same: sameJson,
+};
+
 export const DOMAINS: Domain<unknown>[] = [
   progress,
   review,
@@ -188,6 +211,8 @@ export const DOMAINS: Domain<unknown>[] = [
   lww('bookmarks', bookmarksStore, isText),
   lww('notes', notesStore, isText),
   profile,
+  deck,
+  steps,
 ] as Domain<unknown>[];
 
 /** The kinds a localStorage write touches. */

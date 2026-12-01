@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { Link, useParams } from 'react-router-dom';
+import { Link, useLocation, useParams } from 'react-router-dom';
 import { useI18n } from '../i18n';
 import { findLesson, LESSONS } from '../content/curriculum';
 import { BlockView } from '../components/Blocks';
@@ -10,40 +10,14 @@ import { NotFound } from './NotFound';
 import { useTitle } from '../lib/useTitle';
 import { RichText } from '../components/RichText';
 import { RECITERS } from '../content/reciters';
-
-/** Thin bar under the top bar that fills as the learner scrolls through the lesson. */
-function ReadProgress() {
-  const bar = useRef<HTMLSpanElement>(null);
-  useEffect(() => {
-    let frame = 0;
-    const update = () => {
-      frame = 0;
-      const max = document.documentElement.scrollHeight - window.innerHeight;
-      bar.current?.style.setProperty('--p', String(max > 0 ? Math.min(1, window.scrollY / max) : 0));
-    };
-    const onScroll = () => {
-      if (!frame) frame = requestAnimationFrame(update);
-    };
-    update();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener('resize', onScroll);
-    return () => {
-      cancelAnimationFrame(frame);
-      window.removeEventListener('scroll', onScroll);
-      window.removeEventListener('resize', onScroll);
-    };
-  }, []);
-  return (
-    <div className="read-progress" aria-hidden="true">
-      <span ref={bar} />
-    </div>
-  );
-}
+import { LessonSteps, useLessonParts } from '../components/LessonSteps';
+import type { Lesson } from '../types';
 
 export function LessonPage() {
   const { id = '' } = useParams();
   const { t, l } = useI18n();
   const found = findLesson(id);
+  const { hash } = useLocation();
   const progress = useProgress();
   const [quizOpen, setQuizOpen] = useState(false);
   const quizRef = useRef<HTMLDivElement>(null);
@@ -55,6 +29,13 @@ export function LessonPage() {
 
   useTitle(found ? l(found.lesson.title) : t('lesson.notFound'));
 
+  // "Resume at part 3" links land on /lecons/:id#part-3.
+  useEffect(() => {
+    if (!hash.startsWith('#part-')) return;
+    const id = requestAnimationFrame(() => document.getElementById(hash.slice(1))?.scrollIntoView({ block: 'start' }));
+    return () => cancelAnimationFrame(id);
+  }, [id, hash]);
+
   if (!found) return <NotFound message={t('lesson.notFound')} />;
   const { lesson, unit, prev, next } = found;
   const n = LESSONS.indexOf(lesson) + 1;
@@ -62,7 +43,6 @@ export function LessonPage() {
 
   return (
     <article className="container narrow">
-      <ReadProgress />
       <nav className="crumbs" aria-label="breadcrumb">
         <Link to="/lecons">{t('lesson.back')}</Link>
         <span className="muted">/ {l(unit.title)}</span>
@@ -83,10 +63,13 @@ export function LessonPage() {
       {!RECITERS.contracted && lesson.blocks.some((b) => b.kind === 'letters' || b.kind === 'syllables') && (
         <p className="audio-note" role="note">{t('audio.soonNote')}</p>
       )}
+      <Parts lesson={lesson} />
       {lesson.blocks.map((b, i) => (
-        <BlockView key={i} block={b} />
+        <div className="lesson-part" id={`part-${i + 1}`} tabIndex={-1} key={i}>
+          <BlockView block={b} />
+        </div>
       ))}
-      <section className="block" ref={quizRef} aria-labelledby="quiz-title">
+      <section className="block lesson-part" id={`part-${lesson.blocks.length + 1}`} tabIndex={-1} ref={quizRef} aria-labelledby="quiz-title">
         <h2 id="quiz-title">{t('lesson.quiz')}</h2>
         {quizOpen ? (
           <Quiz key={lesson.id} lessonId={lesson.id} spec={lesson.quiz} />
@@ -104,4 +87,9 @@ export function LessonPage() {
       </nav>
     </article>
   );
+}
+
+function Parts({ lesson }: { lesson: Lesson }) {
+  const parts = useLessonParts(lesson);
+  return <LessonSteps lessonId={lesson.id} parts={parts} />;
 }
