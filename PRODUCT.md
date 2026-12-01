@@ -30,7 +30,7 @@ Free, no ads, no account needed. Every lesson is written from scratch for this p
 - Open: the name of the letters and syllables reciter.
 
 ## Brand Commitments
-- Name: Iqra Harf. Logo: emerald rounded square with a cream arc and a gold diamond (`public/favicon.svg`). Brand colour emerald `#0F5E57`.
+- Name: Iqra Harf. Logo (chosen 2026-12-01, concept C): a cream pointed arch around an open page, with a gold-leaf diamond above it, on an emerald rounded square (`public/favicon.svg`, `public/logo-mark.svg`; concepts in `design/logo/`). Brand colour emerald `#0F5E57`.
 - Reciter credit "Recitation: Sheikh ʿAlī al-Ḥudhayfī" is shown wherever his audio plays.
 - UI copy is plain and human, in both languages, with no em-dashes.
 - Nothing may be traceable to Dame Seck's material.

@@ -61,8 +61,10 @@ export const IconGoogle = () => (
 export const Logo = () => (
   <svg viewBox="0 0 64 64" aria-hidden="true">
     <rect width="64" height="64" rx="16" fill="#0F5E57" />
-    <path d="M14 40c6 7 30 7 36 0" fill="none" stroke="#FBF8F1" strokeWidth="5" strokeLinecap="round" />
-    <path d="M32 13l7 7-7 7-7-7z" fill="#D9AE5B" />
+    {/* Arch and open page, symmetric about x = 32 (same drawing as public/favicon.svg). */}
+    <path d="M20 53V31c0-8 5-15 12-19 7 4 12 11 12 19v22" fill="none" stroke="#FBF8F1" strokeWidth="4.5" strokeLinecap="round" strokeLinejoin="round" />
+    <path d="M31 39c-2-1.4-4.5-1.8-6.5-1.2V50c2-.6 4.5-.2 6.5 1.5zM33 39c2-1.4 4.5-1.8 6.5-1.2V50c-2-.6-4.5-.2-6.5 1.5z" fill="#FBF8F1" />
+    <path d="M32 24.46 35.54 28 32 31.54 28.46 28z" fill="#D9AE5B" />
   </svg>
 );
 export const IconSprout = () => (<svg {...base}><path d="M12 21v-9" /><path d="M12 12c0-4 2.7-6.5 7-6.5 0 4.2-2.8 6.5-7 6.5z" /><path d="M12 14.5c0-3.3-2.2-5.5-6-5.5 0 3.5 2.3 5.5 6 5.5z" /></svg>);

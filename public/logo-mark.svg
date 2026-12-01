@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="128 80 256 358" role="img" aria-label="Iqra Harf">
+  <!-- arch and page, symmetric about x = 256 -->
+  <g transform="translate(0 -10)">
+    <path fill="none" stroke="#0F5E57" stroke-width="30" stroke-linecap="round" stroke-linejoin="round" d="M148 428 V256 C148 184 192 132 256 110 C320 132 364 184 364 256 V428"/>
+    <g fill="#0F5E57">
+      <path d="M249 318 C228 302 204 298 186 304 V398 C204 392 228 396 249 412 Z"/>
+      <path d="M263 318 C284 302 308 298 326 304 V398 C308 392 284 396 263 412 Z"/>
+    </g>
+    <rect fill="#865C16" x="-19" y="-19" width="38" height="38" rx="2" transform="translate(256 236) rotate(45)"/>
+  </g>
+</svg>
