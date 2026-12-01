@@ -25,28 +25,28 @@ colors:
   night-ink: "#EBE6DA"
 typography:
   display:
-    fontFamily: "'Alegreya Variable', Alegreya, Georgia, serif"
+    fontFamily: "'Lexend Variable', Lexend, system-ui, sans-serif"
     fontSize: "clamp(2rem, 5vw, 2.9rem)"
     fontWeight: 700
     lineHeight: 1.15
     letterSpacing: "-0.01em"
   headline:
-    fontFamily: "'Alegreya Variable', Alegreya, Georgia, serif"
+    fontFamily: "'Lexend Variable', Lexend, system-ui, sans-serif"
     fontSize: "clamp(1.5rem, 3vw, 1.85rem)"
     fontWeight: 700
     lineHeight: 1.25
   title:
-    fontFamily: "'Alegreya Variable', Alegreya, Georgia, serif"
+    fontFamily: "'Lexend Variable', Lexend, system-ui, sans-serif"
     fontSize: "1.25rem"
     fontWeight: 600
     lineHeight: 1.35
   body:
-    fontFamily: "'Alegreya Sans', system-ui, sans-serif"
+    fontFamily: "'Inter Variable', Inter, system-ui, sans-serif"
     fontSize: "1.125rem"
     fontWeight: 400
     lineHeight: 1.6
   label:
-    fontFamily: "'Alegreya Sans', system-ui, sans-serif"
+    fontFamily: "'Inter Variable', Inter, system-ui, sans-serif"
     fontSize: "0.86rem"
     fontWeight: 700
     lineHeight: 1.4
@@ -129,7 +129,7 @@ A quiet wooden desk with a good lamp: cream paper, an emerald binding, a little 
 
 Density is low. One task per screen on phones: a lesson step, a question, a surah. Interaction is physical. Things you can press look like keys and sink when pressed; audio keys stay lit while they speak. Rewards are quiet: a green fill, a small spring, a ring that closes. No mascots, confetti, coins, hearts or locks.
 
-The look keeps the incumbent identity (emerald, paper, gold, Scheherazade New) and replaces Inter with a calligraphic serif and humanist sans pairing that answers the naskh.
+The look keeps the incumbent identity (emerald, paper, gold, Scheherazade New). Latin type is Lexend for titles and Inter for everything else: open, even and very legible, so the naskh stays the only expressive script on the page.
 
 **Key Characteristics:**
 - Paper and emerald, with gold kept for "next" and ayah markers.
@@ -171,11 +171,11 @@ Three surfaces behind the Qur'an text in the reader only (`--sf-*` tokens, one s
 
 ## Typography
 
-**Display Font:** Alegreya Variable (fallback Georgia, serif)
-**Body Font:** Alegreya Sans, 400, 500, 700 (fallback system-ui)
+**Display Font:** Lexend Variable, 600 to 700 (fallback system-ui)
+**Body Font:** Inter Variable, 400, 500, 700 (fallback system-ui)
 **Arabic Font:** Scheherazade New, 400 (fallback Noto Naskh Arabic)
 
-**Character:** Alegreya was drawn with a broad pen and carries a calligraphic rhythm that sits naturally next to naskh. Alegreya Sans is its humanist sibling, warm and very legible at small sizes. Both cover French and every transliteration character the lessons use (ʿ ʾ ā ī ū ḥ ṣ ḍ ṭ ẓ ḏ ṯ ġ š and capitals), which Fraunces, Figtree, DM Sans and Manrope do not. All three families are SIL OFL 1.1 (commercial use allowed) and self-hosted with Fontsource. Only `latin` and `latin-ext` files are precached for offline use (the PWA ignores Cyrillic, Greek and Vietnamese subsets). Inter is removed.
+**Character:** Lexend was designed to make reading easier, with wide, open letters and generous spacing, so titles stay calm and clear above large Arabic. Inter is a neutral, highly legible interface face that stays crisp at small sizes on phones. Papa chose this pairing (card B6) on 2026-12-01 from a comparison of 30 pairings set beside the muṣḥaf text. Both cover French and every transliteration character the lessons use (ʿ ʾ ā ī ū ḥ ṣ ḍ ṭ ẓ ḏ ṯ ġ š and capitals), which was checked in the shipped font files; Fraunces, Figtree, DM Sans and Manrope do not. All three families are SIL OFL 1.1 (commercial use allowed) and self-hosted with Fontsource variable packages. Only `latin` and `latin-ext` files are precached for offline use (the PWA ignores Cyrillic, Greek and Vietnamese subsets). KFGQPC Uthmanic Script HAFS is not used: its licence forbids modifying the font and is unclear on web embedding.
 
 ### Hierarchy
 - **Display** (700, clamp 2rem to 2.9rem, 1.15): page titles, the result score.
@@ -289,7 +289,7 @@ Any change that breaks one of these is rejected, whatever it improves.
 - **Review (`/revision`).** One daily queue, in this order: missed answers (`review.v1`, schedule unchanged), deck items that are due, then up to 6 new letters or lessons from finished lessons. A "Today's review" card gives the count and minutes, a bar for today once answers have been given, and chips for missed, due again and new, and for letters, lessons and tajwīd. Sittings are 15 questions; "Another round" takes the rest. Tajwīd cards join when the learner adds them (the "Add to my review" chip on each card, or "Add the 10 Essential cards"); their question shows the cue mark and asks for the rule. Below: the deck's stages (Learning, Settling in, Steady) as one bar, and the streak. Finishing shows "all done for today" and the date of the next review.
 - **Streak.** Gentle on purpose: any study counts (an exercise, a review answer, a verse read or heard), one day off between study days is a rest day, and the streak only starts over after two days in a row without study. Today stays open until midnight, so there is never a warning or a lost-streak screen; a learner who comes back sees "Welcome back". A sprout badge (filled once today counts), the count, the longest streak, and the last seven days as dots (filled with a check, dashed for rest days, an emerald ring for today). Compact on Home, full on Progress and /revision. No flames, freezes, gems or leaderboards.
 - **Lesson parts bar.** Replaces the thin scroll bar. Pinned under the top bar: "Part 3 of 8" with the part's name, and one segment per part (each block, then the exercise). Read parts are filled, the current one fills as you scroll, and each segment is a button that jumps to its part. The furthest part reached is saved; Lessons rows and the Home continue card show a small parts bar, and Home offers "Resume at part 3".
-- **Account (optional).** A 44px circular avatar at the end of the top-bar tools: Emerald Mist with the learner's initials in Alegreya bold once signed in, a Sheet circle with a person icon for guests, and a small gold dot when sync is offline or failing. For guests it opens the sign-in sheet (`dialog.sheet`, 460px wide, a bottom sheet on phones); `/auth` shows the same panel on a card. The panel offers Continue with Google, email and password, "Forgot your password" (which also offers an emailed sign-in link), and always a Continue as a guest exit; there is never a login wall. `/profile` has the large avatar, name and email, a Sync card (status with a coloured icon, Sync now), the Daily goal chips and ring, and the Account card (display name, Sign out, Delete my online copy with a second tap). Without Supabase keys the avatar leads to a guest profile that says accounts are coming.
+- **Account (optional).** A 44px circular avatar at the end of the top-bar tools: Emerald Mist with the learner's initials in Lexend bold once signed in, a Sheet circle with a person icon for guests, and a small gold dot when sync is offline or failing. For guests it opens the sign-in sheet (`dialog.sheet`, 460px wide, a bottom sheet on phones); `/auth` shows the same panel on a card. The panel offers Continue with Google, email and password, "Forgot your password" (which also offers an emailed sign-in link), and always a Continue as a guest exit; there is never a login wall. `/profile` has the large avatar, name and email, a Sync card (status with a coloured icon, Sync now), the Daily goal chips and ring, and the Account card (display name, Sign out, Delete my online copy with a second tap). Without Supabase keys the avatar leads to a guest profile that says accounts are coming.
 - **Study notebook (`/carnet`, alias `/notebook`).** Three tabs (Favourites, Bookmarks, Notes) with counts. Favourites has a sort menu (newest, oldest, A to Z, muṣḥaf order) and shows each verse's first words in Arabic. Bookmarks puts the automatic "Last listened" recitation bookmark (`recitation.v1`) above the learner's own bookmarks, which open `/lire/:n?v=<verse>`. Notes has an instant search. In the reader, verse cards end with three tool keys (star, ribbon, pencil; pressed = Emerald Mist with an emerald icon); in passage mode, tapping a verse selects it and a floating bar (same place as the mini-player) offers the same tools plus Play from here. Notes open in a bottom sheet and show under their verse. Tajwīd cards get the star too.
 - **Daily target and reminder.** On Progress (`#target`) and Profile: Off, 5, 10, 20 and Custom pills, an 88px ring, and the reminder switch with a time field. A verse counts when it stays on screen for its dwell time (about a third of a second a word, 2 to 15 s) or is heard to the end, once a day. The reader header and the Home page show a small ring ("4 of 10 today"). The reminder is an in-app banner at the top of the page, plus a notification only while the app runs; the UI says so plainly.
 - **Share Iqra Harf.** The one branded card: the logo's emerald (`--brand-*` tokens per mode), the logo, a faint gold diamond, the address, and Share (system sheet) or Copy link with a spoken confirmation. On Home, Progress and Profile.
