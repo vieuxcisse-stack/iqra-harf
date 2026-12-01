@@ -220,6 +220,12 @@ export function Layout() {
             <Link to="/support">{t('nav.support')}</Link>
             <Link to="/terms">{t('nav.terms')}</Link>
           </nav>
+          <p className="footer-credit">
+            © 2026 Iqra Harf. {t('footer.designedBy')}{' '}
+            <a href="https://www.ksmdigitalsystems.com" target="_blank" rel="noopener noreferrer">
+              www.ksmdigitalsystems.com
+            </a>
+          </p>
         </div>
       </footer>
       <MiniPlayer />

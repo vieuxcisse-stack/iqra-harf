@@ -26,10 +26,20 @@ describe('footer', () => {
   it('links About, Support and Terms in both languages', () => {
     renderAt('/', 'fr');
     const footer = document.querySelector('.footer')!;
-    expect([...footer.querySelectorAll('a')].map((a) => a.textContent)).toEqual(['À propos', 'Aide', "Conditions d'utilisation"]);
+    expect([...footer.querySelectorAll('.footer-links a')].map((a) => a.textContent)).toEqual(['À propos', 'Aide', "Conditions d'utilisation"]);
     cleanup();
     renderAt('/', 'en');
-    expect([...document.querySelectorAll('.footer a')].map((a) => a.getAttribute('href'))).toEqual(['/a-propos', '/support', '/terms']);
+    expect([...document.querySelectorAll('.footer-links a')].map((a) => a.getAttribute('href'))).toEqual(['/a-propos', '/support', '/terms']);
+  });
+
+  it('credits the designer with an external link', () => {
+    renderAt('/', 'fr');
+    const credit = document.querySelector('.footer-credit')!;
+    expect(credit.textContent).toContain('© 2026 Iqra Harf. Conçu par Papa Cisse, www.ksmdigitalsystems.com');
+    const a = credit.querySelector('a')!;
+    expect(a.getAttribute('href')).toBe('https://www.ksmdigitalsystems.com');
+    expect(a.getAttribute('target')).toBe('_blank');
+    expect(a.getAttribute('rel')).toBe('noopener noreferrer');
   });
 });
 
