@@ -4922,6 +4922,10 @@ a.nb-main:hover strong {
 }
 
 /* Footer links */
+.footer-credit {
+  flex-basis: 100%;
+  margin: 0;
+}
 .footer-links {
   display: flex;
   flex-wrap: wrap;

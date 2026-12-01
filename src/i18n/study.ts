@@ -7,6 +7,7 @@ export const studyFr = {
   'nav.support': 'Aide',
   'nav.terms': "Conditions d'utilisation",
   'footer.links': 'Informations',
+  'footer.designedBy': 'Conçu par Papa Cisse,',
 
   'notebook.title': 'Mon carnet',
   'notebook.intro':
@@ -160,6 +161,7 @@ export const studyEn: Record<keyof typeof studyFr, string> = {
   'nav.support': 'Support',
   'nav.terms': 'Terms',
   'footer.links': 'Information',
+  'footer.designedBy': 'Designed by Papa Cisse,',
 
   'notebook.title': 'My notebook',
   'notebook.intro':
