@@ -11,6 +11,7 @@ import { RECITERS } from '../content/reciters';
 import { RULE_CARDS, TIERS, type RuleCard, type RuleColour, type RuleExample, type Tier } from '../content/tajwidRules';
 import { Reciter } from '../components/Reciter';
 import { RuleFavourite } from '../components/Study';
+import { DeckToggle } from '../components/Practice';
 import { RichText } from '../components/RichText';
 import { IconArrowR, IconMute, IconPause, IconPlay, IconX } from '../components/Icons';
 import type { L10n } from '../types';
@@ -192,6 +193,9 @@ function RuleCardView({ card: c, other }: { card: RuleCard; other: 'fr' | 'en' }
             {t('tajwid.colour', { name: l(COLOUR_LABEL[c.colour]) })}
           </li>
         )}
+        <li className="deck-li">
+          <DeckToggle slug={c.slug} title={lr(c.title)} />
+        </li>
       </ul>
 
       <div className="rule-body">

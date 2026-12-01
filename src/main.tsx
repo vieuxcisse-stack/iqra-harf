@@ -1,12 +1,7 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
-import '@fontsource-variable/alegreya/wght.css';
-import '@fontsource/alegreya-sans/latin-400.css';
-import '@fontsource/alegreya-sans/latin-ext-400.css';
-import '@fontsource/alegreya-sans/latin-500.css';
-import '@fontsource/alegreya-sans/latin-ext-500.css';
-import '@fontsource/alegreya-sans/latin-700.css';
-import '@fontsource/alegreya-sans/latin-ext-700.css';
+import '@fontsource-variable/lexend/wght.css';
+import '@fontsource-variable/inter/wght.css';
 import '@fontsource/scheherazade-new/400.css';
 import './styles.css';
 import { I18nProvider } from './i18n';
