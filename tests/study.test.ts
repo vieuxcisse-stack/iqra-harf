@@ -165,7 +165,8 @@ describe('copy and styles', () => {
     for (const f of files) expect(readFileSync(f, 'utf8'), f).not.toContain('—');
   });
 
-  const css = readFileSync('src/styles.css', 'utf8');
+  // Normalise line endings so the block lookups below also work on a Windows (CRLF) checkout.
+  const css = readFileSync('src/styles.css', 'utf8').replace(/\r\n/g, '\n');
   it('closes every block in styles.css (an unclosed rule nests everything after it)', () => {
     const plain = css.replace(/\/\*[\s\S]*?\*\//g, '');
     let depth = 0;
