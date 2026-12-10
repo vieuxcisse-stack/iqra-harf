@@ -1,0 +1,32 @@
+{
+  "schema": "designos.review/1",
+  "id": "review-50b1704f",
+  "recorded": "2026-12-10T00:49:39.688973+00:00",
+  "kind": "agent-self-review",
+  "reviewer": "Claude (pilot thread)",
+  "platform": "web",
+  "run": "20261210-084837-765621-after",
+  "evidence_sha256": "52692b69dc5530a948b075243624b76c6342787d35bbfa25778b4ee31085fad6",
+  "observations": "Hero now shows a warm still life (arched window, desk, blank sheet, reed pen, emerald inkwell) with the live Arabic word on the empty wall; title, Start button and image sit above the fold at 390x844 in FR and EN. No lettering in the generated image. At 768 the single-column image is large (735x550) and pushes The course below the fold; acceptable, could be capped later. Rest of the page unchanged; sticky bars look the same without blur.",
+  "open_findings": [],
+  "screenshots": [
+    {
+      "path": "after-web-0-390.png",
+      "sha256": "b7f945b63390f2b33e26babb4bfec31bac0fb0f92e2e0a568443f5eb218f73d2"
+    },
+    {
+      "path": "after-web-0-768.png",
+      "sha256": "9d323d4ec9454ad15f8b0de215be362e095f8ab866d1471b2d486da7c566fca5"
+    },
+    {
+      "path": "after-web-0-1280.png",
+      "sha256": "2299641d72b25a8adf6f10a2b404d9288734e6eb7e7574e5549f2f3188b69c4d"
+    },
+    {
+      "path": "after-web-0-390-scrolled.png",
+      "sha256": "604886bec784feb020de0225e096bd4c2a100eca865e9cada9b825fb6e33299a"
+    }
+  ],
+  "status": "pass",
+  "limitation": "This is an attributed review record. Hashes detect changed files; they do not authenticate the reviewer or prove the observations."
+}

@@ -1,0 +1,28 @@
+{
+  "schema": "designos.review/1",
+  "id": "review-bd72f2c8",
+  "recorded": "2026-12-10T00:51:34.985137+00:00",
+  "kind": "agent-self-review",
+  "reviewer": "Claude (pilot thread)",
+  "platform": "web",
+  "run": "20261210-085040-460335-verify",
+  "evidence_sha256": "c6145c6c1296b8c558bdc93531d34347286d8e2226154975b0a7e952ea3cad06",
+  "observations": "Same build as the after run plus a .gitattributes change; screenshots checked at 390, 768 and 1280: layered hero with live Arabic word, title and Start button above the fold at 390, no overflow, rest of page unchanged.",
+  "open_findings": [],
+  "screenshots": [
+    {
+      "path": "verify-web-0-390.png",
+      "sha256": "b7f945b63390f2b33e26babb4bfec31bac0fb0f92e2e0a568443f5eb218f73d2"
+    },
+    {
+      "path": "verify-web-0-768.png",
+      "sha256": "9d323d4ec9454ad15f8b0de215be362e095f8ab866d1471b2d486da7c566fca5"
+    },
+    {
+      "path": "verify-web-0-1280.png",
+      "sha256": "2299641d72b25a8adf6f10a2b404d9288734e6eb7e7574e5549f2f3188b69c4d"
+    }
+  ],
+  "status": "pass",
+  "limitation": "This is an attributed review record. Hashes detect changed files; they do not authenticate the reviewer or prove the observations."
+}

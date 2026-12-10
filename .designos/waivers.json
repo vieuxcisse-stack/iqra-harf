@@ -1,0 +1,7 @@
+[
+  {
+    "rule": "ASSET020",
+    "contains": "colour similarity",
+    "reason": "The only reference passed to the image model was the app icon (public/icons/icon-512.png), used for the pointed-arch shape and the emerald and gold palette, not as an identity to match. A colour-histogram comparison between a flat icon and a photograph will always be low. Palette fit is checked separately (ASSET010) and passed. Design OS has no way yet to mark a reference as style-only; reported as an OS finding on 2026-12-10."
+  }
+]

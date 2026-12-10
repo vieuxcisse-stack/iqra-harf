@@ -1,0 +1,25 @@
+{
+  "web": {
+    "urls": [
+      "http://127.0.0.1:4310/",
+      "http://127.0.0.1:4310/lecons"
+    ],
+    "build": "npm run build",
+    "pages": [
+      "index.html"
+    ]
+  },
+  "sources": [
+    "src",
+    "index.html"
+  ],
+  "checkers": [
+    {
+      "id": "unit-tests",
+      "platform": "web",
+      "cmd": "npm test",
+      "parser": "exit-code",
+      "timeout": 600
+    }
+  ]
+}

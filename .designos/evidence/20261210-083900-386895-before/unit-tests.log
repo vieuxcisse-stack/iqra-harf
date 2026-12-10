@@ -1,0 +1,101 @@
+
+> iqra-harf@0.1.0 test
+> vitest run
+
+
+ RUN  v5.1.2 E:/DAVE_PROJECT_INTELLIGENCE_OS/39_IQRA_HARF
+
+ ❯ tests/study.test.ts (25 tests | 2 failed) 686ms
+   ❯ copy and styles (5)
+     × keeps the Share card text readable in dark mode 5ms
+     × keeps the Share card text readable in night mode 1ms
+
+ Test Files  1 failed | 14 passed (15)
+      Tests  2 failed | 514 passed (516)
+   Start at  08:39:12
+   Duration  8.17s (environment 49%, tests 30%, transform 14%, import 6%)
+
+Not implemented: Window's scrollTo() method
+Not implemented: Window's scrollTo() method
+Not implemented: Window's scrollTo() method
+Not implemented: Window's scrollTo() method
+Not implemented: Window's scrollTo() method
+Not implemented: Window's scrollTo() method
+Not implemented: Window's scrollTo() method
+Not implemented: Window's scrollTo() method
+Not implemented: Window's scrollTo() method
+Not implemented: Window's scrollTo() method
+Not implemented: Window's scrollTo() method
+Not implemented: Window's scrollTo() method
+Not implemented: Window's scrollTo() method
+Not implemented: Window's scrollTo() method
+Not implemented: Window's scrollTo() method
+Not implemented: Window's scrollTo() method
+Not implemented: Window's scrollTo() method
+Not implemented: Window's scrollTo() method
+Not implemented: Window's scrollTo() method
+Not implemented: Window's scrollTo() method
+Not implemented: Window's scrollTo() method
+Not implemented: Window's scrollTo() method
+Not implemented: Window's scrollTo() method
+Not implemented: Window's scrollTo() method
+Not implemented: Window's scrollTo() method
+Not implemented: Window's scrollTo() method
+Not implemented: Window's scrollTo() method
+Not implemented: Window's scrollTo() method
+Not implemented: Window's scrollTo() method
+Not implemented: Window's scrollTo() method
+Not implemented: Window's scrollTo() method
+Not implemented: Window's scrollTo() method
+Not implemented: Window's scrollTo() method
+Not implemented: Window's scrollTo() method
+Not implemented: Window's scrollTo() method
+Not implemented: Window's scrollTo() method
+Not implemented: Window's scrollTo() method
+Not implemented: Window's scrollTo() method
+Not implemented: Window's scrollTo() method
+Not implemented: Window's scrollTo() method
+Not implemented: Window's scrollTo() method
+Not implemented: Window's scrollTo() method
+Not implemented: Window's scrollTo() method
+Not implemented: Window's scrollTo() method
+Not implemented: Window's scrollTo() method
+Not implemented: Window's scrollTo() method
+Not implemented: Window's scrollTo() method
+Not implemented: Window's scrollTo() method
+Not implemented: Window's scrollTo() method
+Not implemented: Window's scrollTo() method
+Not implemented: Window's scrollTo() method
+Not implemented: Window's scrollTo() method
+Not implemented: Window's scrollTo() method
+Not implemented: Window's scrollTo() method
+Not implemented: Window's scrollTo() method
+Not implemented: Window's scrollTo() method
+Not implemented: Window's scrollTo() method
+Not implemented: Window's scrollTo() method
+Not implemented: Window's scrollTo() method
+Not implemented: Window's scrollTo() method
+Not implemented: Window's scrollTo() method
+Not implemented: Window's scrollTo() method
+Not implemented: Window's scrollTo() method
+Not implemented: Window's scrollTo() method
+Not implemented: Window's scrollTo() method
+Not implemented: Window's scrollTo() method
+Not implemented: Window's scrollTo() method
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/study.test.ts > copy and styles > keeps the Share card text readable in dark mode
+ FAIL  tests/study.test.ts > copy and styles > keeps the Share card text readable in night mode
+TypeError: Cannot read properties of null (reading '1')
+ ❯ get tests/study.test.ts:195:87
+    193|           ? css.slice(css.indexOf(":root[data-theme='dark'] {\n  --bra…
+    194|           : css.slice(css.indexOf(":root[data-theme='night'] {\n  --br…
+    195|     const get = (name: string) => block.match(new RegExp(`--${name}: (…
+       |                                                                                       ^
+    196|     for (const bg of [get('brand-bg'), get('brand-bg-2')]) {
+    197|       expect(ratio(get('brand-ink'), bg)).toBeGreaterThanOrEqual(7);
+ ❯ tests/study.test.ts:196:23
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

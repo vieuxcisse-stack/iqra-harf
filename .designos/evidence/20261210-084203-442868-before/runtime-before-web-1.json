@@ -1,0 +1,274 @@
+{
+  "mode": "audit",
+  "target": "http://127.0.0.1:4310/lecons",
+  "label": "before-web-1",
+  "widths": {
+    "390": {
+      "failed_requests": [],
+      "overflow": {
+        "viewport": 390,
+        "scrollWidth": 390,
+        "offenders": []
+      },
+      "small_targets": [
+        "a \"Skip to content\" 145x43",
+        "a \"Iqra Harf\" 140x32",
+        "a \"About\" 40x44",
+        "a \"Terms\" 41x44"
+      ],
+      "clipped": [],
+      "weight": {
+        "total": 541334,
+        "images": 0,
+        "largest": [],
+        "layered_stacks": 0
+      },
+      "scroll": {
+        "animated": 23,
+        "moved": [
+          "container topbar-inner",
+          "brand",
+          "svg",
+          "rect",
+          "path",
+          "SPAN",
+          "tools",
+          "icon-btn"
+        ],
+        "overflow_at": null,
+        "frames": 69,
+        "long_frames": 0,
+        "reduced_moved": []
+      }
+    },
+    "768": {
+      "failed_requests": [],
+      "overflow": {
+        "viewport": 768,
+        "scrollWidth": 768,
+        "offenders": []
+      },
+      "clipped": [],
+      "weight": {
+        "total": 555518,
+        "images": 0,
+        "largest": [],
+        "layered_stacks": 0
+      }
+    },
+    "1280": {
+      "failed_requests": [],
+      "overflow": {
+        "viewport": 1280,
+        "scrollWidth": 1280,
+        "offenders": []
+      },
+      "clipped": [],
+      "keyboard": {
+        "interactive": 54,
+        "stops": [
+          {
+            "name": "Skip to content",
+            "visible": true
+          },
+          {
+            "name": "Home",
+            "visible": true
+          },
+          {
+            "name": "Lessons",
+            "visible": true
+          },
+          {
+            "name": "Alphabet",
+            "visible": true
+          },
+          {
+            "name": "Read",
+            "visible": true
+          },
+          {
+            "name": "Tajwīd",
+            "visible": true
+          },
+          {
+            "name": "Progress",
+            "visible": true
+          },
+          {
+            "name": "Passer en français",
+            "visible": true
+          },
+          {
+            "name": "Appearance, System",
+            "visible": true
+          },
+          {
+            "name": "Sign in or continue as a guest",
+            "visible": true
+          },
+          {
+            "name": "1Alif, bāʾ, tāʾ, thāʾ8 minUp nextا ب ت ث",
+            "visible": true
+          },
+          {
+            "name": "2Jīm, ḥāʾ, khāʾ8 minج ح خ",
+            "visible": true
+          },
+          {
+            "name": "3Dāl, dhāl, rāʾ, zāy8 minد ذ ر ز",
+            "visible": true
+          },
+          {
+            "name": "4Sīn, shīn, ṣād, ḍād9 minس ش ص ض",
+            "visible": true
+          },
+          {
+            "name": "5Ṭāʾ, ẓāʾ, ʿayn, ghayn9 minط ظ ع غ",
+            "visible": true
+          },
+          {
+            "name": "6Fāʾ, qāf, kāf, lām8 minف ق ك ل",
+            "visible": true
+          },
+          {
+            "name": "7Mīm, nūn, hāʾ, wāw, yāʾ and the hamza9 ",
+            "visible": true
+          },
+          {
+            "name": "8The four shapes10 minبسم",
+            "visible": true
+          },
+          {
+            "name": "9The six letters that never join forward",
+            "visible": true
+          },
+          {
+            "name": "10Look-alikes and special endings9 minة ",
+            "visible": true
+          },
+          {
+            "name": "11Fatḥa: \"a\"8 minبَ",
+            "visible": true
+          },
+          {
+            "name": "12Kasra: \"i\"8 minبِ",
+            "visible": true
+          },
+          {
+            "name": "13Ḍamma: \"u\"8 minبُ",
+            "visible": true
+          },
+          {
+            "name": "14Your first words from the Qur'an10 min",
+            "visible": true
+          },
+          {
+            "name": "15Sukūn: a letter with no vowel9 minقُلۡ",
+            "visible": true
+          },
+          {
+            "name": "16Tanwīn: \"an, in, un\"9 minأَحَدٌ",
+            "visible": true
+          },
+          {
+            "name": "17Long vowels11 minنَارُ",
+            "visible": true
+          },
+          {
+            "name": "18Shadda: the doubled letter9 minرَبِّ",
+            "visible": true
+          },
+          {
+            "name": "19Hamza, connecting alif and \"al-\"12 min",
+            "visible": true
+          },
+          {
+            "name": "20Special signs of the muṣḥaf10 minۚ ۖ",
+            "visible": true
+          },
+          {
+            "name": "21Tajwīd and points of articulation10 mi",
+            "visible": true
+          },
+          {
+            "name": "22Heavy and light letters12 minق ط",
+            "visible": true
+          },
+          {
+            "name": "23Nūn sākin and tanwīn (1): iẓhār and iq",
+            "visible": true
+          },
+          {
+            "name": "24Nūn sākin and tanwīn (2): idghām12 min",
+            "visible": true
+          },
+          {
+            "name": "25Nūn sākin and tanwīn (3): ikhfāʾ12 min",
+            "visible": true
+          },
+          {
+            "name": "26Mīm sākin10 minمۡ",
+            "visible": true
+          },
+          {
+            "name": "27Ghunna of ن and م with shadda7 minنّ م",
+            "visible": true
+          },
+          {
+            "name": "28Qalqala: the echo9 minقُطۡبُ جَدٍّ",
+            "visible": true
+          },
+          {
+            "name": "29Lengthening (1)12 minمَدّ",
+            "visible": true
+          },
+          {
+            "name": "30Lengthening (2)12 minآ",
+            "visible": true
+          }
+        ],
+        "trapped": null
+      },
+      "weight": {
+        "total": 555518,
+        "images": 0,
+        "largest": [],
+        "layered_stacks": 0
+      },
+      "axe": []
+    }
+  },
+  "findings": [
+    {
+      "rule": "RUN002",
+      "severity": "warning",
+      "message": "4 tap targets under 44x44px at 390px.",
+      "width": 390,
+      "evidence": "a \"Skip to content\" 145x43; a \"Iqra Harf\" 140x32; a \"About\" 40x44; a \"Terms\" 41x44"
+    }
+  ],
+  "screenshots": [
+    {
+      "width": 390,
+      "file": "before-web-1-390.png"
+    },
+    {
+      "width": 390,
+      "scroll": 1266,
+      "file": "before-web-1-390-scrolled.png"
+    },
+    {
+      "width": 768,
+      "file": "before-web-1-768.png"
+    },
+    {
+      "width": 1280,
+      "file": "before-web-1-1280.png"
+    }
+  ],
+  "console_errors": [],
+  "started": "2026-12-10T00:42:25.637Z",
+  "url": "http://127.0.0.1:4310/lecons",
+  "finished": "2026-12-10T00:42:33.849Z"
+}

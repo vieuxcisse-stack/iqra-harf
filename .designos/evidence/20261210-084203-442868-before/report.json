@@ -1,0 +1,240 @@
+{
+  "label": "before",
+  "ran": "2026-12-10T00:42:42+00:00",
+  "app": "E:\\DAVE_PROJECT_INTELLIGENCE_OS\\39_IQRA_HARF",
+  "platforms": [
+    "web"
+  ],
+  "project_platforms": [
+    "web"
+  ],
+  "stack": {
+    "frameworks": [
+      "vite",
+      "react"
+    ],
+    "languages": [
+      "typescript",
+      "javascript"
+    ],
+    "platforms": [
+      "web"
+    ],
+    "package_manager": "npm",
+    "scripts": {
+      "dev": "vite",
+      "build": "npm run audio:manifest && tsc -b && vite build",
+      "preview": "vite preview",
+      "typecheck": "tsc -b",
+      "test": "vitest run",
+      "audio:manifest": "tsx scripts/build-audio-manifest.ts",
+      "quran:extract": "node scripts/extract-quran.mjs",
+      "quran:translations": "node scripts/extract-translations.mjs",
+      "tajwid:palette": "node scripts/tajwid-palette.mjs"
+    },
+    "styling": [
+      "css"
+    ],
+    "entry_points": [
+      "index.html",
+      "design/logo/2026-12-01_logo-concepts_v1.html"
+    ],
+    "email_templates": [],
+    "is_expo": false,
+    "notes": [],
+    "build_command": "npm run build"
+  },
+  "verdict": "FAIL",
+  "verdict_detail": "fail",
+  "errors": 0,
+  "warnings": 3,
+  "raw_errors": 0,
+  "raw_warnings": 3,
+  "clean_pass": false,
+  "info": 1,
+  "waived": 0,
+  "exceptions": 0,
+  "open_gates": [],
+  "failed_gates": [
+    "ai-patterns",
+    "web-runtime"
+  ],
+  "coverage": {
+    "web": false
+  },
+  "revision": {
+    "git": {
+      "commit": "f31bc8eb03f78b1ee0c243b5a2248417771aa7ba",
+      "dirty": true
+    },
+    "tree": {
+      "sha256": "21b0718a3b927e25c656d676de37b859151c31e0783838919b54f46ce4451b95",
+      "files": 591,
+      "truncated": false
+    },
+    "inputs": {
+      "audit.json": "93600fd1c27da616dfb59fee1a2c8f671518cdb55472f05619bb97cbc3a6fa00",
+      "waivers.json": "a5338d955b09046ec0b16f3a9625b7955c763aae07dc722e474e6078745f932f",
+      "tokens.json": "16656eb4a1aa9135670e5fcf3d5692757fea54f6904b26eb14541c44944b7ece",
+      "instructions.md": "7d1755fc6a1e119bf777c728090c3bccc2002f371cfb8d13c18523a331229bb3"
+    }
+  },
+  "environment": {
+    "os": "Windows 11",
+    "machine": "AMD64",
+    "python": "3.13.15",
+    "node": "v24.20.0",
+    "runtime_requested": true
+  },
+  "gates": [
+    {
+      "id": "ai-patterns",
+      "platform": "all",
+      "required": true,
+      "status": "fail",
+      "reason": "81 files scanned",
+      "kind": "automated",
+      "errors": 0,
+      "warnings": 1,
+      "info": 1,
+      "waived": 0
+    },
+    {
+      "id": "web-static",
+      "platform": "web",
+      "required": true,
+      "status": "pass",
+      "reason": "1 pages checked",
+      "kind": "automated",
+      "errors": 0,
+      "warnings": 0,
+      "info": 0,
+      "waived": 0
+    },
+    {
+      "id": "web-build",
+      "platform": "web",
+      "required": true,
+      "status": "pass",
+      "reason": "npm run build",
+      "kind": "automated",
+      "errors": 0,
+      "warnings": 0,
+      "info": 0,
+      "waived": 0
+    },
+    {
+      "id": "web-runtime",
+      "platform": "web",
+      "required": true,
+      "status": "fail",
+      "reason": "2 target(s) loaded in Chromium; 8 screenshots kept",
+      "kind": "runtime",
+      "errors": 0,
+      "warnings": 2,
+      "info": 0,
+      "waived": 0
+    },
+    {
+      "id": "unit-tests",
+      "platform": "web",
+      "required": true,
+      "status": "pass",
+      "reason": "npm test",
+      "kind": "automated",
+      "errors": 0,
+      "warnings": 0,
+      "info": 0,
+      "waived": 0
+    },
+    {
+      "id": "impeccable-detect",
+      "platform": "web",
+      "required": false,
+      "status": "skipped",
+      "reason": "Impeccable CLI not found (optional; set IMPECCABLE_BIN)",
+      "kind": "automated",
+      "errors": 0,
+      "warnings": 0,
+      "info": 0,
+      "waived": 0
+    }
+  ],
+  "generic_score": {
+    "score": 12,
+    "band": "distinct",
+    "rules": [
+      "AIP005",
+      "AIP014"
+    ]
+  },
+  "findings": [
+    {
+      "checker": "ai-patterns",
+      "rule": "AIP005",
+      "severity": "warning",
+      "message": "decorative glass: Frosted glass panels used everywhere are a generator habit.",
+      "file": "src/styles.css",
+      "line": 885,
+      "fix": "Keep blur for one specific effect (a sticky header over imagery); use solid surfaces elsewhere.",
+      "evidence": "5 blurred surfaces",
+      "platform": null,
+      "kind": "automated",
+      "waived": false,
+      "waiver_reason": null
+    },
+    {
+      "checker": "ai-patterns",
+      "rule": "AIP014",
+      "severity": "info",
+      "message": "too many accent hues: Five or more saturated hues means no colour strategy.",
+      "file": "src/styles.css",
+      "line": null,
+      "fix": "One accent, one or two semantic colours, neutrals tinted from the brand hue.",
+      "evidence": "8 distinct saturated hue bands",
+      "platform": null,
+      "kind": "automated",
+      "waived": false,
+      "waiver_reason": null
+    },
+    {
+      "checker": "browser",
+      "rule": "RUN002",
+      "severity": "warning",
+      "message": "4 tap targets under 44x44px at 390px.",
+      "file": "http://127.0.0.1:4310/",
+      "line": null,
+      "fix": null,
+      "evidence": "a \"Skip to content\" 145x43; a \"Iqra Harf\" 140x32; a \"About\" 40x44; a \"Terms\" 41x44",
+      "platform": "web",
+      "kind": "runtime",
+      "waived": false,
+      "waiver_reason": null
+    },
+    {
+      "checker": "browser",
+      "rule": "RUN002",
+      "severity": "warning",
+      "message": "4 tap targets under 44x44px at 390px.",
+      "file": "http://127.0.0.1:4310/lecons",
+      "line": null,
+      "fix": null,
+      "evidence": "a \"Skip to content\" 145x43; a \"Iqra Harf\" 140x32; a \"About\" 40x44; a \"Terms\" 41x44",
+      "platform": "web",
+      "kind": "runtime",
+      "waived": false,
+      "waiver_reason": null
+    }
+  ],
+  "evidence_dir": ".designos/evidence/20261210-084203-442868-before",
+  "screenshots": [
+    "before-web-0-1280.png",
+    "before-web-0-390-scrolled.png",
+    "before-web-0-390.png",
+    "before-web-0-768.png",
+    "before-web-1-1280.png",
+    "before-web-1-390-scrolled.png",
+    "before-web-1-390.png",
+    "before-web-1-768.png"
+  ]
+}

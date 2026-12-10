@@ -1,0 +1,200 @@
+{
+  "schema": "designos.project/1",
+  "id": "prj-f6c3ff38",
+  "name": "Iqra Harf",
+  "mode": "improve",
+  "surface_mode": "persuade",
+  "platforms": [
+    "web"
+  ],
+  "stack": {
+    "frameworks": [
+      "vite",
+      "react"
+    ],
+    "languages": [
+      "typescript",
+      "javascript"
+    ],
+    "platforms": [
+      "web"
+    ],
+    "package_manager": "npm",
+    "scripts": {
+      "dev": "vite",
+      "build": "npm run audio:manifest && tsc -b && vite build",
+      "preview": "vite preview",
+      "typecheck": "tsc -b",
+      "test": "vitest run",
+      "audio:manifest": "tsx scripts/build-audio-manifest.ts",
+      "quran:extract": "node scripts/extract-quran.mjs",
+      "quran:translations": "node scripts/extract-translations.mjs",
+      "tajwid:palette": "node scripts/tajwid-palette.mjs"
+    },
+    "styling": [
+      "css"
+    ],
+    "entry_points": [
+      "index.html",
+      "design/logo/2026-12-01_logo-concepts_v1.html"
+    ],
+    "email_templates": [],
+    "is_expo": false,
+    "notes": [],
+    "build_command": "npm run build"
+  },
+  "brief": {
+    "product": "Iqra Harf: a free web app (PWA) that teaches adults and young people to read the Qur'an letter by letter, with tajwid, in French and English",
+    "audience": "French and English readers who cannot read Arabic yet, mostly on phones, in short sessions at home, often without a teacher",
+    "goal": "A first-time visitor understands what Iqra Harf is within one screen and starts the first lesson",
+    "tone": "Warm, calm, respectful of the Qur'anic text, plain and human; no hype",
+    "language": "fr,en",
+    "sample_copy": {
+      "heading": "Read the Qur'an, one letter at a time.",
+      "body": "Short lessons from the alphabet to the rules of tajwid, with exercises and the voices of qualified reciters. Free, no ads, no account required."
+    }
+  },
+  "journeys": [
+    {
+      "id": "jrn-4111076d",
+      "name": "First visit to first lesson",
+      "steps": [
+        "Home hero",
+        "Start the first lesson",
+        "Lesson 1"
+      ],
+      "platforms": [
+        "web"
+      ]
+    },
+    {
+      "id": "jrn-4461288d",
+      "name": "Browse the course",
+      "steps": [
+        "Home",
+        "See all lessons",
+        "Lessons list"
+      ],
+      "platforms": [
+        "web"
+      ]
+    }
+  ],
+  "constraints": [
+    "Keep the stack: Vite, React 19, TypeScript, plain CSS, no CSS framework",
+    "Keep the brand: emerald #0F5E57, gold leaf, Lexend/Inter/Scheherazade New, logo concept C",
+    "Qur'anic text is verbatim, legible and never decorative; no generated image may contain Arabic letters or a fake mushaf page",
+    "Bilingual FR (default) and EN with equal quality; no em-dashes in copy",
+    "Light on cheap phones and offline-friendly: any hero image ships as WebP with a size for phones"
+  ],
+  "acceptance": [
+    {
+      "id": "AC01",
+      "text": "Web audit at 390, 768 and 1280 passes with 0 errors and 0 warnings",
+      "check": "audit",
+      "platform": null,
+      "status": "met",
+      "evidence": "verify run 20261210-085040-460335-verify (0 errors, 0 warnings; runtime 390/768/1280 in Chromium) plus the runtime checks recorded earlier"
+    },
+    {
+      "id": "AC02",
+      "text": "Home hero shows the image, title and Start button above the fold at 390x844 in FR and EN",
+      "check": "runtime",
+      "platform": null,
+      "status": "met",
+      "evidence": "verify run 20261210-085040-460335-verify (0 errors, 0 warnings; runtime 390/768/1280 in Chromium) plus the runtime checks recorded earlier"
+    },
+    {
+      "id": "AC03",
+      "text": "Hero motion stops under prefers-reduced-motion and the page has no sideways scroll at 390",
+      "check": "runtime",
+      "platform": null,
+      "status": "met",
+      "evidence": "verify run 20261210-085040-460335-verify (0 errors, 0 warnings; runtime 390/768/1280 in Chromium) plus the runtime checks recorded earlier"
+    },
+    {
+      "id": "AC04",
+      "text": "npm test and npm run build pass",
+      "check": "audit",
+      "platform": null,
+      "status": "met",
+      "evidence": "verify run 20261210-085040-460335-verify (0 errors, 0 warnings; runtime 390/768/1280 in Chromium) plus the runtime checks recorded earlier"
+    }
+  ],
+  "assets": [
+    {
+      "path": "DESIGN.md",
+      "kind": "document"
+    },
+    {
+      "path": "index.html",
+      "kind": "markup"
+    },
+    {
+      "path": "PRODUCT.md",
+      "kind": "document"
+    },
+    {
+      "path": "README.md",
+      "kind": "document"
+    },
+    {
+      "path": "design/logo/2026-12-01_logo-concepts_v1.html",
+      "kind": "markup"
+    },
+    {
+      "path": "docs/AUDIO.md",
+      "kind": "document"
+    },
+    {
+      "path": "docs/CONTENT.md",
+      "kind": "document"
+    },
+    {
+      "path": "docs/DEPLOY.md",
+      "kind": "document"
+    },
+    {
+      "path": "docs/LICENSES.md",
+      "kind": "document"
+    },
+    {
+      "path": "public/favicon.svg",
+      "kind": "vector"
+    },
+    {
+      "path": "public/logo-mark.svg",
+      "kind": "vector"
+    },
+    {
+      "path": "public/icons/apple-touch-icon.png",
+      "kind": "screenshot"
+    },
+    {
+      "path": "public/icons/icon-192.png",
+      "kind": "screenshot"
+    },
+    {
+      "path": "public/icons/icon-512.png",
+      "kind": "screenshot"
+    },
+    {
+      "path": "public/icons/icon-maskable-512.png",
+      "kind": "screenshot"
+    },
+    {
+      "path": "scripts/data/translations/README.md",
+      "kind": "document"
+    }
+  ],
+  "navigation": {
+    "model": "",
+    "items": [],
+    "platform_differences": {}
+  },
+  "components": {},
+  "stage": "verify",
+  "created": "2026-12-10T00:38:01+00:00",
+  "updated": "2026-12-10T00:51:35+00:00",
+  "designos_version": "1.7.0"
+}

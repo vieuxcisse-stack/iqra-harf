@@ -1,0 +1,12 @@
+{
+  "mode": "audit",
+  "target": "http://127.0.0.1:4310/",
+  "label": "verify-web-0",
+  "widths": {},
+  "findings": [],
+  "screenshots": [],
+  "console_errors": [],
+  "started": "2026-12-10T00:49:52.584Z",
+  "unavailable": "Playwright is not installed. Run `npm i -D playwright && npx playwright install chromium` in the app or set DESIGNOS_PLAYWRIGHT.",
+  "finished": "2026-12-10T00:49:52.587Z"
+}

@@ -1,0 +1,38 @@
+{
+  "schema": "designos.evidence/2",
+  "run": "20261210-084942-375684-verify",
+  "revision": {
+    "git": {
+      "commit": "234aadd48ce7bc5bd4decfeaaa1621f54c8f237b",
+      "dirty": false
+    },
+    "tree": {
+      "sha256": "fb86e421c2c114a46333a0c24e566b3b003b12192c7213280a626bd0144b05f3",
+      "files": 597,
+      "truncated": false
+    },
+    "inputs": {
+      "audit.json": "93600fd1c27da616dfb59fee1a2c8f671518cdb55472f05619bb97cbc3a6fa00",
+      "waivers.json": "49ec435a49f154dda251e0b7428d94cd22b7bde985c99de45079b9bbcb4b8756",
+      "tokens.json": "16656eb4a1aa9135670e5fcf3d5692757fea54f6904b26eb14541c44944b7ece",
+      "instructions.md": "7d1755fc6a1e119bf777c728090c3bccc2002f371cfb8d13c18523a331229bb3",
+      "assets/manifest.json": "9c79787c1574b6a4d8e107c90569cdb23778f9d0d089f98df6b1cbedd5ae023b"
+    }
+  },
+  "environment": {
+    "os": "Windows 11",
+    "machine": "AMD64",
+    "python": "3.13.15",
+    "node": "v24.20.0",
+    "runtime_requested": true
+  },
+  "artefacts": {
+    "assets-report.json": "989853d31f575252a915b6b3739782aba51f2837d9d17960eae169a1056c052b",
+    "build.log": "48fbf1425b5dc34967433dd63941d27ba8c26ed945a7dd4cd08f7e564321fdb2",
+    "report.json": "614c5348477a9c7d5d09b84784ecf15eeeb1393d5ddcb90c961edcfdc16ab068",
+    "report.md": "6b9506327fb8e3039537208e6d7398135d99ba1069dec1f3f4483450b897c1d1",
+    "runtime-verify-web-0.json": "805f4bb686607d2df024a6dbe39caf2d29ba70aae96c90af7fd1975cfacf783c",
+    "unit-tests.log": "48c64f03570d879ca6d642815ec9d439cc26d65cabdbf956adb7087693a3aaf6",
+    "verify-web-0.config.json": "9a24f0a44f20b7fc1ca52b278e1c4ba64b9951759bd096e701a853cc65f363da"
+  }
+}

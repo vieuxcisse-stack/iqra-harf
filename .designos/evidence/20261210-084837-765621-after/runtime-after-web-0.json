@@ -1,0 +1,240 @@
+{
+  "mode": "audit",
+  "target": "http://127.0.0.1:4310/",
+  "label": "after-web-0",
+  "widths": {
+    "390": {
+      "failed_requests": [],
+      "overflow": {
+        "viewport": 390,
+        "scrollWidth": 390,
+        "offenders": []
+      },
+      "small_targets": [],
+      "clipped": [],
+      "weight": {
+        "total": 576785,
+        "images": 35070,
+        "largest": [
+          {
+            "url": "hero/layer-1-800.webp",
+            "bytes": 17468
+          },
+          {
+            "url": "hero/layer-0-800.webp",
+            "bytes": 9668
+          },
+          {
+            "url": "hero/layer-2-800.webp",
+            "bytes": 7934
+          }
+        ],
+        "layered_stacks": 1
+      },
+      "scroll": {
+        "animated": 21,
+        "moved": [
+          "container topbar-inner",
+          "brand",
+          "svg",
+          "rect",
+          "path",
+          "SPAN",
+          "tools",
+          "icon-btn"
+        ],
+        "overflow_at": null,
+        "frames": 45,
+        "long_frames": 0,
+        "reduced_moved": []
+      }
+    },
+    "768": {
+      "failed_requests": [],
+      "overflow": {
+        "viewport": 768,
+        "scrollWidth": 768,
+        "offenders": []
+      },
+      "clipped": [],
+      "weight": {
+        "total": 576785,
+        "images": 35070,
+        "largest": [
+          {
+            "url": "hero/layer-1-800.webp",
+            "bytes": 17468
+          },
+          {
+            "url": "hero/layer-0-800.webp",
+            "bytes": 9668
+          },
+          {
+            "url": "hero/layer-2-800.webp",
+            "bytes": 7934
+          }
+        ],
+        "layered_stacks": 1
+      }
+    },
+    "1280": {
+      "failed_requests": [],
+      "overflow": {
+        "viewport": 1280,
+        "scrollWidth": 1280,
+        "offenders": []
+      },
+      "clipped": [],
+      "keyboard": {
+        "interactive": 30,
+        "stops": [
+          {
+            "name": "Skip to content",
+            "visible": true
+          },
+          {
+            "name": "Home",
+            "visible": true
+          },
+          {
+            "name": "Lessons",
+            "visible": true
+          },
+          {
+            "name": "Alphabet",
+            "visible": true
+          },
+          {
+            "name": "Read",
+            "visible": true
+          },
+          {
+            "name": "Tajwīd",
+            "visible": true
+          },
+          {
+            "name": "Progress",
+            "visible": true
+          },
+          {
+            "name": "Passer en français",
+            "visible": true
+          },
+          {
+            "name": "Appearance, System",
+            "visible": true
+          },
+          {
+            "name": "Sign in or continue as a guest",
+            "visible": true
+          },
+          {
+            "name": "Start the first lesson",
+            "visible": true
+          },
+          {
+            "name": "See all lessons",
+            "visible": true
+          },
+          {
+            "name": "1The letters7 lessonsRecognise and prono",
+            "visible": true
+          },
+          {
+            "name": "2Joined writing3 lessonsRecognise letter",
+            "visible": true
+          },
+          {
+            "name": "3Short vowels4 lessonsFatḥa, kasra and ḍ",
+            "visible": true
+          },
+          {
+            "name": "4Reading the muṣḥaf6 lessonsSukūn, tanwī",
+            "visible": true
+          },
+          {
+            "name": "5Tajwīd11 lessonsThe rules that beautify",
+            "visible": true
+          },
+          {
+            "name": "6Reading surahs4 lessonsPutting it all t",
+            "visible": true
+          },
+          {
+            "name": "INPUT",
+            "visible": true
+          },
+          {
+            "name": "WhatsApp",
+            "visible": true
+          },
+          {
+            "name": "Copy link",
+            "visible": true
+          },
+          {
+            "name": "About",
+            "visible": true
+          },
+          {
+            "name": "Support",
+            "visible": true
+          },
+          {
+            "name": "Terms",
+            "visible": true
+          },
+          {
+            "name": "www.ksmdigitalsystems.com",
+            "visible": true
+          }
+        ],
+        "trapped": null
+      },
+      "weight": {
+        "total": 576785,
+        "images": 35070,
+        "largest": [
+          {
+            "url": "hero/layer-1-800.webp",
+            "bytes": 17468
+          },
+          {
+            "url": "hero/layer-0-800.webp",
+            "bytes": 9668
+          },
+          {
+            "url": "hero/layer-2-800.webp",
+            "bytes": 7934
+          }
+        ],
+        "layered_stacks": 1
+      },
+      "axe": []
+    }
+  },
+  "findings": [],
+  "screenshots": [
+    {
+      "width": 390,
+      "file": "after-web-0-390.png"
+    },
+    {
+      "width": 390,
+      "scroll": 1266,
+      "file": "after-web-0-390-scrolled.png"
+    },
+    {
+      "width": 768,
+      "file": "after-web-0-768.png"
+    },
+    {
+      "width": 1280,
+      "file": "after-web-0-1280.png"
+    }
+  ],
+  "console_errors": [],
+  "started": "2026-12-10T00:48:47.571Z",
+  "url": "http://127.0.0.1:4310/",
+  "finished": "2026-12-10T00:48:54.619Z"
+}

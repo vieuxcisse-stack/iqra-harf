@@ -1,0 +1,110 @@
+{
+  "assets": [
+    {
+      "id": "ast-689050fc",
+      "name": "home-hero",
+      "kind": "image",
+      "provider": "gemini",
+      "model": "gemini-nano-banana-3",
+      "checks": {
+        "palette": {
+          "coloured_share": 0.451,
+          "off_palette_share": 0.178,
+          "off_colours": [
+            "#b09070",
+            "#b09050",
+            "#d0b070",
+            "#d09070"
+          ]
+        },
+        "reference_similarity": {
+          "public/icons/icon-512.png": 0.052
+        },
+        "bytes": 64822,
+        "measured": "web copies",
+        "set_similarity": 0.957
+      }
+    },
+    {
+      "id": "ast-cc895186",
+      "name": "home-hero-layers",
+      "kind": "layers",
+      "provider": "gemini",
+      "model": "gemini-nano-banana-3",
+      "checks": {
+        "palette": {
+          "coloured_share": 0.485,
+          "off_palette_share": 0.177,
+          "off_colours": [
+            "#b09070",
+            "#d0b070",
+            "#b09050",
+            "#d09070"
+          ]
+        },
+        "reference_similarity": {
+          "public/icons/icon-512.png": 0.051
+        },
+        "layers": {
+          "count": 3,
+          "asked": 3,
+          "sizes": [
+            "2336x1752"
+          ],
+          "background_transparent_share": 0.0,
+          "recompose_difference": 1.6,
+          "brightness_shift": 0.4
+        },
+        "bytes": 103624,
+        "measured": "web copies",
+        "set_similarity": 0.957
+      }
+    }
+  ],
+  "palette": [
+    {
+      "token": "color.bg",
+      "hex": "#fafaf7"
+    },
+    {
+      "token": "color.surface",
+      "hex": "#ffffff"
+    },
+    {
+      "token": "color.ink",
+      "hex": "#1b1b18"
+    },
+    {
+      "token": "color.muted",
+      "hex": "#5c5c55"
+    },
+    {
+      "token": "color.line",
+      "hex": "#e4e2da"
+    },
+    {
+      "token": "color.accent",
+      "hex": "#1f5c4a"
+    },
+    {
+      "token": "color.accent-ink",
+      "hex": "#ffffff"
+    },
+    {
+      "token": "color.danger",
+      "hex": "#b3261e"
+    },
+    {
+      "token": "color.success",
+      "hex": "#1e6b3a"
+    }
+  ],
+  "thresholds": {
+    "palette_drift": 0.35,
+    "delta_e": 28,
+    "reference_min": 0.35,
+    "set_min": 0.35,
+    "recompose_max": 18
+  },
+  "review_packet": "packets/assets-identity-review.md"
+}

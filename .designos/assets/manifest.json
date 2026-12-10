@@ -1,0 +1,170 @@
+[
+  {
+    "id": "ast-689050fc",
+    "name": "home-hero",
+    "kind": "image",
+    "set": "iqra-hero",
+    "use": "Home hero",
+    "prompt": "Warm, bright still life photograph for the home page of a Qur'an reading course. A tall pointed-arch window (like the arch in the reference icon) lets soft golden dawn light into a calm room with warm cream plaster walls. In front of the window, a simple wooden writing desk. On the desk: one blank cream sheet of paper lying flat, a traditional bamboo reed pen (qalam) resting diagonally across the sheet, and a small round inkwell in deep emerald green glass. Gentle sun rays, light dust in the air, shallow depth of field. Palette: warm cream #FBF8F1, honey and gold-leaf #D9AE5B, deep emerald #0F5E57 as an accent only. Leave the upper-left third calm and uncluttered. Absolutely no text, no letters, no Arabic script, no calligraphy, no writing on the paper, no books, no people, no logos.",
+    "provider": "gemini",
+    "model": "gemini-nano-banana-3",
+    "aspect": "4:3",
+    "size": "2K",
+    "transparent": false,
+    "references": [
+      {
+        "path": "public/icons/icon-512.png",
+        "sha256": "42ca88faef5ced66fe68dd8a036dacd2f705c62278e9d64aa90df1898844fde7"
+      }
+    ],
+    "files": [
+      {
+        "path": "assets/ast-689050fc/image.png",
+        "sha256": "cd7fd6f50885e5ac011018bd614c56d67ca4776698641aa6a50a35f6630a16be",
+        "bytes": 6044035,
+        "width": 2336,
+        "height": 1752,
+        "mime": "image/png"
+      }
+    ],
+    "usage": {
+      "calls": 1,
+      "input_tokens": 2626,
+      "output_tokens": 5027,
+      "total_tokens": 6340
+    },
+    "created": "2026-12-10T00:44:38+00:00",
+    "decision": "dec-0cacd3ec",
+    "web": [
+      {
+        "path": "assets/ast-689050fc/web/image-1600.webp",
+        "of": "assets/ast-689050fc/image.png",
+        "width": 1600,
+        "height": 1200,
+        "bytes": 64822,
+        "sha256": "ac95c5627863a031fb788404c7e69b2dda812ddd4f03b675251472ca5118c94f"
+      },
+      {
+        "path": "assets/ast-689050fc/web/image-800.webp",
+        "of": "assets/ast-689050fc/image.png",
+        "width": 800,
+        "height": 600,
+        "bytes": 21310,
+        "sha256": "6e326a4b7e086f07423efe53d778da434913197c9e2627375fa9d72278c786f1"
+      }
+    ]
+  },
+  {
+    "id": "ast-cc895186",
+    "name": "home-hero-layers",
+    "kind": "layers",
+    "set": "iqra-hero",
+    "use": "Home hero parallax",
+    "source": {
+      "asset": "ast-689050fc",
+      "path": "assets/ast-689050fc/image.png",
+      "sha256": "cd7fd6f50885e5ac011018bd614c56d67ca4776698641aa6a50a35f6630a16be"
+    },
+    "layers": [
+      "cream wall and pointed-arch window with dawn light",
+      "wooden desk with the blank sheet of paper",
+      "reed pen and emerald inkwell"
+    ],
+    "prompt": "",
+    "provider": "gemini",
+    "model": "gemini-nano-banana-3",
+    "references": [
+      {
+        "path": "public/icons/icon-512.png",
+        "sha256": "42ca88faef5ced66fe68dd8a036dacd2f705c62278e9d64aa90df1898844fde7"
+      }
+    ],
+    "files": [
+      {
+        "path": "assets/ast-cc895186/layer-0.png",
+        "sha256": "093139ef571a47e153c4ec9906ceff2cbd6544af736f993f92e995bcf69f24ba",
+        "bytes": 5553098,
+        "width": 2336,
+        "height": 1752,
+        "mime": "image/png",
+        "layer": "cream wall and pointed-arch window with dawn light"
+      },
+      {
+        "path": "assets/ast-cc895186/layer-1.png",
+        "sha256": "dc105083d513641bf48176260aa7137570e685811f88a631537ab3663f04a25f",
+        "bytes": 5366143,
+        "width": 2336,
+        "height": 1752,
+        "mime": "image/png",
+        "layer": "wooden desk with the blank sheet of paper"
+      },
+      {
+        "path": "assets/ast-cc895186/layer-2.png",
+        "sha256": "bce9acf4025aa7d6c44a309ba0c10fd04f706488afa222968554167f89e79c4f",
+        "bytes": 4176666,
+        "width": 2336,
+        "height": 1752,
+        "mime": "image/png",
+        "layer": "reed pen and emerald inkwell"
+      }
+    ],
+    "usage": {
+      "calls": 1,
+      "input_tokens": 2492,
+      "output_tokens": 8926,
+      "total_tokens": 10172
+    },
+    "created": "2026-12-10T00:45:52+00:00",
+    "decision": "dec-84946763",
+    "web": [
+      {
+        "path": "assets/ast-cc895186/web/layer-0-1600.webp",
+        "of": "assets/ast-cc895186/layer-0.png",
+        "width": 1600,
+        "height": 1200,
+        "bytes": 33844,
+        "sha256": "d926e2033e47486f1705bc24470b6da6a8ea7c5cce18e47361cb5b09d031933f"
+      },
+      {
+        "path": "assets/ast-cc895186/web/layer-0-800.webp",
+        "of": "assets/ast-cc895186/layer-0.png",
+        "width": 800,
+        "height": 600,
+        "bytes": 9368,
+        "sha256": "4658e9e1848b42600de155b60034a8049178b54ddd00b43b1a8ae89c8ad94dae"
+      },
+      {
+        "path": "assets/ast-cc895186/web/layer-1-1600.webp",
+        "of": "assets/ast-cc895186/layer-1.png",
+        "width": 1600,
+        "height": 1200,
+        "bytes": 50762,
+        "sha256": "c4c6ebf32f598aacc6f18519701a6a73c8a87fdb13fd617575200bc11fa4162c"
+      },
+      {
+        "path": "assets/ast-cc895186/web/layer-1-800.webp",
+        "of": "assets/ast-cc895186/layer-1.png",
+        "width": 800,
+        "height": 600,
+        "bytes": 17168,
+        "sha256": "3f5ef141d01993a456def02467e3bc18d28b56e78d58286d97cacd1029347ddf"
+      },
+      {
+        "path": "assets/ast-cc895186/web/layer-2-1600.webp",
+        "of": "assets/ast-cc895186/layer-2.png",
+        "width": 1600,
+        "height": 1200,
+        "bytes": 19018,
+        "sha256": "5d7264a4e49ca41a6f7eb827fc547a2ee7972ed73d67cc99b7ba33a3b0862281"
+      },
+      {
+        "path": "assets/ast-cc895186/web/layer-2-800.webp",
+        "of": "assets/ast-cc895186/layer-2.png",
+        "width": 800,
+        "height": 600,
+        "bytes": 7634,
+        "sha256": "fae992d36c9d3b710325f06499e19ed57a27bfe000b595671ac855065379096c"
+      }
+    ]
+  }
+]

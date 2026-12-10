@@ -1,0 +1,48 @@
+
+> iqra-harf@0.1.0 build
+> npm run audio:manifest && tsc -b && vite build
+
+
+> iqra-harf@0.1.0 audio:manifest
+> tsx scripts/build-audio-manifest.ts
+
+Audio manifest: 381 clips (218 contracted reciter, 163 King Fahd Complex).
+[36mvite v8.4.0 [32mbuilding client environment for production...[36m[39m
+transforming...
+✓ 148 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/manifest.webmanifest                                        0.53 kB
+dist/index.html                                                  1.11 kB │ gzip:   0.54 kB
+dist/assets/inter-vietnamese-wght-normal-CBcvBZtf.woff2         10.25 kB
+dist/assets/inter-greek-ext-wght-normal-DlzME5K_.woff2          11.23 kB
+dist/assets/lexend-vietnamese-wght-normal-RvljkFvg.woff2        13.84 kB
+dist/assets/scheherazade-new-latin-400-normal-X_aqx3In.woff2    13.88 kB
+dist/assets/scheherazade-new-latin-400-normal-DSpaYQ48.woff     17.01 kB
+dist/assets/inter-cyrillic-wght-normal-DqGufNeO.woff2           18.74 kB
+dist/assets/inter-greek-wght-normal-CkhJZR-_.woff2              18.99 kB
+dist/assets/inter-cyrillic-ext-wght-normal-BOeWTOD4.woff2       25.96 kB
+dist/assets/lexend-latin-ext-wght-normal-B6JQhE1e.woff2         34.47 kB
+dist/assets/lexend-latin-wght-normal-ci0D1wrL.woff2             39.68 kB
+dist/assets/inter-latin-wght-normal-Dx4kXJAl.woff2              48.25 kB
+dist/assets/scheherazade-new-arabic-400-normal-BQFftFrr.woff2   79.36 kB
+dist/assets/inter-latin-ext-wght-normal-DO1Apj_S.woff2          85.06 kB
+dist/assets/scheherazade-new-arabic-400-normal-BusZfw6j.woff    99.98 kB
+dist/assets/index-C8BCABEs.css                                  99.01 kB │ gzip:  24.60 kB
+dist/assets/workbox-window.prod.es5-Bd17z0YL.js                  5.65 kB │ gzip:   2.20 kB
+dist/assets/dist-DqyxzLnt.js                                   217.50 kB │ gzip:  56.22 kB
+dist/assets/index-BXOpHEy-.js                                  684.09 kB │ gzip: 211.77 kB
+
+[32m✓ built in 653ms[39m
+
+PWA v2.0.0
+mode      generateSW
+precache  29 entries (1432.76 KiB)
+files generated
+  dist/sw.js
+  dist/workbox-817324bc.js
+[33m[plugin builtin:vite-reporter] 
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.[39m

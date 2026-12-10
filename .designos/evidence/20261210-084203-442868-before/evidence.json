@@ -1,0 +1,46 @@
+{
+  "schema": "designos.evidence/2",
+  "run": "20261210-084203-442868-before",
+  "revision": {
+    "git": {
+      "commit": "f31bc8eb03f78b1ee0c243b5a2248417771aa7ba",
+      "dirty": true
+    },
+    "tree": {
+      "sha256": "21b0718a3b927e25c656d676de37b859151c31e0783838919b54f46ce4451b95",
+      "files": 591,
+      "truncated": false
+    },
+    "inputs": {
+      "audit.json": "93600fd1c27da616dfb59fee1a2c8f671518cdb55472f05619bb97cbc3a6fa00",
+      "waivers.json": "a5338d955b09046ec0b16f3a9625b7955c763aae07dc722e474e6078745f932f",
+      "tokens.json": "16656eb4a1aa9135670e5fcf3d5692757fea54f6904b26eb14541c44944b7ece",
+      "instructions.md": "7d1755fc6a1e119bf777c728090c3bccc2002f371cfb8d13c18523a331229bb3"
+    }
+  },
+  "environment": {
+    "os": "Windows 11",
+    "machine": "AMD64",
+    "python": "3.13.15",
+    "node": "v24.20.0",
+    "runtime_requested": true
+  },
+  "artefacts": {
+    "before-web-0-1280.png": "5526e6057a0c9372a74d0e110d72c9f2dd0978d2b398f5a94124327a88bad711",
+    "before-web-0-390-scrolled.png": "f29f9167b1cccb7bd1f9abab4fccfbcf4e7c7ae9ae6f0d848090fc6ae15a102b",
+    "before-web-0-390.png": "8125d7558276acb3d3ca05059514b909a6377d2e4e73eefb9324c528ff7aee3c",
+    "before-web-0-768.png": "fd7db2603ad4642505389b68e6a1de574b08d0e4ef1ecb1fb11660b4aca789c7",
+    "before-web-0.config.json": "9259bcfdda5586de80066689613d1b944355fdaf15c21fd30319757bab9210dc",
+    "before-web-1-1280.png": "c959693a8a7be585873b8fd9820714bdead9c2f79b6e9242ec5628a2b8f7d068",
+    "before-web-1-390-scrolled.png": "13e3f104353cb67c93e968e1801b6f1e4e11b658e67d015f6bd9e8efdff0a83b",
+    "before-web-1-390.png": "e9172b456ef4b6fa1474e84373e08649057ae685c4e350b4282f80401b4853b9",
+    "before-web-1-768.png": "6a1cb5056aa203e5bf8ccbc94a777fddcd4d8c617a4bcf7fb7c09fa7ee0741da",
+    "before-web-1.config.json": "80e183cb23fee894714f7b5655b45998142bd02b42abaa6a7552e063840aa705",
+    "build.log": "5dbd0d85d0fc89ac07897e67d55862cbce9c0c2ee0f93ef10c9bcee0d8ee4d67",
+    "report.json": "9a7a4aa06c4d4f9908c865e115af46039d42b52f1e12304ecceb70860f7ab32f",
+    "report.md": "ecc0e55b8f6e126a9fd92a8081d72721e5a36d7dc63accfb3ee0242ba3b91f27",
+    "runtime-before-web-0.json": "31e29e36cc8e6b21f87de603b41f29cacd8de32867b74d572aa0e27cc6ae803c",
+    "runtime-before-web-1.json": "71a1cb2f8b505f83d1a5717fe7c72dd4359f657a5b05496511b07f25f91974b9",
+    "unit-tests.log": "c52e9bde94d3404e27753d8645ba800f04989d4bad16726bc1b4d3568f8b5acf"
+  }
+}

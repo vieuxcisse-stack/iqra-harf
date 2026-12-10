@@ -1,0 +1,255 @@
+{
+  "label": "after",
+  "ran": "2026-12-10T00:49:21+00:00",
+  "app": "E:\\DAVE_PROJECT_INTELLIGENCE_OS\\39_IQRA_HARF",
+  "platforms": [
+    "web"
+  ],
+  "project_platforms": [
+    "web"
+  ],
+  "stack": {
+    "frameworks": [
+      "vite",
+      "react"
+    ],
+    "languages": [
+      "typescript",
+      "javascript"
+    ],
+    "platforms": [
+      "web"
+    ],
+    "package_manager": "npm",
+    "scripts": {
+      "dev": "vite",
+      "build": "npm run audio:manifest && tsc -b && vite build",
+      "preview": "vite preview",
+      "typecheck": "tsc -b",
+      "test": "vitest run",
+      "audio:manifest": "tsx scripts/build-audio-manifest.ts",
+      "quran:extract": "node scripts/extract-quran.mjs",
+      "quran:translations": "node scripts/extract-translations.mjs",
+      "tajwid:palette": "node scripts/tajwid-palette.mjs"
+    },
+    "styling": [
+      "css"
+    ],
+    "entry_points": [
+      "index.html",
+      "design/logo/2026-12-01_logo-concepts_v1.html"
+    ],
+    "email_templates": [],
+    "is_expo": false,
+    "notes": [],
+    "build_command": "npm run build"
+  },
+  "verdict": "EXCEPTIONS",
+  "verdict_detail": "exceptions remain",
+  "errors": 0,
+  "warnings": 0,
+  "raw_errors": 0,
+  "raw_warnings": 2,
+  "clean_pass": false,
+  "info": 2,
+  "waived": 2,
+  "exceptions": 2,
+  "open_gates": [],
+  "failed_gates": [],
+  "coverage": {
+    "web": true
+  },
+  "revision": {
+    "git": {
+      "commit": "234aadd48ce7bc5bd4decfeaaa1621f54c8f237b",
+      "dirty": false
+    },
+    "tree": {
+      "sha256": "fb86e421c2c114a46333a0c24e566b3b003b12192c7213280a626bd0144b05f3",
+      "files": 597,
+      "truncated": false
+    },
+    "inputs": {
+      "audit.json": "93600fd1c27da616dfb59fee1a2c8f671518cdb55472f05619bb97cbc3a6fa00",
+      "waivers.json": "49ec435a49f154dda251e0b7428d94cd22b7bde985c99de45079b9bbcb4b8756",
+      "tokens.json": "16656eb4a1aa9135670e5fcf3d5692757fea54f6904b26eb14541c44944b7ece",
+      "instructions.md": "7d1755fc6a1e119bf777c728090c3bccc2002f371cfb8d13c18523a331229bb3",
+      "assets/manifest.json": "9c79787c1574b6a4d8e107c90569cdb23778f9d0d089f98df6b1cbedd5ae023b"
+    }
+  },
+  "environment": {
+    "os": "Windows 11",
+    "machine": "AMD64",
+    "python": "3.13.15",
+    "node": "v24.20.0",
+    "runtime_requested": true
+  },
+  "gates": [
+    {
+      "id": "ai-patterns",
+      "platform": "all",
+      "required": true,
+      "status": "pass",
+      "reason": "81 files scanned",
+      "kind": "automated",
+      "errors": 0,
+      "warnings": 0,
+      "info": 1,
+      "waived": 0
+    },
+    {
+      "id": "web-static",
+      "platform": "web",
+      "required": true,
+      "status": "pass",
+      "reason": "1 pages checked",
+      "kind": "automated",
+      "errors": 0,
+      "warnings": 0,
+      "info": 0,
+      "waived": 0
+    },
+    {
+      "id": "web-build",
+      "platform": "web",
+      "required": true,
+      "status": "pass",
+      "reason": "npm run build",
+      "kind": "automated",
+      "errors": 0,
+      "warnings": 0,
+      "info": 0,
+      "waived": 0
+    },
+    {
+      "id": "web-runtime",
+      "platform": "web",
+      "required": true,
+      "status": "pass",
+      "reason": "2 target(s) loaded in Chromium; 8 screenshots kept",
+      "kind": "runtime",
+      "errors": 0,
+      "warnings": 0,
+      "info": 0,
+      "waived": 0
+    },
+    {
+      "id": "assets",
+      "platform": "web",
+      "required": true,
+      "status": "pass",
+      "reason": "2 generated assets checked; see assets-report.json",
+      "kind": "automated",
+      "errors": 0,
+      "warnings": 0,
+      "info": 1,
+      "waived": 2
+    },
+    {
+      "id": "unit-tests",
+      "platform": "web",
+      "required": true,
+      "status": "pass",
+      "reason": "npm test",
+      "kind": "automated",
+      "errors": 0,
+      "warnings": 0,
+      "info": 0,
+      "waived": 0
+    },
+    {
+      "id": "impeccable-detect",
+      "platform": "web",
+      "required": false,
+      "status": "skipped",
+      "reason": "Impeccable CLI not found (optional; set IMPECCABLE_BIN)",
+      "kind": "automated",
+      "errors": 0,
+      "warnings": 0,
+      "info": 0,
+      "waived": 0
+    }
+  ],
+  "generic_score": {
+    "score": 4,
+    "band": "distinct",
+    "rules": [
+      "AIP014"
+    ]
+  },
+  "findings": [
+    {
+      "checker": "ai-patterns",
+      "rule": "AIP014",
+      "severity": "info",
+      "message": "too many accent hues: Five or more saturated hues means no colour strategy.",
+      "file": "src/styles.css",
+      "line": null,
+      "fix": "One accent, one or two semantic colours, neutrals tinted from the brand hue.",
+      "evidence": "8 distinct saturated hue bands",
+      "platform": null,
+      "kind": "automated",
+      "waived": false,
+      "waiver_reason": null
+    },
+    {
+      "checker": "assets",
+      "rule": "ASSET020",
+      "severity": "warning",
+      "message": "home-hero no longer looks like its references (colour similarity 0.05, needs 0.35).",
+      "file": "assets/ast-689050fc/image.png",
+      "line": null,
+      "fix": "Regenerate with the references attached, or with the model that made the rest of the set.",
+      "evidence": "public/icons/icon-512.png",
+      "platform": "web",
+      "kind": "automated",
+      "waived": true,
+      "waiver_reason": "The only reference passed to the image model was the app icon (public/icons/icon-512.png), used for the pointed-arch shape and the emerald and gold palette, not as an identity to match. A colour-histogram comparison between a flat icon and a photograph will always be low. Palette fit is checked separately (ASSET010) and passed. Design OS has no way yet to mark a reference as style-only; reported as an OS finding on 2026-12-10.",
+      "extra": {
+        "model": "gemini:gemini-nano-banana-3"
+      }
+    },
+    {
+      "checker": "assets",
+      "rule": "ASSET020",
+      "severity": "warning",
+      "message": "home-hero-layers no longer looks like its references (colour similarity 0.05, needs 0.35).",
+      "file": "assets/ast-cc895186/layer-0.png",
+      "line": null,
+      "fix": "Regenerate with the references attached, or with the model that made the rest of the set.",
+      "evidence": "public/icons/icon-512.png",
+      "platform": "web",
+      "kind": "automated",
+      "waived": true,
+      "waiver_reason": "The only reference passed to the image model was the app icon (public/icons/icon-512.png), used for the pointed-arch shape and the emerald and gold palette, not as an identity to match. A colour-histogram comparison between a flat icon and a photograph will always be low. Palette fit is checked separately (ASSET010) and passed. Design OS has no way yet to mark a reference as style-only; reported as an OS finding on 2026-12-10.",
+      "extra": {
+        "model": "gemini:gemini-nano-banana-3"
+      }
+    },
+    {
+      "checker": "assets",
+      "rule": "ASSET090",
+      "severity": "info",
+      "message": "2 asset/reference pair(s) need a visual identity review (same character, product, outfit details).",
+      "file": "packets/assets-identity-review.md",
+      "line": null,
+      "fix": "Look at each pair and score the imagery dimension in the next critique (designos critique).",
+      "evidence": null,
+      "platform": "web",
+      "kind": "self-review",
+      "waived": false,
+      "waiver_reason": null
+    }
+  ],
+  "evidence_dir": ".designos/evidence/20261210-084837-765621-after",
+  "screenshots": [
+    "after-web-0-1280.png",
+    "after-web-0-390-scrolled.png",
+    "after-web-0-390.png",
+    "after-web-0-768.png",
+    "after-web-1-1280.png",
+    "after-web-1-390-scrolled.png",
+    "after-web-1-390.png",
+    "after-web-1-768.png"
+  ]
+}
