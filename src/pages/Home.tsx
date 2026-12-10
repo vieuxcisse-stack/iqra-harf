@@ -110,7 +110,25 @@ export function Home() {
           </div>
         </div>
         <div className="hero-art" aria-hidden="true">
-          ٱقۡرَأۡ
+          {/* A writing desk at dawn, in three layers that drift apart a little on scroll.
+              The image holds no lettering: the Arabic word is live text (see DESIGN.md). */}
+          <div className="hero-scene">
+            {[0, 1, 2].map((i) => (
+              <img
+                key={i}
+                className={`hero-layer l${i}`}
+                src={`/hero/layer-${i}-800.webp`}
+                srcSet={`/hero/layer-${i}-800.webp 800w, /hero/layer-${i}-1600.webp 1600w`}
+                sizes="(min-width: 820px) 480px, 100vw"
+                width={800}
+                height={600}
+                alt=""
+                decoding="async"
+                fetchPriority={i === 0 ? 'high' : undefined}
+              />
+            ))}
+          </div>
+          <span className="hero-word" lang="ar">ٱقۡرَأۡ</span>
           <small>{t('home.hero.caption')}</small>
         </div>
       </section>

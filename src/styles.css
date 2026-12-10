@@ -256,6 +256,9 @@ button {
 }
 .skip {
   position: absolute;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
   left: 8px;
   top: -48px;
   background: var(--primary);
@@ -344,6 +347,7 @@ main {
   font-weight: 700;
   font-size: 1.25rem;
   margin-right: auto;
+  min-height: 44px;
 }
 .brand svg {
   width: 32px;
@@ -486,7 +490,9 @@ main {
   color: var(--muted);
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   min-height: 44px;
+  min-width: 44px;
   margin: -12px 0;
 }
 .footer .container {
@@ -682,26 +688,79 @@ a.card:hover {
   color: var(--muted);
   max-width: 34em;
 }
+/* Hero: a warm still life in three aligned layers (generated, no lettering), with the
+   word iqra' set in front as live text on the empty wall at the upper left. */
 .hero-art {
-  font-family: var(--font-ar);
-  direction: rtl;
-  font-size: clamp(5rem, 18vw, 9rem);
-  line-height: 1.7;
-  text-align: center;
-  color: var(--primary);
-  background: radial-gradient(circle at 50% 38%, var(--accent-soft), transparent 68%), var(--surface);
+  --travel: -12px;
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: #e9dcc4;
   border: 1px solid var(--line);
   border-radius: var(--radius-lg);
-  padding: 0.1em 16px 16px;
   animation: settle 900ms var(--ease-out) both;
 }
+.hero-scene {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.hero-layer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  /* Taller than the frame, so a layer that drifts up never shows a gap at the bottom. */
+  height: calc(100% + 24px);
+  object-fit: cover;
+  object-position: top center;
+}
+.hero-word {
+  position: absolute;
+  top: 4%;
+  left: 6%;
+  font-family: var(--font-ar);
+  direction: rtl;
+  unicode-bidi: isolate;
+  font-size: clamp(4.2rem, 17vw, 7.2rem);
+  line-height: 1.7;
+  color: #0a4540;
+  text-shadow: 0 0 28px rgba(251, 248, 241, 0.85);
+}
 .hero-art small {
-  display: block;
-  font-family: var(--font);
-  direction: ltr;
+  position: absolute;
+  left: 6%;
+  top: 52%;
   font-size: 0.95rem;
-  color: var(--muted);
+  font-weight: 600;
+  color: #1d2826;
   line-height: 1.4;
+  padding: 2px 8px;
+  border-radius: var(--radius-sm, 10px);
+  background: rgba(251, 248, 241, 0.82);
+}
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: scroll()) {
+    .hero-layer {
+      animation: hero-drift linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 70vh;
+    }
+    .hero-layer.l0 {
+      --depth: 0.2;
+    }
+    .hero-layer.l1 {
+      --depth: 0.5;
+    }
+    .hero-layer.l2 {
+      --depth: 1;
+    }
+  }
+}
+@keyframes hero-drift {
+  to {
+    transform: translateY(calc(var(--travel) * var(--depth, 0)));
+  }
 }
 @keyframes settle {
   from {
@@ -714,6 +773,12 @@ a.card:hover {
   .hero {
     grid-template-columns: 1.15fr 1fr;
     padding: 24px 0 56px;
+  }
+  .hero-art {
+    --travel: -24px;
+  }
+  .hero-word {
+    font-size: clamp(4.5rem, 8vw, 7.2rem);
   }
 }
 .stages {
@@ -881,8 +946,7 @@ a.card:hover {
   align-items: center;
   gap: 14px;
   padding: 12px 0;
-  background: color-mix(in srgb, var(--bg) 94%, transparent);
-  backdrop-filter: blur(8px);
+  background: var(--bg);
 }
 .unit-head h2 {
   margin: 0;
@@ -1543,8 +1607,7 @@ table.table {
     margin: 0 -8px -8px;
     padding: 8px;
     border-radius: var(--radius);
-    background: color-mix(in srgb, var(--surface-raised) 92%, transparent);
-    backdrop-filter: blur(8px);
+    background: var(--surface-raised);
   }
   .quiz-actions .btn {
     flex: 1;
@@ -1707,8 +1770,7 @@ table.table {
   gap: 10px 16px;
   margin: 16px 0;
   padding: 10px 0;
-  background: color-mix(in srgb, var(--bg) 94%, transparent);
-  backdrop-filter: blur(8px);
+  background: var(--bg);
 }
 .segmented {
   display: inline-flex;
@@ -1978,8 +2040,7 @@ table.table {
   padding: 8px 8px 8px 10px;
   border: 1px solid var(--line);
   border-radius: var(--radius);
-  background: color-mix(in srgb, var(--surface-raised) 94%, transparent);
-  backdrop-filter: blur(10px);
+  background: var(--surface-raised);
   box-shadow: var(--shadow-sheet);
   animation: mini-in var(--dur-3) var(--ease-out);
 }
@@ -4162,8 +4223,7 @@ h1[tabindex='-1']:focus { outline: none; }
   padding: 6px 6px 6px 14px;
   border: 1px solid var(--line);
   border-radius: var(--radius);
-  background: color-mix(in srgb, var(--surface-raised) 96%, transparent);
-  backdrop-filter: blur(10px);
+  background: var(--surface-raised);
   box-shadow: var(--shadow-sheet);
   animation: mini-in var(--dur-3) var(--ease-out);
 }

@@ -26,7 +26,7 @@ export default defineConfig({
         ],
       },
       workbox: {
-        globPatterns: ['**/*.{js,css,html,svg,png,woff2}', 'audio/manifest.json', 'data/quran/index.json'],
+        globPatterns: ['**/*.{js,css,html,svg,png,woff2}', 'hero/*-800.webp', 'audio/manifest.json', 'data/quran/index.json'],
         globIgnores: ['**/*{cyrillic,greek,vietnamese}*'],
         navigateFallback: '/index.html',
         // Opens the app when the daily reminder notification is tapped (public/sw-reminder.js).
