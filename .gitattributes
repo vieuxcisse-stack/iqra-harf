@@ -1,0 +1,4 @@
+# Written by the build (npm run audio:manifest) with LF endings; keep them LF on Windows too,
+# so a build does not leave the working tree dirty.
+public/audio/manifest.json text eol=lf
+docs/audio-checklist.csv text eol=lf
