@@ -1,0 +1,39 @@
+name: Supabase Keep-Alive
+
+# Free Supabase projects pause after 7 days without activity.
+# This pings the database every 4 days so it stays awake.
+on:
+  schedule:
+    - cron: '0 3 */4 * *'
+  workflow_dispatch:
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ping Supabase database
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY }}
+        run: |
+          if [ -z "$SUPABASE_URL" ] || [ -z "$SUPABASE_ANON_KEY" ]; then
+            echo "Missing secret: add SUPABASE_URL and SUPABASE_ANON_KEY under Settings > Secrets and variables > Actions."
+            exit 1
+          fi
+          echo "Ping time (UTC): $(date -u +%Y-%m-%dT%H:%M:%SZ)"
+          STATUS=$(curl -sS -o body.txt -w '%{http_code}' \
+            "${SUPABASE_URL%/}/rest/v1/user_data?select=user_id&limit=1" \
+            -H "apikey: ${SUPABASE_ANON_KEY}")
+          echo "HTTP status: $STATUS"
+          head -c 300 body.txt; echo
+          # user_data is private (row level security, no anon access), so the
+          # public key normally gets "permission denied" (code 42501). That
+          # answer comes from Postgres itself, so the database was reached.
+          if [ "$STATUS" -ge 200 ] && [ "$STATUS" -lt 300 ]; then
+            echo "Database reached."
+          elif grep -q '42501' body.txt; then
+            echo "Database reached (permission denied is expected for the public key)."
+          else
+            echo "Ping failed."
+            exit 1
+          fi
